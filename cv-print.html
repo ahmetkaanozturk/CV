@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Ahmet Kaan Öztürk — Curriculum Vitae (CV)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm 12mm;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.45;
+      font-size: 13px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 10px 15px;
+    }
+    /* Header */
+    .cv-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+    .cv-header .name-area h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #0f172a;
+      text-transform: uppercase;
+    }
+    .cv-header .name-area .title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2563eb;
+      margin-top: 2px;
+    }
+    .cv-header .status-tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 8px;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+    .contact-chips {
+      list-style: none;
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      font-size: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .contact-chips li {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      color: #334155;
+    }
+    .contact-chips a {
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-chips a:hover {
+      text-decoration: underline;
+    }
+    .contact-chips strong {
+      color: #64748b;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .profile-photo {
+      width: 76px;
+      height: 92px;
+      object-fit: cover;
+      object-position: center;
+      border: 2px solid #cbd5e1;
+      border-radius: 5px;
+    }
+
+    /* 2 Column Layout */
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 20px;
+    }
+    .section-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #0f172a;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title .bullet {
+      width: 7px;
+      height: 7px;
+      background: #2563eb;
+      display: inline-block;
+      border-radius: 1px;
+    }
+
+    /* List items */
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-main {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 12.5px;
+    }
+    .item-sub {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+    .item-badge {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .badge-blue {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .badge-green {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    /* Skill tags */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .skill-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1e293b;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* Full width footer notice */
+    .cv-footer {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: #64748b;
+    }
+    .cv-footer a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- Header -->
+    <header class="cv-header">
+      <div class="name-area">
+        <h1>Ahmet Kaan Öztürk</h1>
+        <div class="title">Management Information Systems (MIS) Student & Developer</div>
+        <div class="status-tag">● Open to New Projects, Internships & Collaborations</div>
+      </div>
+      <img class="profile-photo" src="cv-photo.jpeg" alt="Ahmet Kaan Öztürk">
+      <ul class="contact-chips">
+        <li><strong>Location:</strong> Afyonkarahisar, Turkey</li>
+        <li><strong>Email:</strong> <a href="mailto:mail@ahmetkaanozturk.com">mail@ahmetkaanozturk.com</a></li>
+        <li><strong>Website:</strong> <a href="https://ahmetkaanozturk.com" target="_blank" rel="noopener noreferrer">ahmetkaanozturk.com</a></li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/ahmetkaanozturk" target="_blank" rel="noopener noreferrer">github.com/ahmetkaanozturk</a></li>
+        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ahmet-%C3%B6zt%C3%BCrk-7b005b176" target="_blank" rel="noopener noreferrer">ahmet-öztürk-7b005b176</a></li>
+      </ul>
+    </header>
+
+    <!-- Grid Layout -->
+    <main class="cv-grid">
+      <!-- 1. EDUCATION -->
+      <section class="section-block">
+        <h2 class="section-title"><span class="bullet"></span> EDUCATION</h2>
+        <ul class="item-list">
+          <li class="item-row">
+            <div>
+              <div class="item-main">Afyon Kocatepe University</div>
+              <div class="item-sub">Management Information Systems (MIS)</div>
+            </div>
+            <span class="item-badge badge-blue">Sophomore (2nd Year)</span>
+          </li>
+          <li class="item-row">
+            <div>
+              <div class="item-main">Afyon High School</div>
+              <div class="item-sub">High School Diploma Degree</div>
+            </div>
+            <span class="item-badge">GPA: 78.5</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 2. WORK & COMMUNICATION PRINCIPLES -->
+      <section class="section-block">
+        <h2 class="section-title"><span class="bullet"></span> WORK & COMMUNICATION</h2>
+        <ul class="item-list">
+          <li class="item-row">
+            <div>
+              <div class="item-main">Work Model</div>
+              <div class="item-sub">Remote / Hybrid availability</div>
+            </div>
+            <span class="item-badge badge-green">Available</span>
+          </li>
+          <li class="item-row">
+            <div>
+              <div class="item-main">Average Response Time</div>
+              <div class="item-sub">Turnaround for emails & inquiries</div>
+            </div>
+            <span class="item-badge">Within 24 Hours</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. PROGRAMMING & TECHNOLOGIES -->
+      <section class="section-block">
+        <h2 class="section-title"><span class="bullet"></span> PROGRAMMING & TECHNOLOGIES</h2>
+        <div class="skills-wrap">
+          <span class="skill-pill">C++ (Currently Learning)</span>
+          <span class="skill-pill">Python (Currently Learning)</span>
+          <span class="skill-pill">Git & GitHub</span>
+          <span class="skill-pill">Data Structures</span>
+          <span class="skill-pill">Algorithms</span>
+        </div>
+      </section>
+
+      <!-- 4. LANGUAGES -->
+      <section class="section-block">
+        <h2 class="section-title"><span class="bullet"></span> LANGUAGES</h2>
+        <ul class="item-list">
+          <li class="item-row">
+            <div>
+              <div class="item-main">English</div>
+              <div class="item-sub">Technical reading & developer documentation</div>
+            </div>
+            <span class="item-badge badge-blue">A2</span>
+          </li>
+          <li class="item-row">
+            <div>
+              <div class="item-main">German</div>
+              <div class="item-sub">Elementary proficiency</div>
+            </div>
+            <span class="item-badge">A2</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 5. EXPERIENCE & CAREER OBJECTIVE -->
+      <section class="section-block">
+        <h2 class="section-title"><span class="bullet"></span> EXPERIENCE & CAREER GOAL</h2>
+        <ul class="item-list">
+          <li class="item-row">
+            <div>
+              <div class="item-main">Internship / Junior Developer Roles</div>
+              <div class="item-sub">Focused on software engineering & business analysis</div>
+            </div>
+            <span class="item-badge badge-green">Open to Offers</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6. PROJECTS -->
+      <section class="section-block">
+        <h2 class="section-title"><span class="bullet"></span> FEATURED PROJECTS</h2>
+        <ul class="item-list">
+          <li class="item-row">
+            <div>
+              <div class="item-main">Pixel Portfolio & Interactive City</div>
+              <div class="item-sub">16-bit retro live day/night animated portfolio website</div>
+            </div>
+          </li>
+          <li class="item-row">
+            <div>
+              <div class="item-main">MIS Academic & Software Projects</div>
+              <div class="item-sub">Data analytics and core algorithmic implementations</div>
+            </div>
+            <span class="item-badge">Python / C++</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="cv-footer">
+      <div>This CV was generated via <a href="https://ahmetkaanozturk.com">ahmetkaanozturk.com</a></div>
+      <div>Ahmet Kaan Öztürk © 2026</div>
+    </footer>
+  </div>
+</body>
+</html>
