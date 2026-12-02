@@ -68,7 +68,7 @@ Ekrandaki her öğe daha kaliteli piksel-art olarak yeniden çizilsin. Piksel-ar
 Site Cloudflare'de **`divine-bush-641c`** adlı Worker'da statik dosya olarak duruyor ve `ahmetkaanozturk.com` bu Worker'a bağlı. `oyun.ahmetkaanozturk.com`'a bağlı **`wanderers-path`** Worker'ına dokunma.
 
 1. Proje kökünde `deploy/` klasörü oluştur. İçinde `dist/` klasörü olsun ve **yalnızca** şu dosyalar kopyalansın:
-   `index.html about.html contact.html cv-print.html cv-print-tr.html styles.css sahne-piksel.css img/ about.css script.js lang.js phase-init.js theme-init.js page.js favicon.svg og-preview.png cv.pdf cv-tr.pdf cv-photo.jpeg robots.txt sitemap.xml _headers _redirects .well-known/security.txt`
+   `index.html about.html contact.html cv-print.html cv-print-tr.html styles.css sahne-piksel.css img/ about.css script.js fx-worker.js lang.js phase-init.js theme-init.js page.js favicon.svg og-preview.png cv.pdf cv-tr.pdf cv-photo.jpeg robots.txt sitemap.xml _headers _redirects .well-known/security.txt`
    (`README.md`, `LICENSE`, `build-cv.js`, `.git` yayına gitmesin.)
 2. `deploy/wrangler.jsonc`:
    ```jsonc
