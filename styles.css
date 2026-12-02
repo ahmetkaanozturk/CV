@@ -8,21 +8,16 @@
 }
 :root{--ink:#111827;--cream:#fff9e9;--blue:#8ed8ef;--purple:#7658d7;--yellow:#ffd35a;--orange:#f27d4b;--green:#7ebc89;--line:#d7cdaa;--pixel:4px;color-scheme:light dark}
 html.phase-night, body.phase-night { color-scheme: dark; }
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Space Mono",monospace}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.scene{min-height:780px;position:relative;overflow:hidden;background:linear-gradient(var(--sky-top,#7ccce5),var(--sky-bottom,#b9eced) 65%,var(--sky-ground,#f8d997));transition:background .6s}.sky{height:100%;position:absolute;inset:0;pointer-events:none}.sun-moon{position:absolute;top:94px;right:14%;width:82px;height:82px;border-radius:50%;background:#fff2ac;box-shadow:0 0 0 10px #fff2ac44}.cloud{position:absolute;width:100px;height:22px;background:#f7ffff;border-radius:20px;opacity:.8}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:44px;height:44px;left:17px;bottom:0}.cloud:after{width:58px;height:58px;right:10px;bottom:0}.cloud-one{top:150px;left:10%;transform:scale(.75)}.cloud-two{top:245px;right:28%;transform:scale(.55);opacity:.5}.stars{display:none}.birds{position:absolute;top:185px;left:43%;font-weight:bold;color:#4a8ca2}.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:27px 28px;border-bottom:2px solid #ffffff55}.logo{font-family:"Press Start 2P";font-size:15px;color:#fff;text-shadow:3px 3px #456e86}.logo span:first-child{display:inline-grid;place-items:center;background:var(--ink);color:var(--yellow);padding:8px 5px;margin-right:8px;text-shadow:none}.accent{color:var(--yellow)}nav{display:flex;gap:29px;font-size:11px;font-weight:bold;color:#1e536b}nav a:hover{color:#fff}.top-actions{display:flex;gap:10px;align-items:center}.icon-button,.edit-button{border:2px solid var(--ink);background:#ffffff99;padding:10px 12px;font-size:11px;font-weight:bold}.icon-button{width:38px;height:38px;padding:0}.edit-button{background:var(--ink);color:var(--yellow)}.hero{position:relative;z-index:2;max-width:1180px;margin:0 auto;min-height:470px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:58px 28px 40px}.status{display:inline-flex;align-items:center;gap:9px;border:2px solid #4b8d9f;background:#dff8ed99;padding:8px 11px;font-size:9px;font-weight:bold;margin-bottom:24px}.status span{width:8px;height:8px;background:#47a75b;border-radius:50%;box-shadow:0 0 0 3px #47a75b44}.kicker,.section-label{font-size:10px;letter-spacing:1px;font-weight:bold;color:#3c7687}.hero h1{font:26px/1.35 "Press Start 2P";margin:0;text-shadow:4px 4px #ffffff99}.hero h1 em,h2 em{font-style:normal;color:var(--purple)}.hero-role{font-weight:bold;font-size:15px;margin:25px 0 12px}.hero-intro{max-width:490px;line-height:1.7;font-size:12px}.hero-actions{display:flex;align-items:center;gap:21px;margin-top:28px}.pixel-button{border:0;padding:15px 17px;font-size:10px;font-weight:bold;box-shadow:4px 4px var(--ink)}.pixel-button:active{box-shadow:1px 1px var(--ink);transform:translate(3px,3px)}.primary{background:var(--yellow);color:var(--ink)}.pixel-button b{font-size:16px;margin-left:10px}.text-button{border:0;background:none;font-size:11px;font-weight:bold;padding:9px}.text-button:hover{color:var(--purple)}.hero-character{height:370px;position:relative}.avatar{position:absolute;left:43%;bottom:53px;width:78px;height:146px}.hair{position:absolute;z-index:2;width:75px;height:54px;background:var(--ink);top:0;left:2px;clip-path:polygon(0 15%,12% 15%,12% 0,28% 0,28% 13%,45% 13%,45% 0,62% 0,62% 14%,79% 14%,79% 3%,100% 3%,100% 77%,0 77%)}.face{position:absolute;top:36px;left:10px;width:59px;height:55px;background:#f5b67f;border:4px solid var(--ink)}.face i{position:absolute;width:6px;height:8px;background:var(--ink);top:19px}.face i:first-child{left:12px}.face i:nth-child(2){right:12px}.face b{position:absolute;height:4px;width:16px;background:var(--ink);left:18px;bottom:10px}.body{position:absolute;top:87px;left:1px;width:76px;height:67px;background:var(--purple);border:4px solid var(--ink)}.leg{position:absolute;top:150px;width:20px;height:35px;background:var(--ink)}.leg.left{left:12px}.leg.right{right:12px}.platform{position:absolute;bottom:40px;left:31%;width:190px;height:16px;background:var(--ink);box-shadow:12px 12px 0 -4px #6f9a9e}.speech{position:absolute;top:18px;right:2%;padding:13px 15px;background:#fff;border:3px solid var(--ink);font:13px "Press Start 2P";line-height:1.5;box-shadow:5px 5px #3c7687}.speech:after{content:"";position:absolute;bottom:-13px;left:20px;border-width:12px 10px 0 0;border-style:solid;border-color:var(--ink) transparent transparent transparent}.speech small{font:8px "Space Mono"}.hero-sign{position:absolute;left:5%;bottom:83px;background:var(--orange);padding:12px 14px;border:3px solid var(--ink);font-size:9px;line-height:1.7;transform:rotate(-4deg)}.hero-sign strong{color:#fff}.city-backdrop{position:absolute;bottom:135px;left:0;right:0;height:235px;display:flex;align-items:end;justify-content:center;gap:8px;opacity:.9}.building{position:relative;background:#637e9b;width:90px;border:3px solid #31536e;display:flex;flex-wrap:wrap;align-content:flex-start;gap:9px;padding:12px}.building i{width:13px;height:18px;background:#d7ecce}.b1{height:150px}.b2{height:205px;background:#556b8e}.b3{height:178px;background:#9d6e85}.b4{height:120px}.b1 i:nth-child(3n),.b2 i:nth-child(2n){background:#f6c85c}.water-tower{width:80px;height:70px;border:4px solid #496a7e;border-radius:50%;position:absolute;right:11%;bottom:165px}.water-tower:after{content:"";position:absolute;left:15px;right:15px;bottom:-75px;height:75px;border-left:5px solid #496a7e;border-right:5px solid #496a7e}.scene-bottom{position:absolute;z-index:3;bottom:0;left:0;right:0;height:165px;background:#efca84;border-top:4px solid var(--ink)}.road{position:absolute;left:0;right:0;bottom:0;height:78px;background:#4c5765;border-top:4px solid var(--ink)}.road:after{content:"";position:absolute;left:0;right:0;top:36px;border-top:4px dashed #f8e5a4}.train{position:absolute;z-index:2;left:-250px;bottom:84px;width:245px;height:54px;background:var(--orange);border:4px solid var(--ink);animation:train 17s linear infinite}.train:after{content:"";position:absolute;bottom:-20px;left:20px;width:196px;border-top:12px double var(--ink)}.train-window{display:inline-block;width:33px;height:25px;background:#9be4ee;border:3px solid var(--ink);margin:10px 0 0 11px}.train b{float:right;margin:16px 10px 0 0;font-size:11px}.car{position:absolute;z-index:4;bottom:28px;width:72px;height:25px;background:var(--purple);border:3px solid var(--ink);animation:drive 11s linear infinite}.car:before{content:"";position:absolute;width:33px;height:16px;top:-15px;left:13px;background:inherit;border:3px solid var(--ink)}.car i{position:absolute;bottom:-10px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:3px solid #f8e5a4}.car i:first-child{left:7px}.car i:last-child{right:7px}.car-one{left:-100px}.car-two{right:-100px;background:var(--green);animation-delay:5s;animation-direction:reverse}.road-sign{position:absolute;z-index:2;left:10%;bottom:30px;background:var(--yellow);border:3px solid var(--ink);padding:11px 13px;font-size:8px;text-align:center;transform:rotate(-3deg)}.road-sign:after{content:"";position:absolute;height:30px;border-left:3px solid var(--ink);left:45%;bottom:-32px}.leaf-layer{position:absolute;inset:0;z-index:4;pointer-events:none;color:#d57452}.leaf-layer span{position:absolute;animation:leaf 9s linear infinite}.leaf-layer span:nth-child(1){left:12%;top:30%;animation-delay:-2s}.leaf-layer span:nth-child(2){left:29%;top:48%;animation-delay:-6s}.leaf-layer span:nth-child(3){left:71%;top:27%;animation-delay:-4s}.leaf-layer span:nth-child(4){left:82%;top:44%;animation-delay:-1s}.leaf-layer span:nth-child(5){left:52%;top:20%;animation-delay:-7s}.leaf-layer span:nth-child(6){left:91%;top:62%;animation-delay:-3s}@keyframes train{to{transform:translate3d(calc(100vw + 500px),0,0)}}@keyframes drive{to{transform:translate3d(calc(100vw + 220px),0,0)}}@keyframes leaf{0%{transform:translate3d(-40px,-20px,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(260px,430px,0) rotate(660deg);opacity:0}}
-.content-shell{max-width:1180px;margin:auto;padding:92px 28px 0}.section-title-row{display:flex;align-items:baseline;justify-content:space-between;margin:17px 0 34px}h2{font:20px "Press Start 2P";line-height:1.5;margin:0}.mini-note{font-size:9px;color:#8c7d65}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}.about-grid h2{font-size:25px}.about-grid p{max-width:450px;line-height:1.8;font-size:12px}.stats-card{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:20px 0}.stats-card div{display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line);padding-left:17px}.stats-card div:last-child{border:0}.stats-card strong{font:19px "Press Start 2P"}.stats-card span{font-size:8px;color:#826f53}.skill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:42px}.tag{padding:10px 12px;border:2px solid var(--ink);font-size:9px;font-weight:bold;background:#fffdf4}.timeline{border-top:3px solid var(--ink)}.timeline article{display:grid;grid-template-columns:210px 1fr;gap:25px;padding:25px 0;border-bottom:1px solid var(--line)}.year{font-size:11px;color:#806c4f}.year b{color:var(--purple)}h3{font-size:16px;margin:0 0 6px}.timeline h3 span{color:var(--orange)}.timeline p{font-size:10px;margin:0 0 16px;color:#806c4f}.timeline small{font-size:11px;line-height:1.7}.projects{padding-bottom:100px}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.project{min-height:255px;padding:22px;display:flex;flex-direction:column;border:3px solid var(--ink);box-shadow:6px 6px var(--ink)}.project>span{font-size:9px}.project h3{font:19px/1.4 "Press Start 2P";margin:45px 0 12px}.project p{font-size:10px;line-height:1.6}.project a{font-size:9px;font-weight:bold;margin-top:auto}.project-purple{background:#9077e8;color:#fff}.project-orange{background:var(--orange)}.project-green{background:var(--green)}.footer{background:var(--ink);color:#fff;padding:70px max(28px,calc((100% - 1124px)/2));display:grid;grid-template-columns:1fr 1fr;position:relative}.footer h2{margin-top:17px}.footer h2 em{color:var(--yellow)}.contact-links{display:flex;flex-direction:column;gap:18px;align-self:end;text-align:right;font-size:12px}.contact-links a:hover{color:var(--yellow)}.copyright{grid-column:1/-1;color:#9aa3b5;font-size:8px;margin:70px 0 0}.footer .section-label{color:#9aa3b5}dialog{border:3px solid var(--ink);padding:0;background:var(--cream);color:var(--ink);width:min(500px,calc(100% - 30px));box-shadow:10px 10px var(--purple)}dialog::backdrop{background:#183044aa;backdrop-filter:blur(3px)}#editorForm{padding:27px}.dialog-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:25px}.dialog-head h2{font:16px "Press Start 2P";margin-top:12px}.close{border:0;background:none;font-size:26px}.editor label{font-size:10px}label{display:block;font-size:10px;font-weight:bold;margin:15px 0}input,textarea{display:block;width:100%;margin-top:7px;border:2px solid var(--ink);background:#fffdf4;padding:10px;font-size:11px;resize:vertical;outline:0}input:focus,textarea:focus{border-color:var(--purple)}.dialog-actions{display:flex;justify-content:flex-end;gap:15px;margin-top:25px}.save-note{font-size:9px;color:#8c7d65;text-align:right}@media(max-width:760px){.topbar{padding:18px 17px}.logo{font-size:10px}.logo span:first-child{padding:6px 4px}nav{display:none}.edit-button{font-size:9px;padding:8px}.hero{display:block;padding:48px 20px 0}.hero h1{font-size:20px}.hero-character{height:300px;margin-top:25px}.avatar{left:38%;bottom:42px}.platform{left:23%;bottom:28px}.hero-sign{left:0;bottom:65px}.speech{right:0}.city-backdrop{bottom:132px;transform:scale(.8);transform-origin:bottom}.building{width:70px}.about-grid,.footer{grid-template-columns:1fr;gap:30px}.about-grid h2{font-size:19px}.stats-card{margin-top:20px}.content-shell{padding:65px 20px 0}.timeline article{grid-template-columns:1fr;gap:10px}.project-grid{grid-template-columns:1fr}.contact-links{text-align:left;margin-top:20px}.copyright{margin-top:45px}.footer{padding:55px 20px}.footer h2{font-size:16px}.road-sign{left:3%;transform:scale(.8) rotate(-3deg)}}body.night .scene{background:linear-gradient(180deg,#030611 0%,#070c20 65%,#0c132c 100%)}body.night .sun-moon{background:#fff;box-shadow:0 0 0 8px #ffffff22}.night .cloud,.night .birds{display:none}.night .stars{display:block;position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:73px 67px;opacity:.7}.night .city-backdrop{opacity:.72}.night .building i{background:#ffd35a}.night .building i:nth-child(3n){background:#8ce0f1}.night .scene-bottom{background:#2d3d5a}.night .road{background:#202737}.night .road:after{border-color:#d8b865}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Space Mono",monospace}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.scene{min-height:780px;position:relative;overflow:hidden;background:linear-gradient(var(--sky-top,#7ccce5),var(--sky-bottom,#b9eced) 65%,var(--sky-ground,#f8d997));transition:background .6s}.sky{height:100%;position:absolute;inset:0;pointer-events:none}.cloud{position:absolute;width:100px;height:22px;background:#f7ffff;border-radius:20px;opacity:.8}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:44px;height:44px;left:17px;bottom:0}.cloud:after{width:58px;height:58px;right:10px;bottom:0}.cloud-one{top:150px;left:10%;transform:scale(.75)}.cloud-two{top:245px;right:28%;transform:scale(.55);opacity:.5}.stars{display:none}.birds{position:absolute;top:185px;left:43%;font-weight:bold;color:#4a8ca2}.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:27px 28px;border-bottom:2px solid #ffffff55}nav{display:flex;gap:29px;font-size:11px;font-weight:bold;color:#1e536b}nav a:hover{color:#fff}.top-actions{display:flex;gap:10px;align-items:center}.hero{position:relative;z-index:2;max-width:1180px;margin:0 auto;min-height:470px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:58px 28px 40px}.status{display:inline-flex;align-items:center;gap:9px;border:2px solid #4b8d9f;background:#dff8ed99;padding:8px 11px;font-size:9px;font-weight:bold;margin-bottom:24px}.status span{width:8px;height:8px;background:#47a75b;border-radius:50%;box-shadow:0 0 0 3px #47a75b44}.kicker{font-size:10px;letter-spacing:1px;font-weight:bold;color:#3c7687}.hero h1{font:26px/1.35 "Press Start 2P";margin:0;text-shadow:4px 4px #ffffff99}.hero h1 em,h2 em{font-style:normal;color:var(--purple)}.primary{background:var(--yellow);color:var(--ink)}.body{position:absolute;top:87px;left:1px;width:76px;height:67px;background:var(--purple);border:4px solid var(--ink)}.city-backdrop{position:absolute;bottom:135px;left:0;right:0;height:235px;display:flex;align-items:end;justify-content:center;gap:8px;opacity:.9}.building{position:relative;background:#637e9b;width:90px;border:3px solid #31536e;display:flex;flex-wrap:wrap;align-content:flex-start;gap:9px;padding:12px}.building i{width:13px;height:18px;background:#d7ecce}.b1{height:150px}.b2{height:205px;background:#556b8e}.b3{height:178px;background:#9d6e85}.b4{height:120px}.b1 i:nth-child(3n),.b2 i:nth-child(2n){background:#f6c85c}.scene-bottom{position:absolute;z-index:3;bottom:0;left:0;right:0;height:165px;background:#efca84;border-top:4px solid var(--ink)}.road{position:absolute;left:0;right:0;bottom:0;height:78px;background:#4c5765;border-top:4px solid var(--ink)}.road:after{content:"";position:absolute;left:0;right:0;top:36px;border-top:4px dashed #f8e5a4}.train{position:absolute;z-index:2;left:-250px;bottom:84px;width:245px;height:54px;background:var(--orange);border:4px solid var(--ink);animation:train 17s linear infinite}.train:after{content:"";position:absolute;bottom:-20px;left:20px;width:196px;border-top:12px double var(--ink)}.train b{float:right;margin:16px 10px 0 0;font-size:11px}.car{position:absolute;z-index:4;bottom:28px;width:72px;height:25px;background:var(--purple);border:3px solid var(--ink);animation:drive 11s linear infinite}.car:before{content:"";position:absolute;width:33px;height:16px;top:-15px;left:13px;background:inherit;border:3px solid var(--ink)}.car i{position:absolute;bottom:-10px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:3px solid #f8e5a4}.car i:first-child{left:7px}.car i:last-child{right:7px}.leaf-layer{position:absolute;inset:0;z-index:4;pointer-events:none;color:#d57452}.leaf-layer span{position:absolute;animation:leaf 9s linear infinite}.leaf-layer span:nth-child(1){left:12%;top:30%;animation-delay:-2s}.leaf-layer span:nth-child(2){left:29%;top:48%;animation-delay:-6s}.leaf-layer span:nth-child(3){left:71%;top:27%;animation-delay:-4s}.leaf-layer span:nth-child(4){left:82%;top:44%;animation-delay:-1s}.leaf-layer span:nth-child(5){left:52%;top:20%;animation-delay:-7s}.leaf-layer span:nth-child(6){left:91%;top:62%;animation-delay:-3s}@keyframes train{to{transform:translate3d(calc(100vw + 500px),0,0)}}@keyframes drive{to{transform:translate3d(calc(100vw + 220px),0,0)}}@keyframes leaf{0%{transform:translate3d(-40px,-20px,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(260px,430px,0) rotate(660deg);opacity:0}}h2{font:20px "Press Start 2P";line-height:1.5;margin:0}h3{font-size:16px;margin:0 0 6px}.projects{padding-bottom:100px}dialog{border:3px solid var(--ink);padding:0;background:var(--cream);color:var(--ink);width:min(500px,calc(100% - 30px));box-shadow:10px 10px var(--purple)}dialog::backdrop{background:#183044aa;backdrop-filter:blur(3px)}label{display:block;font-size:10px;font-weight:bold;margin:15px 0}input,textarea{display:block;width:100%;margin-top:7px;border:2px solid var(--ink);background:#fffdf4;padding:10px;font-size:11px;resize:vertical;outline:0}input:focus,textarea:focus{border-color:var(--purple)}@media(max-width:760px){.topbar{padding:18px 17px}nav{display:none}.hero{display:block;padding:48px 20px 0}.hero h1{font-size:20px}.city-backdrop{bottom:132px;transform:scale(.8);transform-origin:bottom}.building{width:70px}}body.night .scene{background:linear-gradient(180deg,#030611 0%,#070c20 65%,#0c132c 100%)}.night .cloud,.night .birds{display:none}.night .stars{display:block;position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:73px 67px;opacity:.7}.night .city-backdrop{opacity:.72}.night .building i{background:#ffd35a}.night .building i:nth-child(3n){background:#8ce0f1}.night .scene-bottom{background:#2d3d5a}.night .road{background:#202737}.night .road:after{border-color:#d8b865}
 /* Block-world clock and day-cycle controls */
 .scene{background:linear-gradient(var(--sky-top,#7ccce5),var(--sky-bottom,#b9eced) 65%,var(--sky-ground,#f8d997));transition:none!important}
 .phase-night .scene{background:linear-gradient(180deg,var(--sky-top,#030611) 0%,var(--sky-bottom,#070c20) 65%,var(--sky-ground,#0c132c) 100%)!important}
-.sun-moon{left:var(--sun-x,72%);right:auto;top:var(--sun-y,94px);background:var(--celestial,#fff2ac);box-shadow:0 0 0 10px color-mix(in srgb,var(--celestial,#fff2ac) 27%,transparent);transition:none!important}
 .stars{opacity:var(--stars-opacity,0);transition:opacity 1s}
-.top-actions{gap:14px}.live-clock{display:grid;grid-template-columns:auto auto;column-gap:7px;align-items:center;text-align:right;font-size:11px;color:#173d55}.live-clock strong{font-size:13px;letter-spacing:1px}.live-clock small{grid-column:2;font-size:7px;color:#376c7c}.clock-dot{width:7px;height:7px;background:#48b96a;border-radius:50%;box-shadow:0 0 0 3px #48b96a44}
-.world-console{position:absolute;right:5%;top:50px;width:260px;padding:14px;background:#27364e;color:#fff;border:4px solid #111827;box-shadow:7px 7px #111827;z-index:4}.console-top{display:flex;justify-content:space-between;font-size:9px;border-bottom:2px solid #637691;padding-bottom:10px;margin-bottom:13px}.console-top b{color:#ffd35a}.world-orbit{height:44px;position:relative;border-bottom:2px dashed #637691;margin-bottom:12px}.world-orbit:before{content:"";position:absolute;left:10px;right:10px;bottom:-1px;border-top:2px solid #85c6d4;border-radius:50% 50% 0 0}.world-orbit i,.world-orbit b{position:absolute;width:15px;height:15px;border-radius:50%;background:#ffd35a;left:calc(var(--orbit-progress,50%));bottom:13px;transform:translateX(-50%);box-shadow:0 0 0 4px #ffd35a33}.world-orbit b{width:9px;height:9px;background:#e8f3ff;box-shadow:none;left:calc(var(--orbit-progress,50%) + 18px);bottom:22px}.world-orbit span{position:absolute;left:50%;bottom:0;width:5px;height:5px;background:#8ed8ef}.world-console label{display:flex;justify-content:space-between;font-size:8px;color:#bed0df}.world-console output{color:#ffd35a;font-weight:bold}.world-console input{width:100%;margin:10px 0 8px;padding:0;border:0;accent-color:#ffd35a}.live-mode{border:1px solid #91b0c6;background:transparent;color:#fff;font-size:8px;padding:7px 9px}.live-mode:hover{background:#3e5777}.manual-mode .clock-dot{background:#ffd35a;box-shadow:0 0 0 3px #ffd35a44}.manual-mode .live-clock small{color:#ffd35a}
+.top-actions{gap:14px}
 .phase-night .cloud,.phase-night .birds{opacity:.15}.phase-night .city-backdrop{opacity:.78}.phase-night .building i{background:#ffd35a}.phase-night .building i:nth-child(3n){background:#8ce0f1}
 /* Wider pixel city: layered skyline, elevated railway and road traffic */
 .city-backdrop{justify-content:space-around;gap:0;padding:0 2%;align-items:end}
 .building{flex:0 0 8%;min-width:58px}
-.b5{height:105px;background:#7a6b91}.b6{height:137px;background:#4f718b}.b7{height:92px;background:#a47278}.b8{height:125px;background:#5b7892}
-.b5 i:nth-child(2n),.b7 i:nth-child(2n){background:#f6c85c}
 .bridge{position:absolute;z-index:1;left:0;right:0;bottom:72px;height:82px}
 .bridge-deck{position:absolute;left:-2%;right:-2%;bottom:34px;height:15px;background:#697789;border:4px solid var(--ink);box-shadow:0 8px 0 #3b4657}
 .bridge-deck:after{content:"";position:absolute;left:0;right:0;top:5px;border-top:3px dashed #d8c37b}
@@ -31,10 +26,7 @@ html.phase-night, body.phase-night { color-scheme: dark; }
 .train{bottom:87px;z-index:3}
 .road{z-index:2;height:78px;background:repeating-linear-gradient(0deg,#4c5765 0 20px,#566273 20px 22px);box-shadow:inset 0 4px #27313f}
 .road:after{top:36px}
-.car{z-index:5}.car-three{left:-130px;background:var(--yellow);animation:drive 14s linear infinite;animation-delay:-3s}
-.car-three:before{background:var(--yellow)}
-.car-two{animation-duration:13s}
-.road-sign{z-index:6}
+.car{z-index:5}
 
 /* Clean skyline rhythm and a livelier city loop */
 .topbar nav{margin-left:auto}
@@ -44,28 +36,14 @@ html.phase-night, body.phase-night { color-scheme: dark; }
 .building:after{content:"";position:absolute;top:-22px;left:18%;width:64%;height:10px;background:#31536e;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .building i{flex:0 0 13px;margin:0;width:13px;height:17px;animation:windowFlicker 5s steps(1,end) infinite}
 .building i:nth-child(2n){animation-delay:-2s}.building i:nth-child(3n){animation-delay:-4s}
-.b1{height:150px}.b2{height:205px}.b3{height:178px}.b4{height:120px}.b5{height:105px}.b6{height:137px}.b7{height:92px}.b8{height:125px}
-.b3:before{background:#754f6d}.b4:before,.b8:before{background:#456c87}.b5:before{background:#66577e}.b6:before{background:#3c607b}.b7:before{background:#875b64}
+.b1{height:150px}.b2{height:205px}.b3{height:178px}.b4{height:120px}
+.b3:before{background:#754f6d}.b4:before{background:#456c87}
 .scene-bottom:before{content:"";position:absolute;left:0;right:0;top:-19px;height:15px;background:repeating-linear-gradient(90deg,#668b7b 0 22px,transparent 22px 44px);opacity:.8}
 .road:before{content:"";position:absolute;left:-100%;right:0;top:13px;border-top:3px dotted #8793a2;animation:roadFlow 4s linear infinite}
-.road-sign{font-size:7px;min-width:104px;padding:10px 8px}
-.car-one{animation-duration:9s}.car-two{animation-duration:12s}.car-three{animation-duration:14s}
 .train{animation-duration:14s}
 @keyframes windowFlicker{0%,35%,100%{background:#d7ecce}38%,58%{background:#f6c85c}60%,82%{background:#d7ecce}85%{background:#8ce0f1}}
 @keyframes roadFlow{to{transform:translateX(100vw)}}
 /* Two-way road lanes and a second train arriving at the bridge. */
-.car-one,.car-three{bottom:47px}
-.car-two{bottom:14px;animation-direction:reverse}
-.car-one:after,.car-three:after{content:"";position:absolute;right:3px;top:5px;width:5px;height:5px;background:#fff2a8;box-shadow:0 0 5px #fff2a8}
-.car-two:after{content:"";position:absolute;left:3px;top:5px;width:5px;height:5px;background:#e97868;box-shadow:0 0 5px #e97868}
-.approach-track{position:absolute;z-index:1;left:0;bottom:126px;width:48%;height:12px;background:#697789;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewX(-18deg);transform-origin:left center}
-.approach-track:after{content:"";position:absolute;left:0;right:-8%;top:2px;border-top:3px dashed #d8c37b}
-.approach-train{position:absolute;z-index:4;left:-190px;bottom:121px;width:170px;height:38px;background:#e25d4e;border:4px solid var(--ink);animation:approachTrain 13s linear infinite;box-shadow:8px 8px 0 #33465e}
-.approach-train:before{content:"";position:absolute;right:-19px;top:9px;border-width:8px 0 8px 19px;border-style:solid;border-color:transparent transparent transparent var(--ink)}
-.approach-train:after{content:"";position:absolute;left:10px;bottom:-14px;width:145px;border-top:9px double var(--ink)}
-.approach-train span{display:inline-block;width:26px;height:18px;margin:7px 0 0 10px;background:#9be4ee;border:3px solid var(--ink)}
-.approach-train b{font-size:7px;margin-left:8px;color:#fff}
-@keyframes approachTrain{0%{transform:translateX(0)}65%{transform:translateX(62vw)}80%,100%{transform:translateX(95vw)}}
 /* Separate celestial bodies follow opposite, complete arcs. */
 .sun,.moon{position:absolute;z-index:1;left:4%;top:190px;width:82px;height:82px;border-radius:50%;transition:opacity 0.5s ease}
 .sun{
@@ -85,7 +63,6 @@ html.phase-night, body.phase-night { color-scheme: dark; }
 }
 .moon:before{width:13px;height:13px;left:18px;top:20px}
 .moon:after{width:8px;height:8px;right:18px;bottom:18px}
-.water-tower{display:none}
 
 /* ===== Living city: scrolling skyline, two-way traffic, birds, leaves, wind ===== */
 .city-backdrop{overflow:hidden;padding:0;display:block;gap:0}
@@ -110,7 +87,6 @@ html.phase-night, body.phase-night { color-scheme: dark; }
 /* Train on the bridge: warm windows at night, steady headlight */
 .train{animation-duration:15s}
 .train:before{content:"";position:absolute;right:-4px;top:16px;width:7px;height:9px;background:#fff2a8;box-shadow:0 0 6px #fff2a8}
-.phase-night .train-window,.phase-night .approach-train span,.phase-dusk .train-window{background:#ffd35a;box-shadow:0 0 6px #ffd35a}
 .phase-night .train:before{box-shadow:0 0 8px 2px #fff2a8,18px 0 18px rgba(255, 242, 168, 0.3)}
 
 /* Ambient life */
@@ -146,36 +122,23 @@ html.phase-night, body.phase-night { color-scheme: dark; }
 }
 .leaf-layer{display:none}
 
-
 /* ===== Site-wide day / night theme ===== */
 body{transition:background .5s ease,color .5s ease}
-.content-shell,.footer{transition:background .5s ease,color .5s ease,border-color .5s ease}
 .phase-night{--cream:#0a0f1d;--ink:#e8ecf8;--line:#232e48}
 .phase-night{background:#0a0f1d;color:#e8ecf8}
-.phase-night .tag{background:#1d2740;color:#e8ecf8;border-color:#5b6b95}
-.phase-night .stats-card{border-color:#5b6b95}.phase-night .stats-card span,.phase-night .year,.phase-night .timeline p,.phase-night .mini-note{color:#9aa8cc}
-.phase-night .section-label{color:#8fb4d6}
 .phase-night h2 em,.phase-night .hero h1 em{color:#a28cff}
-.phase-night .timeline,.phase-night .project{border-color:#5b6b95}
-.phase-night .footer{background:#0b1020}
 .phase-night .hero h1{text-shadow:4px 4px #00000066;color:#fff}
-.phase-night .hero-intro,.phase-night .hero-role,.phase-night .kicker{color:#e8ecf8}
+.phase-night .kicker{color:#e8ecf8}
 .phase-night nav{color:#b9cbea}.phase-night nav a:hover{color:#ffd35a}
 .phase-night .status{background:#1d274066;border-color:#5b6b95;color:#e8ecf8}
-.phase-night .edit-button{background:#ffd35a;color:#111827}
-.phase-night .live-clock,.phase-night .live-clock small{color:#cfe0f5}
 .phase-night .topbar{border-color:#ffffff22}
 .phase-night dialog{background:#1a2338;color:#e8ecf8}.phase-night input,.phase-night textarea{background:#101728;color:#e8ecf8;border-color:#5b6b95}
 .phase-dusk{--cream:#2a2540;background:#2a2540;color:#f5ecf0}
-.phase-dusk .tag{background:#3a3356;color:#f5ecf0;border-color:#8d7fb0}
-.phase-dusk .footer{background:#1a1730}
-.phase-dusk .hero-intro,.phase-dusk .hero-role,.phase-dusk .kicker{color:#fff}
-.phase-dusk .stats-card span,.phase-dusk .year,.phase-dusk .timeline p,.phase-dusk .mini-note{color:#c9bcd9}
+.phase-dusk .kicker{color:#fff}
 .phase-dusk nav{color:#ffe3c2}
 .phase-dawn{--cream:#fdf1e4;background:#fdf1e4}
 
 .city-track{animation:none!important;transform:none!important}
-.approach-track,.approach-train{display:none!important}
 
 .city-track{width:100%}.city-track .city-set{flex:0 0 100%}.city-track .city-set:nth-child(2){display:none}
 
@@ -208,8 +171,8 @@ body{transition:background .5s ease,color .5s ease}
 .building{border:3px solid #2b3f57;box-shadow:inset 6px 0 #ffffff14,inset -6px 0 #00000014;padding:14px 10px;gap:9px}
 .building:before{content:"";position:absolute;top:-14px;left:-3px;right:-3px;height:11px;background:inherit;border:3px solid #2b3f57;filter:brightness(.88)}
 .building:after{content:"";position:absolute;top:-30px;left:55%;width:10px;height:14px;clip-path:none;background:#2b3f57;border:0;box-shadow:-24px 6px 0 #2b3f57}
-.b2:after,.b6:after{width:3px;height:24px;top:-38px;box-shadow:none}
-.b4:after,.b8:after{display:none}
+.b2:after{width:3px;height:24px;top:-38px;box-shadow:none}
+.b4:after{display:none}
 .building i{flex:0 0 12px;width:12px;height:16px;animation:none!important;background:#a9d3e6;border:2px solid #2b3f57;box-shadow:inset 3px 0 #ffffff55}
 .phase-night .building i{background:#1b2740;box-shadow:none}
 .phase-night .building i:nth-child(3n+1),.phase-night .building i:nth-child(5n){background:#ffd978;box-shadow:0 0 7px #ffd35a}
@@ -225,8 +188,6 @@ body{transition:background .5s ease,color .5s ease}
 .tree-row .tree{position:absolute;bottom:0;transform-origin:50% 100%;animation:treeSway var(--sw,5s) ease-in-out var(--sd,0s) infinite alternate}
 .tree svg{display:block;overflow:visible}
 .tree .tk{fill:#6b4a33}.tree .tc1{fill:#3f8f4f}.tree .tc2{fill:#58ad5f}.tree .tc3{fill:#7bc86f}.tree .tc4{fill:#2f7541}
-.tree.autumn .tc1{fill:#c0602f}.tree.autumn .tc2{fill:#dd8a38}.tree.autumn .tc3{fill:#efb449}.tree.autumn .tc4{fill:#9a4528}
-.tree.pine .tc1{fill:#2f7a4a}.tree.pine .tc2{fill:#3f9558}.tree.pine .tc3{fill:#58b06c}
 .phase-night .tree, .phase-dusk .tree, .phase-dawn .tree { filter: none !important; }
 @keyframes treeSway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.6deg)}}
 
@@ -235,35 +196,23 @@ body{transition:background .5s ease,color .5s ease}
 .plane .pf{position:absolute;inset:0}
 .plane .trail{position:absolute;right:74px;top:12px;width:260px;height:3px;background:linear-gradient(270deg,#ffffffcc,#ffffff66 35%,transparent);border-radius:2px;filter:blur(.4px);animation:trailFade 1s linear infinite alternate;animation:none}
 .plane svg{position:absolute;right:0;top:0;display:block;overflow:visible}
-.plane .pb{fill:#f4f6fa;stroke:#4a5a70;stroke-width:1.5}.plane .pw{fill:#c9d2de;stroke:#4a5a70;stroke-width:1.5}.plane .pl{fill:#e0453a;animation:planeBlink 1.2s steps(2,end) infinite}
+.plane .pb{fill:#f4f6fa;stroke:#4a5a70;stroke-width:1.5}.plane .pw{fill:#c9d2de;stroke:#4a5a70;stroke-width:1.5}
 .phase-night .plane .pb{fill:#aebbd4}.phase-night .plane .pw{fill:#8a98b4}.phase-night .plane .trail{background:linear-gradient(270deg,#cfd8f088,#cfd8f044 35%,transparent)}
 .phase-dusk .plane .trail{background:linear-gradient(270deg,#ffd9c0cc,#ffd9c066 35%,transparent)}
-@keyframes planeBlink{50%{opacity:.15}}
 
-.plane .pk rect{fill:#6f8bb0}.plane .pc{fill:#6f8bb0}.plane .pb{stroke-linejoin:round}
+.plane .pk rect{fill:#6f8bb0}.plane .pb{stroke-linejoin:round}
 .phase-night .plane .pk rect{fill:#ffd35a}
 
 .scene{min-height:max(780px,100vh)}.hero{align-items:start;padding-top:100px}
 body{background:#4c5765}
 .phase-night,.phase-dusk,.phase-dawn{background:#4c5765}
 
-
 /* About link top-left, larger; edit button lives inside the about dialog */
 .topbar nav{margin-left:0;margin-right:auto}
 .topbar nav a{display:inline-block;font:15px "Press Start 2P",monospace;color:#fff;background:#1b2333;padding:14px 18px;border:3px solid #1b2333;box-shadow:4px 4px #00000055;letter-spacing:1px}
 .topbar nav a:hover{background:#ffd35a;color:#1b2333}
-.about-box{padding:27px}.about-box p{font-size:15px;line-height:1.8;margin:0 0 6px;min-height:60px}
-#aboutDialog{width:min(560px,calc(100% - 30px))}
-#aboutDialog .edit-button{cursor:pointer}
-.phase-night #aboutDialog{background:#1a2338;color:#e8ecf8}
 @media(max-width:760px){.topbar nav{display:block}.topbar nav a{font-size:11px;padding:10px 12px}}
 /* City street sign */
-.road-sign{left:4%;bottom:112px;transform:none;min-width:250px;padding:14px 20px 12px;background:#14804a;color:#fff;border:4px solid #fff;outline:4px solid #14804a;border-radius:8px;box-shadow:0 6px 0 #00000055;font:400 12px/1.5 "Press Start 2P",monospace;letter-spacing:1px;text-transform:uppercase;text-shadow:2px 2px #0b4d2b;z-index:6}
-.road-sign b{display:block;font-size:19px;font-weight:900;letter-spacing:2px;margin-top:6px;-webkit-text-stroke:1px #fff;text-shadow:3px 3px #0b4d2b}
-.road-sign:before,.road-sign:after{content:"";position:absolute;bottom:-36px;width:9px;height:32px;background:linear-gradient(90deg,#9aa5b5,#d7dde6,#7b8798);border:0;left:auto;margin:0}
-.road-sign:before{left:34px}.road-sign:after{right:34px;left:auto;border-left:0}
-.phase-night .road-sign{box-shadow:0 0 18px #1fd17a66,0 6px 0 #00000055}
-@media(max-width:760px){.road-sign{min-width:190px;font-size:9px;transform:none;left:3%}.road-sign b{font-size:14px}}
 
 /* Mobile responsive enhancements */
 @media (max-width: 760px) {
@@ -293,58 +242,6 @@ body{background:#4c5765}
     font-size: 16px;
     line-height: 1.3;
   }
-  .world-console {
-    position: static;
-    margin: 4px 0 0;
-    width: 100%;
-    max-width: 250px;
-    padding: 8px 10px;
-    box-shadow: 3px 3px #111827;
-    border-width: 2px;
-    z-index: 5;
-  }
-  .console-top {
-    font-size: 8px;
-    padding-bottom: 6px;
-    margin-bottom: 6px;
-  }
-  .world-orbit {
-    height: 24px;
-    margin-bottom: 6px;
-  }
-  .world-orbit i, .world-orbit b {
-    width: 10px;
-    height: 10px;
-    bottom: 5px;
-  }
-  .world-orbit b {
-    width: 6px;
-    height: 6px;
-    bottom: 12px;
-  }
-  .world-console label {
-    font-size: 7px;
-  }
-  .world-console input {
-    margin: 4px 0 4px;
-  }
-  .live-mode {
-    font-size: 7px;
-    padding: 4px 6px;
-  }
-  .road-sign {
-    left: 2%;
-    bottom: 85px;
-    min-width: 140px;
-    padding: 8px 10px 6px;
-    font-size: 8px;
-  }
-  .road-sign b {
-    font-size: 11px;
-    margin-top: 3px;
-  }
-  .road-sign:before { left: 15px; }
-  .road-sign:after { right: 15px; }
 }
 
 /* ==========================================================================
@@ -358,7 +255,7 @@ body, button, input, textarea {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
-.kicker, .hero-role, .live-clock small, .world-console label, .road-sign, .status {
+.kicker,.status {
   font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
   letter-spacing: 0.3px;
   font-weight: 600;
@@ -451,16 +348,6 @@ body {
 }
 
 /* Responsive City Street Sign */
-.road-sign {
-  bottom: clamp(75px, 13vh, 130px) !important;
-  left: clamp(2%, 3vw, 5%) !important;
-  padding: clamp(8px, 1.4vh, 14px) clamp(10px, 1.8vw, 20px) !important;
-  min-width: clamp(130px, 18vw, 260px) !important;
-  font-size: clamp(8px, 1vh, 11px) !important;
-}
-.road-sign b {
-  font-size: clamp(11px, 1.6vh, 18px) !important;
-}
 
 /* ==========================================================================
    MODERN PLAZA ARCHITECTURE
@@ -730,34 +617,6 @@ body {
 }
 
 /* Plaza Roof Features */
-.roof-spire {
-  position: absolute;
-  top: -26px;
-  left: 50%;
-  width: 3px;
-  height: 26px;
-  background: #233446;
-  transform: translateX(-50%);
-  border-radius: 2px 2px 0 0;
-}
-.roof-spire:after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  background: #ff4747;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  box-shadow: 0 0 6px #ff4747;
-  animation: redBeacon 1.4s ease-in-out infinite alternate;
-}
-.roof-spire.tall {
-  top: -42px;
-  height: 42px;
-  width: 4px;
-}
 .roof-antenna {
   position: absolute;
   top: -28px;
@@ -800,38 +659,6 @@ body {
   font-family: sans-serif;
   color: #ffd35a;
   font-weight: 800;
-}
-.roof-stepped {
-  position: absolute;
-  top: -12px;
-  left: 18%;
-  right: 18%;
-  height: 12px;
-  background: #32475e;
-  border: 2px solid #1a2738;
-  border-bottom: 0;
-}
-.roof-stepped:after {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 22%;
-  right: 22%;
-  height: 10px;
-  background: #27384a;
-  border: 2px solid #1a2738;
-  border-bottom: 0;
-}
-.roof-deco {
-  position: absolute;
-  top: -14px;
-  left: 8%;
-  right: 8%;
-  height: 14px;
-  background: #3a5068;
-  border: 2px solid #1a2738;
-  border-bottom: 0;
-  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
 }
 
 /* Plaza Entrance Lobby */
@@ -965,31 +792,6 @@ body {
   .hero h1 {
     font-size: 15px;
     line-height: 1.25;
-  }
-  .world-console {
-    position: static !important;
-    width: 100%;
-    max-width: 240px;
-    padding: 6px 8px;
-    box-shadow: 3px 3px #111827;
-    border-width: 2px;
-    margin: 2px 0 0 !important;
-  }
-  .world-orbit {
-    height: 18px;
-    margin-bottom: 4px;
-  }
-  .world-orbit i, .world-orbit b {
-    width: 8px;
-    height: 8px;
-    bottom: 3px;
-  }
-  .world-console input {
-    margin: 2px 0 3px;
-  }
-  .live-mode {
-    font-size: 6.5px;
-    padding: 3px 5px;
   }
 
   /* Show only 5 plaza towers on mobile so they look majestic and properly spaced */
@@ -1341,9 +1143,6 @@ body {
 }
 
 /* Hide the old world-console completely */
-.world-console {
-  display: none !important;
-}
 
 /* ==========================================================================
    AUTHENTIC RAILWAY TRACKS (WOODEN TIES + STEEL RAILS)
@@ -1776,9 +1575,6 @@ body {
     padding: 4px 8px;
     gap: 6px;
   }
-  .capsule-icon {
-    font-size: 10px;
-  }
   .time-slider-capsule input[type="range"] {
     width: 65px;
   }
@@ -1817,9 +1613,6 @@ body {
 }
 .tree-row {
   z-index: 2 !important;
-}
-.road-sign {
-  z-index: 8 !important;
 }
 .road {
   z-index: 5 !important;
@@ -1927,17 +1720,6 @@ body {
 /* ==========================================================================
    ROAD SIGN PLACEMENT & FOREGROUND ELEVATION
    ========================================================================== */
-.road-sign {
-  position: absolute !important;
-  left: clamp(20px, 4vw, 60px) !important;
-  bottom: clamp(95px, 16vh, 140px) !important;
-  z-index: 8 !important; /* Above bridge, rails, cars and pond */
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), 0 3px 0 var(--ink) !important;
-}
-.road-sign:before, .road-sign:after {
-  height: clamp(34px, 5.5vh, 48px) !important;
-  bottom: clamp(-38px, -6vh, -52px) !important;
-}
 
 /* ==========================================================================
    NIGHT SKY: TWINKLING STARS & METEOR SHOOTING STARS
@@ -2018,34 +1800,17 @@ body {
 }
 
 /* Road sign forward elevation and position */
-.road-sign {
-  left: clamp(24px, 4vw, 70px) !important;
-  bottom: clamp(60px, 10vh, 90px) !important; /* Positioned directly on the road embankment in front of bridge */
-  z-index: 10 !important; /* Forefront layer */
-  box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 2px 0 var(--ink) !important;
-}
-.road-sign:before, .road-sign:after {
-  height: clamp(22px, 3.5vh, 32px) !important;
-  bottom: clamp(-24px, -3.8vh, -34px) !important;
-  z-index: 10 !important;
-}
 
 /* Ensure road sign sits completely in the foreground on top of the bridge */
 .scene-bottom {
   overflow: visible !important;
-}
-.road-sign {
-  left: clamp(24px, 4vw, 70px) !important;
-  bottom: clamp(60px, 10vh, 90px) !important;
-  z-index: 99 !important;
-  pointer-events: auto !important;
 }
 
 /* ==========================================================================
    PERFORMANCE & INSTANT SMOOTH DAY/NIGHT TRANSITION (LAG & STUTTER REMOVAL)
    ========================================================================== */
 /* Eliminate heavy universal transitions that cause lag during sliding */
-body, .content-shell, .footer {
+body {
   transition: background-color 0.4s ease, border-color 0.4s ease !important;
 }
 .building, .building *, .facade, .facade *, .px-win, .px-win::before, .px-win::after, .tree, .road, .bridge, .scene, .city-track, .city-backdrop {
@@ -2508,9 +2273,6 @@ body, .content-shell, .footer {
 }
 
 /* Road sign completely removed */
-.road-sign {
-  display: none !important;
-}
 
 /* ==========================================================================
    POLISHED RESPONSIVE ADJUSTMENTS
@@ -2533,9 +2295,6 @@ body, .content-shell, .footer {
   .time-slider-capsule {
     padding: 3px 6px !important;
     gap: 4px !important;
-  }
-  .capsule-icon {
-    font-size: 9px !important;
   }
   .time-slider-capsule input[type="range"] {
     width: 40px !important;
@@ -2703,15 +2462,9 @@ body, .content-shell, .footer {
   }
 }
 
-
-
 /* ==========================================================================
    ORANGE TABBY CAT PERCHED ON HAKKIMDA BUTTON
    ========================================================================== */
-.nav-about-wrap {
-  position: relative !important;
-  display: inline-block !important;
-}
 
 .hakkimda-cat {
   position: absolute;
@@ -2833,7 +2586,6 @@ body, .content-shell, .footer {
   }
 }
 
-
 /* Navigation wrapper for top-left cat buttons (Hakkımda, İletişim ve CV İndir) */
 .nav-top-buttons {
   display: flex !important;
@@ -2895,7 +2647,6 @@ body, .content-shell, .footer {
     gap: 12px !important;
   }
 }
-
 
 /* ==========================================================================
    FLUID SCREEN SCALE & ADAPTATION (NO VERTICAL SCROLL ON ANY MONITOR)
@@ -3864,59 +3615,10 @@ body {
 .ground-acorn.ga-5 { left: 42px; bottom: 3px; transform: rotate(-15deg); }   /* Ağaç dibinde */
 
 /* 4. Dense Layered Forest (Köprünün Altındaki Topraktan Yükselip Binaların Arasına Giren Orman) */
-.dense-forest-layer {
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 3 !important;
-  overflow: visible !important;
-}
-.dense-forest-wrapper {
-  position: absolute !important;
-  inset: 0 !important;
-}
-.forest-node {
-  position: absolute !important;
-  transform-origin: 50% 100%;
-  animation: treeSway var(--sw, 4.5s) ease-in-out var(--sd, 0s) infinite alternate;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
-}
-.forest-node svg {
-  display: block !important;
-  overflow: visible !important;
-}
 
 /* Forest Palette Elements */
-.forest-node .tk { fill: #4a2d18; }
-.forest-node .tc1 { fill: #2e7d32; }
-.forest-node .tc2 { fill: #43a047; }
-.forest-node .tc3 { fill: #66bb6a; }
-.forest-node .tc4 { fill: #1b5220; }
-
-.forest-node.f-pine .tc1 { fill: #1e5a2c; }
-.forest-node.f-pine .tc2 { fill: #2e7d3e; }
-.forest-node.f-pine .tc3 { fill: #43a054; }
-.forest-node.f-pine .tc4 { fill: #123d1c; }
-
-.forest-node.f-autumn .tc1 { fill: #c45e26; }
-.forest-node.f-autumn .tc2 { fill: #dd8530; }
-.forest-node.f-autumn .tc3 { fill: #f3b044; }
-.forest-node.f-autumn .tc4 { fill: #8f3c14; }
-
-.forest-node.f-bush .tc1 { fill: #29752d; }
-.forest-node.f-bush .tc2 { fill: #388e3c; }
-.forest-node.f-bush .tc3 { fill: #5cb85c; }
-.forest-node.f-bush .tc4 { fill: #1a4d1d; }
 
 /* Day / Dusk / Night Transitions for Forest & Grand Tree */
-.phase-night .forest-layer {
-  filter: brightness(0.55) saturate(0.85);
-}
-.phase-dusk .forest-layer {
-  filter: brightness(0.82) sepia(0.2);
-}
-.phase-dawn .forest-layer {
-  filter: brightness(0.92);
-}
 
 /* ==========================================================================
    BUSHES IN THE RIGHT GAP OF THE POND (GÖLETİN SAĞINDAKİ ÇALILAR)
@@ -3945,17 +3647,6 @@ body {
 }
 
 /* Gentle Acorn Swaying in the Breeze */
-.tree-acorn {
-  transform-origin: top center;
-  animation: acornSway 3.5s ease-in-out infinite alternate;
-}
-.tree-acorn.a-right {
-  animation-delay: -1.8s;
-}
-@keyframes acornSway {
-  0%   { transform: rotate(-5deg); }
-  100% { transform: rotate(7deg); }
-}
 
 /* Scattered Acorns around Tree */
 .scattered-acorns {
@@ -3973,7 +3664,6 @@ body {
 .ground-acorn.ga-3 { left: 42px; bottom: 0px; transform: rotate(-10deg); }
 .ground-acorn.ga-4 { left: 130px; bottom: 2px; transform: rotate(35deg); }
 .ground-acorn.ga-5 { left: 154px; bottom: 4px; transform: rotate(-15deg); }
-.ground-acorn.ga-6 { left: 178px; bottom: 1px; transform: rotate(20deg); }
 
 .phase-night .squirrel-habitat {
   filter: brightness(0.72) saturate(0.85);
@@ -4410,9 +4100,6 @@ body {
     gap: 12px !important;
     flex-wrap: wrap !important;
   }
-  .nav-btn-wrapper {
-    position: relative !important;
-  }
   .hakkimda-cat {
     width: 46px !important;
     height: 40px !important;
@@ -4620,9 +4307,6 @@ body {
     bottom: 56px !important;
     height: 48px !important;
   }
-  .landscape-shelf {
-    height: 60px !important;
-  }
   .squirrel-habitat {
     left: 12px !important;
     width: 120px !important;
@@ -4762,7 +4446,6 @@ body {
   }
 }
 
-
 /* ==========================================================================
    SMOOTH 60/120FPS GPU HARDWARE ACCELERATION & LAYER PROMOTION
    ========================================================================== */
@@ -4831,16 +4514,13 @@ body {
   width: 115px !important;
 }
 
-
 /* ==========================================================================
    1. CUSTOM PIXEL CURSORS (RETRO 16-BIT İMLEÇLER)
    ========================================================================== */
 html, body {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM10 10h1v1h-1zM0 11h1v1h-1zM11 11h1v1h-1zM0 12h1v1h-1zM7 12h5v1h-5zM0 13h1v1h-1zM2 13h2v1h-2zM6 13h1v1h-1zM0 14h2v1h-2zM4 14h1v1h-1zM7 14h1v1h-1zM0 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM6 18h2v1h-2z' fill='%23000000'/%3E%3Cpath d='M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h9v1h-9zM1 11h10v1h-10zM1 12h6v1h-6zM1 13h1v1h-1zM4 13h2v1h-2zM5 14h2v1h-2zM5 15h2v1h-2zM6 16h2v1h-2zM6 17h2v1h-2z' fill='%23ffffff'/%3E%3C/svg%3E") 0 0, auto !important;
 }
-a, button, input[type="button"], input[type="submit"], input[type="reset"], input[type="range"], select,
-.clickable, .grass-squirrel, .pond-fountain, .hakkimda-cat, .cat-bw, .icon-button, .time-slider-capsule,
-.tag, .park-bench-spot, .pond-swimmer {
+a,button,input[type="button"],input[type="submit"],input[type="reset"],input[type="range"],select,.grass-squirrel,.pond-fountain,.hakkimda-cat,.cat-bw,.time-slider-capsule,.park-bench-spot,.pond-swimmer {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h2v1h-2zM3 1h1v1h-1zM6 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM6 4h1v1h-1zM3 5h1v1h-1zM6 5h4v1h-4zM3 6h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM2 8h2v1h-2zM6 8h1v1h-1zM10 8h1v1h-1zM13 8h2v1h-2zM1 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM1 12h1v1h-1zM5 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM2 13h1v1h-1zM15 13h1v1h-1zM2 14h1v1h-1zM15 14h1v1h-1zM3 15h1v1h-1zM14 15h1v1h-1zM3 16h1v1h-1zM14 16h1v1h-1zM4 17h1v1h-1zM13 17h1v1h-1zM4 18h1v1h-1zM13 18h1v1h-1zM5 19h8v1h-8z' fill='%23000000'/%3E%3Cpath d='M4 1h2v1h-2zM4 2h2v1h-2zM4 3h2v1h-2zM4 4h2v1h-2zM4 5h2v1h-2zM4 6h2v1h-2zM7 6h3v1h-3zM4 7h2v1h-2zM7 7h3v1h-3zM4 8h2v1h-2zM7 8h3v1h-3zM11 8h2v1h-2zM2 9h2v1h-2zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM13 9h2v1h-2zM2 10h2v1h-2zM5 10h1v1h-1zM7 10h3v1h-3zM11 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM5 11h1v1h-1zM7 11h3v1h-3zM11 11h1v1h-1zM13 11h2v1h-2zM2 12h3v1h-3zM6 12h5v1h-5zM12 12h3v1h-3zM3 13h12v1h-12zM3 14h12v1h-12zM4 15h10v1h-10zM4 16h10v1h-10zM5 17h8v1h-8zM5 18h8v1h-8z' fill='%23ffffff'/%3E%3C/svg%3E") 5 0, pointer !important;
 }
 
@@ -4896,55 +4576,8 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
   pointer-events: none;
   z-index: 1;
 }
-.pond-lamp-glow {
-  position: absolute;
-  top: 0;
-  width: clamp(26px, 4vw, 42px);
-  height: 100%;
-  opacity: 0;
-  background: linear-gradient(180deg, rgba(254, 240, 138, 0.45) 0%, rgba(251, 191, 36, 0.22) 50%, transparent 95%);
-  filter: blur(1.5px);
-  transform-origin: top center;
-  transition: opacity 0.8s ease;
-}
-.pond-lamp-glow.left { left: 18%; animation: lampGlowWiggle 3.2s ease-in-out infinite alternate; }
-.pond-lamp-glow.center { left: 47%; animation: lampGlowWiggle 2.8s ease-in-out -1.2s infinite alternate; }
-.pond-lamp-glow.right { left: 78%; animation: lampGlowWiggle 3.5s ease-in-out -2s infinite alternate; }
-
-.phase-night .pond-lamp-glow {
-  opacity: 0.88;
-}
-.phase-dusk .pond-lamp-glow {
-  opacity: 0.55;
-}
-@keyframes lampGlowWiggle {
-  0% { transform: scaleX(0.85) skewX(-2deg); opacity: 0.75; }
-  50% { transform: scaleX(1.15) skewX(2deg); opacity: 0.95; }
-  100% { transform: scaleX(0.9) skewX(-1deg); opacity: 0.8; }
-}
 
 /* Train Window Shimmer on Pond Surface (Tren Geçerken Göle Düşen Işık Huzmesi) */
-.pond-train-reflection {
-  position: absolute;
-  top: 2px;
-  left: -200px;
-  width: 260px;
-  height: 14px;
-  background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.5) 20%, rgba(251, 191, 36, 0.75) 50%, rgba(254, 240, 138, 0.5) 80%, transparent 100%);
-  filter: blur(2px);
-  opacity: 0;
-  pointer-events: none;
-}
-.phase-night .pond-train-reflection {
-  opacity: 0.75;
-  animation: pondTrainReflect 18s linear infinite;
-}
-@keyframes pondTrainReflect {
-  0%, 15% { transform: translateX(0); opacity: 0; }
-  25% { opacity: 0.8; }
-  75% { opacity: 0.8; }
-  85%, 100% { transform: translateX(calc(100vw + 300px)); opacity: 0; }
-}
 
 /* ==========================================================================
    4. POND UNDERWATER: KOI FISH & WATER BUBBLES (KOİ BALIKLARI & FISKİYE KABARCIKLARI)
@@ -5213,9 +4846,6 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
 .firefly.ff-2 { left: 14%; bottom: 95px; animation-duration: 5.6s, 2.8s; animation-delay: -1.2s, -0.6s; }
 .firefly.ff-3 { left: 22%; bottom: 70px; animation-duration: 4.2s, 1.9s; animation-delay: -2.5s, -1.1s; }
 .firefly.ff-4 { left: 30%; bottom: 45px; animation-duration: 6.0s, 3.1s; animation-delay: -0.8s, -1.8s; }
-.firefly.ff-5 { left: 72%; bottom: 50px; animation-duration: 5.1s, 2.5s; animation-delay: -3.2s, -0.4s; }
-.firefly.ff-6 { left: 82%; bottom: 75px; animation-duration: 4.5s, 2.1s; animation-delay: -1.7s, -1.3s; }
-.firefly.ff-7 { left: 18%; bottom: 120px; animation-duration: 5.8s, 2.6s; animation-delay: -2.1s, -0.9s; }
 
 @keyframes fireflyFloat {
   0% { transform: translate3d(0, 0, 0); }
@@ -5610,7 +5240,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   filter: none !important;
 }
 
-
 /* ==========================================================================
    13. UI/UX ACCESSIBILITY & FOCUS ENHANCEMENTS
    ========================================================================== */
@@ -5713,46 +5342,10 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   border-radius: 2px 2px 0 0 !important;
   z-index: 3 !important;
 }
-.roof-penthouse.small {
-  width: 18px !important;
-  height: 10px !important;
-  top: -10px !important;
-}
 
 /* 4. Art Deco Stepped Setback & Decorative Pyramidal Crown */
-.roof-artdeco-crown {
-  position: absolute !important;
-  top: -20px !important;
-  left: 15% !important;
-  right: 15% !important;
-  height: 20px !important;
-  background: linear-gradient(180deg, #a89f91 0%, #635748 100%) !important;
-  clip-path: polygon(25% 0%, 75% 0%, 85% 50%, 100% 100%, 0% 100%, 15% 50%) !important;
-  border: 2px solid #241d15 !important;
-  z-index: 3 !important;
-}
-.roof-artdeco-crown::after {
-  content: "" !important;
-  position: absolute !important;
-  top: -8px !important;
-  left: 45% !important;
-  width: 3px !important;
-  height: 10px !important;
-  background: #ffd35a !important;
-  box-shadow: 0 0 5px #ffd35a !important;
-}
 
 /* 5. Modernist 45° Sloped Glass Crown & Parabolic Satellite Dish */
-.roof-sloped {
-  position: absolute !important;
-  top: -18px !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: 18px !important;
-  background: linear-gradient(135deg, #94a3b8 0%, #475569 100%) !important;
-  clip-path: polygon(0% 100%, 100% 0%, 100% 100%) !important;
-  z-index: 3 !important;
-}
 .roof-satellite {
   position: absolute !important;
   top: -14px !important;
@@ -5823,39 +5416,10 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
    ========================================================================== */
 
 /* 1. Brick Building Texture & Quoins */
-.brick-building {
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0px,
-    transparent 6px,
-    rgba(15, 23, 42, 0.35) 6px,
-    rgba(15, 23, 42, 0.35) 8px
-  ) !important;
-}
 
 /* 2. Limestone Art Deco Fluted Pilasters */
-.limestone-building {
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0px,
-    transparent 16px,
-    rgba(15, 23, 42, 0.25) 16px,
-    rgba(255, 255, 255, 0.12) 17px,
-    transparent 18px
-  ) !important;
-}
 
 /* 3. Bronze & Sapphire Metallic Panel Grids */
-.bronze-building, .sapphire-building, .charcoal-building, .copper-building, .teal-building {
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0px,
-    transparent 16px,
-    rgba(0, 0, 0, 0.4) 16px,
-    rgba(255, 255, 255, 0.08) 17px,
-    transparent 18px
-  ) !important;
-}
 
 /* 4. Roof Cornices (Bina Çatı Kornişleri) */
 .bldg-cornice {
@@ -5869,16 +5433,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   border-top: 2px solid rgba(255, 255, 255, 0.25);
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
   z-index: 5;
-}
-.bldg-cornice.deco-cornice {
-  height: 8px;
-  border-top: 3px solid #ffd35a;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5), 0 0 6px rgba(255, 211, 90, 0.3);
-}
-.bldg-cornice.empire-cornice {
-  height: 9px;
-  border-top: 3px solid #60a5fa;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
 }
 
 /* 5. Fire Escapes (Yangın Merdivenleri - New York / Metropolis Stili) */
@@ -6774,7 +6328,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   stroke-width: 1 !important;
 }
 
-
 /* ===== TRAIN VISUAL REVAMP (3D BODY, GLASS REFLECTION & MECHANICAL ACCENTS) ===== */
 .t-glass-glare {
   opacity: 0.35;
@@ -6798,7 +6351,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
 .phase-night .t-pilot line[stroke="#facc15"] {
   filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.6));
 }
-
 
 /* ===== VEHICLES VISUAL REVAMP (3D BODY, INTERIOR LIGHTING & PASSENGERS) ===== */
 .veh-glare {
@@ -6861,7 +6413,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
 .phase-dusk .veh-neon {
   filter: drop-shadow(0 0 3px #00ffff) !important;
 }
-
 
 /* ===== AIRLINER ENHANCEMENTS (STROBES, BEACONS, TWIN CONTRAILS & 3D DETAILS) ===== */
 .plane {
@@ -6944,7 +6495,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   fill: #fde047 !important;
   filter: drop-shadow(0 0 3px #facc15);
 }
-
 
 /* ===== ENHANCED AMBIENT LIFE: BIRDS, 3D LEAVES, GHIBLI WIND & PROMINENT PLANE ===== */
 .plane {
@@ -7139,7 +6689,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   75% { opacity: 0.36; }
   100% { transform: translate3d(calc(100vw + 200px), 0, 0); opacity: 0; }
 }
-
 
 /* ===== MEADOW, BIRCH TREE, POND & WILDLIFE COMPLETE REVAMP ===== */
 
@@ -7435,7 +6984,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   filter: drop-shadow(0 0 4px #7dd3fc);
 }
 
-
 /* ===== CRISP REALISTIC VEHICLE WHEELS & SHADOWS ===== */
 .wheel-group {
   shape-rendering: geometricPrecision;
@@ -7446,9 +6994,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
 .wh-neon {
   filter: drop-shadow(0 0 3px #00ffff);
 }
-
-
-
 
 /* ==========================================================================
    DAYTIME VS. NIGHT & RAIN LIGHTING SYSTEM (DEFINITIVE FIX)
@@ -7549,7 +7094,6 @@ body:not(.phase-night):not(.phase-dusk) .lamp-ground-glow {
   visibility: hidden !important;
   pointer-events: none !important;
 }
-
 
 /* 2. SADECE GECE (NIGHT & DUSK) VEYA YAĞMURLU (RAIN-ACTIVE) MODLARDA AÇILSIN */
 html.phase-night .veh .hl,
@@ -8007,37 +7551,6 @@ body.phase-day .p10.la-sunset-tower {
 /* ==========================================================================
    HERO FLOATING SPEECH BUBBLE & TACTILE RETRO INTERACTION POLISH
    ========================================================================== */
-.speech {
-  animation: speechFloat 4s ease-in-out infinite alternate !important;
-}
-@keyframes speechFloat {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-4px); }
-}
-
-.project {
-  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
-}
-.project:hover {
-  transform: translate(-4px, -4px) !important;
-  box-shadow: 10px 10px var(--ink) !important;
-}
-
-.tag {
-  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease !important;
-}
-.tag:hover {
-  transform: translate(-2px, -2px) !important;
-  box-shadow: 3px 3px var(--ink) !important;
-}
-
-.pixel-button {
-  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
-}
-.pixel-button:hover {
-  transform: translate(-2px, -2px) !important;
-  box-shadow: 6px 6px var(--ink) !important;
-}
 
 /* ==========================================================================
    AUTHENTIC PARK FURNITURE VISUAL POLISH (BENCHES, LAMPS, BINS)
@@ -8105,50 +7618,10 @@ body.phase-day .p10.la-sunset-tower {
 }
 
 /* 2. HERO AVATAR FOOT CONTACT SHADOW ON PLATFORM */
-.avatar::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 12px;
-  right: 12px;
-  height: 8px;
-  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.35) 60%, transparent 100%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
 
 /* 3. PLATFORM 3D BEVEL & DYNAMIC DAY/NIGHT SHADOW */
-.platform {
-  box-shadow: 0 4px 0 #1b2333, 10px 14px 0 -2px rgba(30, 58, 80, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.22) !important;
-}
-.phase-night .platform {
-  box-shadow: 0 4px 0 #070b13, 10px 14px 0 -2px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.08) !important;
-}
-.phase-dusk .platform {
-  box-shadow: 0 4px 0 #1b162b, 10px 14px 0 -2px rgba(35, 20, 50, 0.6), inset 0 2px 0 rgba(254, 215, 170, 0.2) !important;
-}
 
 /* 4. HERO SIGN & SPEECH BUBBLE SHADOW ENHANCEMENTS */
-.hero-sign {
-  box-shadow: 4px 4px 0 var(--ink), 6px 6px 14px rgba(0, 0, 0, 0.25) !important;
-}
-.phase-night .hero-sign {
-  box-shadow: 4px 4px 0 #050b18, 6px 6px 18px rgba(0, 0, 0, 0.65) !important;
-}
-.phase-dusk .hero-sign {
-  box-shadow: 4px 4px 0 #1b162b, 6px 6px 14px rgba(35, 20, 50, 0.4) !important;
-}
-
-.speech {
-  box-shadow: 5px 5px 0 #284e58, 8px 8px 16px rgba(0, 0, 0, 0.2) !important;
-}
-.phase-night .speech {
-  box-shadow: 5px 5px 0 #050b18, 8px 8px 22px rgba(0, 0, 0, 0.7) !important;
-}
-.phase-dusk .speech {
-  box-shadow: 5px 5px 0 #201a35, 8px 8px 16px rgba(35, 20, 50, 0.45) !important;
-}
 
 /* 5. TOPBAR CAT PAW CONTACT SHADOWS ON BUTTON BEVEL */
 .hakkimda-cat::after {
@@ -8296,12 +7769,6 @@ body.night .city-backdrop {
 .time-slider-capsule {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 0 var(--ink) !important;
 }
-.project {
-  box-shadow: 6px 6px 0 var(--ink), 8px 10px 24px rgba(0, 0, 0, 0.22) !important;
-}
-.project:hover {
-  box-shadow: 8px 8px 0 var(--ink), 12px 14px 28px rgba(0, 0, 0, 0.32) !important;
-}
 
 /* ==========================================================================
    ADVANCED SITE-WIDE TYPOGRAPHY & TEXT VISUAL POLISH (YAZI GÖRSEL İYİLEŞTİRMELERİ)
@@ -8381,21 +7848,6 @@ html, body, button, input, textarea, select, a, span, p, h1, h2, h3 {
 }
 
 /* 3. SPEECH BUBBLE DIALOGUE */
-.speech {
-  font-family: "Press Start 2P", monospace !important;
-  font-size: clamp(10.5px, 1.15vw, 13px) !important;
-  line-height: 1.6 !important;
-  letter-spacing: 0.6px !important;
-  color: #0f172a !important;
-}
-.phase-night .speech {
-  background: #162032 !important;
-  border-color: #3b4c6e !important;
-  color: #f8fafc !important;
-}
-.phase-night .speech:after {
-  border-color: #3b4c6e transparent transparent transparent !important;
-}
 
 /* 4. TOPBAR NAVIGATION BUTTONS */
 .nav-item-wrap a {
@@ -8429,6 +7881,4 @@ html, body, button, input, textarea, select, a, span, p, h1, h2, h3 {
   letter-spacing: 0.6px !important;
   font-weight: 700 !important;
 }
-
-
 

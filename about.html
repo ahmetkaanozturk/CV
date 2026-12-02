@@ -4,11 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <!-- Cybersecurity & Hardening Headers -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self';" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()" />
   <meta name="description" content="Ahmet Kaan Öztürk — YBS Öğrencisi & Geliştirici. Eğitim, beceriler ve deneyimler." />
   <meta name="theme-color" content="#0f172a" />
   <link rel="canonical" href="https://ahmetkaanozturk.com/about.html" />
@@ -32,14 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="about.css?v=23" />
-  <script>
-    (function(){
-      var m = new Date().getHours() * 60 + new Date().getMinutes();
-      var autoTheme = (m < 360 || m >= 1155) ? "night" : "day";
-      var theme = localStorage.getItem("about-theme") || autoTheme;
-      document.documentElement.className = "phase-" + theme;
-    })();
-  </script>
+  <script src="theme-init.js?v=1"></script>
 </head>
 <body>
   <header class="bar">
@@ -213,107 +202,8 @@
     </div>
   </main>
 
-  <script>
-    const body = document.body;
-    const m = new Date().getHours() * 60 + new Date().getMinutes();
-    const autoTheme = m < 360 || m >= 1155 ? "night" : "day";
-    let theme = localStorage.getItem("about-theme") || autoTheme;
-    const btn = document.getElementById("themeBtn");
-    const apply = () => {
-      body.classList.remove("phase-night", "phase-day");
-      body.classList.add("phase-" + theme);
-      document.documentElement.className = "phase-" + theme;
-      const dayText = window.SiteLang ? window.SiteLang.t("themeDay") : "☀ GÜNDÜZ";
-      const nightText = window.SiteLang ? window.SiteLang.t("themeNight") : "☾ GECE";
-      btn.textContent = theme === "night" ? nightText : dayText;
-      btn.title = theme === "night" ? (window.SiteLang && window.SiteLang.currentLang === "en" ? "Switch to Day" : "Gündüz Moduna Geç") : (window.SiteLang && window.SiteLang.currentLang === "en" ? "Switch to Night" : "Gece Moduna Geç");
-    };
-    window.addEventListener("languagechange", apply);
-    btn.addEventListener("click", () => {
-      body.classList.add("is-switching");
-      document.documentElement.classList.add("is-switching");
-      theme = theme === "night" ? "day" : "night";
-      localStorage.setItem("about-theme", theme);
-      apply();
-    });
-    apply();
-    const clock = document.getElementById("clock");
-    const tick = () => { clock.textContent = new Date().toLocaleTimeString("tr-TR"); };
-    tick(); setInterval(tick, 1000);
-  
-    // Cat eye-tracking & grooming on About page
-    const catEl = document.getElementById("hakkimdaCat");
-    const pupilL = document.getElementById("catPupilL");
-    const pupilR = document.getElementById("catPupilR");
-    const eyeL = document.getElementById("catEyeL");
-    const eyeR = document.getElementById("catEyeR");
-
-    if (catEl && pupilL && pupilR && eyeL && eyeR) {
-      let mouseX = window.innerWidth / 2;
-      let mouseY = window.innerHeight / 2;
-
-      function updateCatEyes() {
-        const eyes = [
-          { eye: eyeL, pupil: pupilL },
-          { eye: eyeR, pupil: pupilR },
-        ];
-        eyes.forEach(({ eye, pupil }) => {
-          const rect = eye.getBoundingClientRect();
-          const eyeCenterX = rect.left + rect.width / 2;
-          const eyeCenterY = rect.top + rect.height / 2;
-          const deltaX = mouseX - eyeCenterX;
-          const deltaY = mouseY - eyeCenterY;
-          const angle = Math.atan2(deltaY, deltaX);
-          const distance = Math.hypot(deltaX, deltaY);
-          const maxRadius = 2.4;
-          const clampedDist = Math.min(maxRadius, distance / 40);
-          const px = Math.cos(angle) * clampedDist;
-          const py = Math.sin(angle) * clampedDist;
-          pupil.style.transform = `translate(${px.toFixed(2)}px, ${py.toFixed(2)}px)`;
-        });
-      }
-
-      let eyeRaf = null;
-      function queueEye() {
-        if (!eyeRaf) {
-          eyeRaf = requestAnimationFrame(() => {
-            updateCatEyes();
-            eyeRaf = null;
-          });
-        }
-      }
-      window.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        queueEye();
-      }, { passive: true });
-
-      window.addEventListener("touchmove", (e) => {
-        if (e.touches && e.touches[0]) {
-          mouseX = e.touches[0].clientX;
-          mouseY = e.touches[0].clientY;
-          queueEye();
-        }
-      }, { passive: true });
-
-      // Periodic Paw Licking
-      function triggerPawLick() {
-        if (catEl.classList.contains("is-licking")) return;
-        catEl.classList.add("is-licking");
-        updateCatEyes();
-        setTimeout(() => {
-          catEl.classList.remove("is-licking");
-          updateCatEyes();
-          setTimeout(triggerPawLick, 10000 + Math.random() * 5000);
-        }, 2600);
-      }
-      setTimeout(triggerPawLick, 4500);
-
-      catEl.addEventListener("click", () => triggerPawLick());
-      updateCatEyes();
-    }
-  </script>
-<script src="lang.js?v=136"></script>
+  <script src="page.js?v=1"></script>
+<script src="lang.js?v=137"></script>
 </body>
 </html>
 
