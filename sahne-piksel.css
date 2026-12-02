@@ -1,0 +1,373 @@
+/* Bölüm 1c sahne: Gemini piksel görselleri (img/sahne). bagla.py üretir; elle düzenleme. */
+html:root body .scene .tree-row .tree.f-oak:nth-child(odd) {
+  background: url("img/sahne/agac-mese-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .tree-row .tree.f-oak:nth-child(odd) { background-image: url("img/sahne/agac-mese-aksam.png") !important; }
+html:root.phase-dawn body .scene .tree-row .tree.f-oak:nth-child(odd) { background-image: url("img/sahne/agac-mese-aksam.png") !important; }
+html:root.phase-night body .scene .tree-row .tree.f-oak:nth-child(odd) { background-image: url("img/sahne/agac-mese-gece.png") !important; }
+html:root body .scene .tree-row .tree.f-oak:nth-child(odd) > svg { display: none !important; }
+html:root body .scene .tree-row .tree.f-oak:nth-child(even) {
+  background: url("img/sahne/agac-mese2-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .tree-row .tree.f-oak:nth-child(even) { background-image: url("img/sahne/agac-mese2-aksam.png") !important; }
+html:root.phase-dawn body .scene .tree-row .tree.f-oak:nth-child(even) { background-image: url("img/sahne/agac-mese2-aksam.png") !important; }
+html:root.phase-night body .scene .tree-row .tree.f-oak:nth-child(even) { background-image: url("img/sahne/agac-mese2-gece.png") !important; }
+html:root body .scene .tree-row .tree.f-oak:nth-child(even) > svg { display: none !important; }
+html:root body .scene .tree-row .tree.f-pine:nth-child(odd) {
+  background: url("img/sahne/agac-cam-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .tree-row .tree.f-pine:nth-child(odd) { background-image: url("img/sahne/agac-cam-aksam.png") !important; }
+html:root.phase-dawn body .scene .tree-row .tree.f-pine:nth-child(odd) { background-image: url("img/sahne/agac-cam-aksam.png") !important; }
+html:root.phase-night body .scene .tree-row .tree.f-pine:nth-child(odd) { background-image: url("img/sahne/agac-cam-gece.png") !important; }
+html:root body .scene .tree-row .tree.f-pine:nth-child(odd) > svg { display: none !important; }
+html:root body .scene .tree-row .tree.f-pine:nth-child(even) {
+  background: url("img/sahne/agac-cam2-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .tree-row .tree.f-pine:nth-child(even) { background-image: url("img/sahne/agac-cam2-aksam.png") !important; }
+html:root.phase-dawn body .scene .tree-row .tree.f-pine:nth-child(even) { background-image: url("img/sahne/agac-cam2-aksam.png") !important; }
+html:root.phase-night body .scene .tree-row .tree.f-pine:nth-child(even) { background-image: url("img/sahne/agac-cam2-gece.png") !important; }
+html:root body .scene .tree-row .tree.f-pine:nth-child(even) > svg { display: none !important; }
+html:root body .scene .tree-row .tree.f-autumn {
+  background: url("img/sahne/agac-sonbahar-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .tree-row .tree.f-autumn { background-image: url("img/sahne/agac-sonbahar-aksam.png") !important; }
+html:root.phase-dawn body .scene .tree-row .tree.f-autumn { background-image: url("img/sahne/agac-sonbahar-aksam.png") !important; }
+html:root.phase-night body .scene .tree-row .tree.f-autumn { background-image: url("img/sahne/agac-sonbahar-gece.png") !important; }
+html:root body .scene .tree-row .tree.f-autumn > svg { display: none !important; }
+html:root body .scene .tree-row .tree.f-bush {
+  background: url("img/sahne/agac-cali-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .tree-row .tree.f-bush { background-image: url("img/sahne/agac-cali-aksam.png") !important; }
+html:root.phase-dawn body .scene .tree-row .tree.f-bush { background-image: url("img/sahne/agac-cali-aksam.png") !important; }
+html:root.phase-night body .scene .tree-row .tree.f-bush { background-image: url("img/sahne/agac-cali-gece.png") !important; }
+html:root body .scene .tree-row .tree.f-bush > svg { display: none !important; }
+html:root body .scene .tree-row .tree.f-oak { width: 62px !important; height: 82px !important; }
+html:root body .scene .tree-row .tree.f-oak:nth-child(3n) { width: 71px !important; height: 94px !important; }
+html:root body .scene .tree-row .tree.f-oak:nth-child(4n+1) { width: 53px !important; height: 70px !important; }
+html:root body .scene .tree-row .tree.f-pine { width: 40px !important; height: 100px !important; }
+html:root body .scene .tree-row .tree.f-pine:nth-child(3n) { width: 46px !important; height: 115px !important; }
+html:root body .scene .tree-row .tree.f-pine:nth-child(4n+1) { width: 34px !important; height: 85px !important; }
+html:root body .scene .tree-row .tree.f-autumn { width: 54px !important; height: 70px !important; }
+html:root body .scene .tree-row .tree.f-autumn:nth-child(3n) { width: 62px !important; height: 80px !important; }
+html:root body .scene .tree-row .tree.f-autumn:nth-child(4n+1) { width: 46px !important; height: 60px !important; }
+html:root body .scene .tree-row .tree.f-bush { width: 50px !important; height: 26px !important; }
+html:root body .scene .tree-row .tree.f-bush:nth-child(3n) { width: 57px !important; height: 30px !important; }
+html:root body .scene .tree-row .tree.f-bush:nth-child(4n+1) { width: 42px !important; height: 22px !important; }
+html:root body .scene .tree-row .tree > * { display: none !important; }
+html:root body .scene .tree-row .tree::before, html:root body .scene .tree-row .tree::after { display: none !important; }
+html:root body .scene .bridge {
+  background: url("img/sahne/viyaduk-gunduz.png") left bottom / auto 100% repeat-x !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .bridge { background-image: url("img/sahne/viyaduk-aksam.png") !important; }
+html:root.phase-dawn body .scene .bridge { background-image: url("img/sahne/viyaduk-aksam.png") !important; }
+html:root.phase-night body .scene .bridge { background-image: url("img/sahne/viyaduk-gece.png") !important; }
+html:root body .scene .bridge > * { display: none !important; }
+html:root body .scene .railway-barrier-front { display: none !important; }
+html:root body .scene .bridge::before, html:root body .scene .bridge::after { display: none !important; }
+html:root body .scene .railway-catenary .catenary-mast {
+  background: url("img/sahne/direk-gunduz.png") left bottom / auto 100% no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; width: 36px !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .railway-catenary .catenary-mast { background-image: url("img/sahne/direk-aksam.png") !important; }
+html:root.phase-dawn body .scene .railway-catenary .catenary-mast { background-image: url("img/sahne/direk-aksam.png") !important; }
+html:root.phase-night body .scene .railway-catenary .catenary-mast { background-image: url("img/sahne/direk-gece.png") !important; }
+html:root body .scene .railway-catenary .catenary-mast > * { display: none !important; }
+html:root body .scene .railway-catenary .catenary-mast::before,
+html:root body .scene .railway-catenary .catenary-mast::after { display: none !important; }
+html:root body .scene .rail-train {
+  background: url("img/sahne/tren-gunduz.png") left bottom / auto 100% no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; width: 938px !important; height: 60px !important;
+}
+html:root.phase-dusk body .scene .rail-train { background-image: url("img/sahne/tren-aksam.png") !important; }
+html:root.phase-dawn body .scene .rail-train { background-image: url("img/sahne/tren-aksam.png") !important; }
+html:root.phase-night body .scene .rail-train { background-image: url("img/sahne/tren-gece.png") !important; }
+html:root body .scene .rail-train > svg { display: none !important; }
+html:root body .scene .pond-train-reflection-follower { display: none !important; }
+html:root body .scene .bridge-landscape .grass-bank {
+  background: url("img/sahne/serit-cimen-gunduz.png") left bottom / auto 48px repeat-x !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .bridge-landscape .grass-bank { background-image: url("img/sahne/serit-cimen-aksam.png") !important; }
+html:root.phase-dawn body .scene .bridge-landscape .grass-bank { background-image: url("img/sahne/serit-cimen-aksam.png") !important; }
+html:root.phase-night body .scene .bridge-landscape .grass-bank { background-image: url("img/sahne/serit-cimen-gece.png") !important; }
+html:root body .scene .bridge-landscape .panoramic-trail-ribbon {
+  background: url("img/sahne/serit-patika-gunduz.png") left center / auto 24px repeat-x !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .bridge-landscape .panoramic-trail-ribbon { background-image: url("img/sahne/serit-patika-aksam.png") !important; }
+html:root.phase-dawn body .scene .bridge-landscape .panoramic-trail-ribbon { background-image: url("img/sahne/serit-patika-aksam.png") !important; }
+html:root.phase-night body .scene .bridge-landscape .panoramic-trail-ribbon { background-image: url("img/sahne/serit-patika-gece.png") !important; }
+html:root body .scene .bridge-landscape .bushes-cluster {
+  background: url("img/sahne/agac-cali-gunduz.png") left bottom / auto 100% repeat-x !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .bridge-landscape .bushes-cluster { background-image: url("img/sahne/agac-cali-aksam.png") !important; }
+html:root.phase-dawn body .scene .bridge-landscape .bushes-cluster { background-image: url("img/sahne/agac-cali-aksam.png") !important; }
+html:root.phase-night body .scene .bridge-landscape .bushes-cluster { background-image: url("img/sahne/agac-cali-gece.png") !important; }
+html:root body .scene .bridge-landscape .bushes-cluster > * { display: none !important; }
+html:root body .scene .bridge-landscape .roadside-flora,
+html:root body .scene .bridge-landscape .bank-flora-cluster,
+html:root body .scene .bridge-landscape .stepping-stones,
+html:root body .scene .bridge-landscape .scattered-acorns { display: none !important; }
+html:root body .scene .meadow-street-lamp {
+  background: url("img/sahne/lamba-gunduz.png") center bottom / auto 100% no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .meadow-street-lamp { background-image: url("img/sahne/lamba-aksam.png") !important; }
+html:root.phase-dawn body .scene .meadow-street-lamp { background-image: url("img/sahne/lamba-aksam.png") !important; }
+html:root.phase-night body .scene .meadow-street-lamp { background-image: url("img/sahne/lamba-gece.png") !important; }
+html:root body .scene .meadow-street-lamp > svg { display: none !important; }
+html:root body .scene .park-trash-bin {
+  background: url("img/sahne/cop-gunduz.png") center bottom / auto 100% no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .park-trash-bin { background-image: url("img/sahne/cop-aksam.png") !important; }
+html:root.phase-dawn body .scene .park-trash-bin { background-image: url("img/sahne/cop-aksam.png") !important; }
+html:root.phase-night body .scene .park-trash-bin { background-image: url("img/sahne/cop-gece.png") !important; }
+html:root body .scene .park-trash-bin > svg { display: none !important; }
+html:root body .scene .park-bench-spot {
+  background: url("img/sahne/lamba-gunduz.png") right bottom / auto 100% no-repeat, url("img/sahne/bank-gunduz.png") 30% bottom / 54px 28px no-repeat !important;
+  image-rendering: pixelated;
+}
+html:root.phase-dusk body .scene .park-bench-spot { background-image: url("img/sahne/lamba-aksam.png"), url("img/sahne/bank-aksam.png") !important; }
+html:root.phase-dawn body .scene .park-bench-spot { background-image: url("img/sahne/lamba-aksam.png"), url("img/sahne/bank-aksam.png") !important; }
+html:root.phase-night body .scene .park-bench-spot { background-image: url("img/sahne/lamba-gece.png"), url("img/sahne/bank-gece.png") !important; }
+html:root body .scene .park-bench-spot > svg { display: none !important; }
+html:root body .scene .water-pond { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
+html:root body .scene .water-pond::before {
+  content: "" !important; display: block !important; position: absolute !important; left: 50% !important; bottom: -6px !important; top: auto !important;
+  width: 392px !important; height: 92px !important; transform: translateX(-50%) !important; z-index: 0 !important; pointer-events: none;
+  background: url("img/sahne/golet-gunduz.png") center bottom / 100% 100% no-repeat !important; image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; opacity: 1 !important; animation: none !important;
+}
+html:root.phase-dusk body .scene .water-pond::before { background-image: url("img/sahne/golet-aksam.png") !important; }
+html:root.phase-dawn body .scene .water-pond::before { background-image: url("img/sahne/golet-aksam.png") !important; }
+html:root.phase-night body .scene .water-pond::before { background-image: url("img/sahne/golet-gece.png") !important; }
+html:root body .scene .water-pond::after { display: none !important; }
+html:root body .scene .water-pond > .pond-reflection,
+html:root body .scene .water-pond > .pond-caustics-layer,
+html:root body .scene .water-pond > .pond-reflections-container,
+html:root body .scene .water-pond > .pond-water-lilies,
+html:root body .scene .water-pond > .water-reeds,
+html:root body .scene .water-pond > .pond-fountain { display: none !important; }
+html:root body .scene .water-pond > .pond-underwater, html:root body .scene .water-pond > .pond-swimmer, html:root body .scene .water-pond > .water-ripples { z-index: 2 !important; margin-top: -16px; }
+html:root body .scene .water-pond .koi-swimmer {
+  background: url("img/sahne/balik-gunduz.png") center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .water-pond .koi-swimmer { background-image: url("img/sahne/balik-aksam.png") !important; }
+html:root.phase-dawn body .scene .water-pond .koi-swimmer { background-image: url("img/sahne/balik-aksam.png") !important; }
+html:root.phase-night body .scene .water-pond .koi-swimmer { background-image: url("img/sahne/balik-gece.png") !important; }
+html:root body .scene .water-pond .koi-swimmer > svg { display: none !important; }
+html:root body .scene .water-pond .pond-swimmer.swan-1,
+html:root body .scene  .water-pond .pond-swimmer.swan-2,
+html:root body .scene  .water-pond .pond-swimmer.goose-1 {
+  background: url("img/sahne/ordek-beyaz-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .water-pond .pond-swimmer.swan-1,
+html:root.phase-dusk body .scene .water-pond .pond-swimmer.swan-2,
+html:root.phase-dusk body .scene .water-pond .pond-swimmer.goose-1 { background-image: url("img/sahne/ordek-beyaz-aksam.png") !important; }
+html:root.phase-dawn body .scene .water-pond .pond-swimmer.swan-1,
+html:root.phase-dawn body .scene .water-pond .pond-swimmer.swan-2,
+html:root.phase-dawn body .scene .water-pond .pond-swimmer.goose-1 { background-image: url("img/sahne/ordek-beyaz-aksam.png") !important; }
+html:root.phase-night body .scene .water-pond .pond-swimmer.swan-1,
+html:root.phase-night body .scene .water-pond .pond-swimmer.swan-2,
+html:root.phase-night body .scene .water-pond .pond-swimmer.goose-1 { background-image: url("img/sahne/ordek-beyaz-gece.png") !important; }
+html:root body .scene .water-pond .pond-swimmer.swan-1 > svg,
+html:root body .scene .water-pond .pond-swimmer.swan-2 > svg,
+html:root body .scene .water-pond .pond-swimmer.goose-1 > svg { display: none !important; }
+html:root body .scene .water-pond .pond-swimmer.duck-1,
+html:root body .scene  .water-pond .pond-swimmer.duckling,
+html:root body .scene  .water-pond .pond-swimmer.duck-2 {
+  background: url("img/sahne/ordek-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; min-height: 12px;
+}
+html:root.phase-dusk body .scene .water-pond .pond-swimmer.duck-1,
+html:root.phase-dusk body .scene .water-pond .pond-swimmer.duckling,
+html:root.phase-dusk body .scene .water-pond .pond-swimmer.duck-2 { background-image: url("img/sahne/ordek-aksam.png") !important; }
+html:root.phase-dawn body .scene .water-pond .pond-swimmer.duck-1,
+html:root.phase-dawn body .scene .water-pond .pond-swimmer.duckling,
+html:root.phase-dawn body .scene .water-pond .pond-swimmer.duck-2 { background-image: url("img/sahne/ordek-aksam.png") !important; }
+html:root.phase-night body .scene .water-pond .pond-swimmer.duck-1,
+html:root.phase-night body .scene .water-pond .pond-swimmer.duckling,
+html:root.phase-night body .scene .water-pond .pond-swimmer.duck-2 { background-image: url("img/sahne/ordek-gece.png") !important; }
+html:root body .scene .water-pond .pond-swimmer.duck-1 > svg,
+html:root body .scene .water-pond .pond-swimmer.duckling > svg,
+html:root body .scene .water-pond .pond-swimmer.duck-2 > svg { display: none !important; }
+html:root body .scene .squirrel-habitat .squirrel-tree {
+  background: url("img/sahne/soget-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .squirrel-habitat .squirrel-tree { background-image: url("img/sahne/soget-aksam.png") !important; }
+html:root.phase-dawn body .scene .squirrel-habitat .squirrel-tree { background-image: url("img/sahne/soget-aksam.png") !important; }
+html:root.phase-night body .scene .squirrel-habitat .squirrel-tree { background-image: url("img/sahne/soget-gece.png") !important; }
+html:root body .scene .squirrel-habitat .squirrel-tree > svg { display: none !important; }
+html:root body .scene .grass-squirrel {
+  background: url("img/sahne/sincap-kos-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .grass-squirrel { background-image: url("img/sahne/sincap-kos-aksam.png") !important; }
+html:root.phase-dawn body .scene .grass-squirrel { background-image: url("img/sahne/sincap-kos-aksam.png") !important; }
+html:root.phase-night body .scene .grass-squirrel { background-image: url("img/sahne/sincap-kos-gece.png") !important; }
+html:root body .scene .grass-squirrel > svg { display: none !important; }
+html:root body .scene .meadow-butterflies .butterfly {
+  background: url("img/sahne/kelebek-gunduz.png") center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .meadow-butterflies .butterfly { background-image: url("img/sahne/kelebek-aksam.png") !important; }
+html:root.phase-dawn body .scene .meadow-butterflies .butterfly { background-image: url("img/sahne/kelebek-aksam.png") !important; }
+html:root.phase-night body .scene .meadow-butterflies .butterfly { background-image: url("img/sahne/kelebek-gece.png") !important; }
+html:root body .scene .meadow-butterflies .butterfly > svg { display: none !important; }
+html:root body .scene .scene-bottom { border-top: 0 !important; background: transparent !important; }
+html:root body .scene .scene-bottom::before, html:root body .scene .tree-row::before { display: none !important; }
+html:root body .scene .highway-guardrail:not(.lower-guardrail) {
+  background: url("img/sahne/serit-bariyer-gunduz.png") left bottom / auto 100% repeat-x !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .highway-guardrail:not(.lower-guardrail) { background-image: url("img/sahne/serit-bariyer-aksam.png") !important; }
+html:root.phase-dawn body .scene .highway-guardrail:not(.lower-guardrail) { background-image: url("img/sahne/serit-bariyer-aksam.png") !important; }
+html:root.phase-night body .scene .highway-guardrail:not(.lower-guardrail) { background-image: url("img/sahne/serit-bariyer-gece.png") !important; }
+html:root body .scene .highway-guardrail:not(.lower-guardrail) > * { display: none !important; }
+html:root body .scene .highway-guardrail.lower-guardrail {
+  background: url("img/sahne/serit-bariyer-gunduz.png") left bottom / auto 100% repeat-x !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .highway-guardrail.lower-guardrail { background-image: url("img/sahne/serit-bariyer-aksam.png") !important; }
+html:root.phase-dawn body .scene .highway-guardrail.lower-guardrail { background-image: url("img/sahne/serit-bariyer-aksam.png") !important; }
+html:root.phase-night body .scene .highway-guardrail.lower-guardrail { background-image: url("img/sahne/serit-bariyer-gece.png") !important; }
+html:root body .scene .highway-guardrail.lower-guardrail > * { display: none !important; }
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+1) {
+  background: url("img/sahne/arac-taksi-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .veh.px:not(.bus):nth-of-type(5n+1) { background-image: url("img/sahne/arac-taksi-aksam.png") !important; }
+html:root.phase-dawn body .scene .veh.px:not(.bus):nth-of-type(5n+1) { background-image: url("img/sahne/arac-taksi-aksam.png") !important; }
+html:root.phase-night body .scene .veh.px:not(.bus):nth-of-type(5n+1) { background-image: url("img/sahne/arac-taksi-gece.png") !important; }
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+1) > svg.car-body,
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+1) > .c-wheel { display: none !important; }
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+2) {
+  background: url("img/sahne/arac-spor-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .veh.px:not(.bus):nth-of-type(5n+2) { background-image: url("img/sahne/arac-spor-aksam.png") !important; }
+html:root.phase-dawn body .scene .veh.px:not(.bus):nth-of-type(5n+2) { background-image: url("img/sahne/arac-spor-aksam.png") !important; }
+html:root.phase-night body .scene .veh.px:not(.bus):nth-of-type(5n+2) { background-image: url("img/sahne/arac-spor-gece.png") !important; }
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+2) > svg.car-body,
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+2) > .c-wheel { display: none !important; }
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+3) {
+  background: url("img/sahne/arac-hatchback-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .veh.px:not(.bus):nth-of-type(5n+3) { background-image: url("img/sahne/arac-hatchback-aksam.png") !important; }
+html:root.phase-dawn body .scene .veh.px:not(.bus):nth-of-type(5n+3) { background-image: url("img/sahne/arac-hatchback-aksam.png") !important; }
+html:root.phase-night body .scene .veh.px:not(.bus):nth-of-type(5n+3) { background-image: url("img/sahne/arac-hatchback-gece.png") !important; }
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+3) > svg.car-body,
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+3) > .c-wheel { display: none !important; }
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+4) {
+  background: url("img/sahne/arac-van-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .veh.px:not(.bus):nth-of-type(5n+4) { background-image: url("img/sahne/arac-van-aksam.png") !important; }
+html:root.phase-dawn body .scene .veh.px:not(.bus):nth-of-type(5n+4) { background-image: url("img/sahne/arac-van-aksam.png") !important; }
+html:root.phase-night body .scene .veh.px:not(.bus):nth-of-type(5n+4) { background-image: url("img/sahne/arac-van-gece.png") !important; }
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+4) > svg.car-body,
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+4) > .c-wheel { display: none !important; }
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+5) {
+  background: url("img/sahne/arac-stw-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .veh.px:not(.bus):nth-of-type(5n+5) { background-image: url("img/sahne/arac-stw-aksam.png") !important; }
+html:root.phase-dawn body .scene .veh.px:not(.bus):nth-of-type(5n+5) { background-image: url("img/sahne/arac-stw-aksam.png") !important; }
+html:root.phase-night body .scene .veh.px:not(.bus):nth-of-type(5n+5) { background-image: url("img/sahne/arac-stw-gece.png") !important; }
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+5) > svg.car-body,
+html:root body .scene .veh.px:not(.bus):nth-of-type(5n+5) > .c-wheel { display: none !important; }
+html:root body .scene .veh.px.bus {
+  background: url("img/sahne/arac-otobus-gunduz.png") center bottom / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .veh.px.bus { background-image: url("img/sahne/arac-otobus-aksam.png") !important; }
+html:root.phase-dawn body .scene .veh.px.bus { background-image: url("img/sahne/arac-otobus-aksam.png") !important; }
+html:root.phase-night body .scene .veh.px.bus { background-image: url("img/sahne/arac-otobus-gece.png") !important; }
+html:root body .scene .veh.px.bus > svg.car-body,
+html:root body .scene .veh.px.bus > .c-wheel { display: none !important; }
+html:root body .scene .sky .sun {
+  background: url("img/sahne/gunes-gunduz.png") center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; filter: none !important;
+}
+html:root.phase-dusk body .scene .sky .sun { background-image: url("img/sahne/gunes-aksam.png") !important; }
+html:root.phase-dawn body .scene .sky .sun { background-image: url("img/sahne/gunes-aksam.png") !important; }
+html:root.phase-night body .scene .sky .sun { background-image: url("img/sahne/gunes-gece.png") !important; }
+html:root body .scene .sky .moon {
+  background: url("img/sahne/ay-gunduz.png") center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; filter: none !important;
+}
+html:root.phase-dusk body .scene .sky .moon { background-image: url("img/sahne/ay-aksam.png") !important; }
+html:root.phase-dawn body .scene .sky .moon { background-image: url("img/sahne/ay-aksam.png") !important; }
+html:root.phase-night body .scene .sky .moon { background-image: url("img/sahne/ay-gece.png") !important; }
+html:root body .scene .sky .sun::before,
+html:root body .scene .sky .sun::after,
+html:root body .scene .sky .moon::before,
+html:root body .scene .sky .moon::after { display: none !important; }
+html:root body .scene .sky .cloud.cloud-one {
+  background: url("img/sahne/bulut1-gunduz.png") center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; width: 96px !important; height: 58px !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .sky .cloud.cloud-one { background-image: url("img/sahne/bulut1-aksam.png") !important; }
+html:root.phase-dawn body .scene .sky .cloud.cloud-one { background-image: url("img/sahne/bulut1-aksam.png") !important; }
+html:root.phase-night body .scene .sky .cloud.cloud-one { background-image: url("img/sahne/bulut1-gece.png") !important; }
+html:root body .scene .sky .cloud.cloud-one::before, html:root body .scene .sky .cloud.cloud-one::after { display: none !important; }
+html:root body .scene .sky .cloud.cloud-two {
+  background: url("img/sahne/bulut2-gunduz.png") center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; width: 80px !important; height: 32px !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .sky .cloud.cloud-two { background-image: url("img/sahne/bulut2-aksam.png") !important; }
+html:root.phase-dawn body .scene .sky .cloud.cloud-two { background-image: url("img/sahne/bulut2-aksam.png") !important; }
+html:root.phase-night body .scene .sky .cloud.cloud-two { background-image: url("img/sahne/bulut2-gece.png") !important; }
+html:root body .scene .sky .cloud.cloud-two::before, html:root body .scene .sky .cloud.cloud-two::after { display: none !important; }
+html:root body .scene .sky .cloud.cloud-three {
+  background: url("img/sahne/bulut3-gunduz.png") center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; width: 46px !important; height: 24px !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .sky .cloud.cloud-three { background-image: url("img/sahne/bulut3-aksam.png") !important; }
+html:root.phase-dawn body .scene .sky .cloud.cloud-three { background-image: url("img/sahne/bulut3-aksam.png") !important; }
+html:root.phase-night body .scene .sky .cloud.cloud-three { background-image: url("img/sahne/bulut3-gece.png") !important; }
+html:root body .scene .sky .cloud.cloud-three::before, html:root body .scene .sky .cloud.cloud-three::after { display: none !important; }
+html:root body .scene .sky .cloud.cloud-four {
+  background: url("img/sahne/bulut1-gunduz.png") center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; width: 96px !important; height: 58px !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .sky .cloud.cloud-four { background-image: url("img/sahne/bulut1-aksam.png") !important; }
+html:root.phase-dawn body .scene .sky .cloud.cloud-four { background-image: url("img/sahne/bulut1-aksam.png") !important; }
+html:root.phase-night body .scene .sky .cloud.cloud-four { background-image: url("img/sahne/bulut1-gece.png") !important; }
+html:root body .scene .sky .cloud.cloud-four::before, html:root body .scene .sky .cloud.cloud-four::after { display: none !important; }
+html:root body .scene .sky .cloud.cloud-five {
+  background: url("img/sahne/bulut2-gunduz.png") center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; width: 80px !important; height: 32px !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .sky .cloud.cloud-five { background-image: url("img/sahne/bulut2-aksam.png") !important; }
+html:root.phase-dawn body .scene .sky .cloud.cloud-five { background-image: url("img/sahne/bulut2-aksam.png") !important; }
+html:root.phase-night body .scene .sky .cloud.cloud-five { background-image: url("img/sahne/bulut2-gece.png") !important; }
+html:root body .scene .sky .cloud.cloud-five::before, html:root body .scene .sky .cloud.cloud-five::after { display: none !important; }
+html:root body .scene .sky .cloud.cloud-six {
+  background: url("img/sahne/bulut3-gunduz.png") center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; width: 46px !important; height: 24px !important; background-color: transparent !important;
+}
+html:root.phase-dusk body .scene .sky .cloud.cloud-six { background-image: url("img/sahne/bulut3-aksam.png") !important; }
+html:root.phase-dawn body .scene .sky .cloud.cloud-six { background-image: url("img/sahne/bulut3-aksam.png") !important; }
+html:root.phase-night body .scene .sky .cloud.cloud-six { background-image: url("img/sahne/bulut3-gece.png") !important; }
+html:root body .scene .sky .cloud.cloud-six::before, html:root body .scene .sky .cloud.cloud-six::after { display: none !important; }
+html:root body .scene .plane .pf {
+  background: url("img/sahne/ucak-gunduz.png") right center / contain no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root.phase-dusk body .scene .plane .pf { background-image: url("img/sahne/ucak-aksam.png") !important; }
+html:root.phase-dawn body .scene .plane .pf { background-image: url("img/sahne/ucak-aksam.png") !important; }
+html:root.phase-night body .scene .plane .pf { background-image: url("img/sahne/ucak-gece.png") !important; }
+html:root body .scene .plane .pf > svg { display: none !important; }

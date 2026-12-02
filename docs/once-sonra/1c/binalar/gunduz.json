@@ -1,0 +1,26 @@
+[
+  {
+    "ad": "uzak_gunduz",
+    "oran": "16:9",
+    "cikti": "ham/uzak_gunduz.jpg",
+    "istem": "16-bit pixel art, side-scrolling game background layer. A long, continuous distant city skyline seen from far away: about 18 office towers and apartment blocks of varied heights and widths packed edge to edge across the whole image width, all standing on one straight common baseline along the very bottom edge of the image. Rooftops are varied and clearly readable: flat roofs with small rooftop boxes, stepped setbacks, a few pointed spires, antennas and water tanks; rooftops are solid shapes and never covered with windows. Hazy atmospheric perspective: muted desaturated blue-grey and soft slate tones, low contrast, limited palette of about 8 colors, crisp pixel edges, no anti-aliasing blur. Facades show only faint, sparse window rows in a slightly lighter tone, and the windows stop well below the roofline. Daytime. The left and right edges must join seamlessly when tiled horizontally. Everything above the skyline is a perfectly flat solid magenta background (#FF00FF): no sky, no clouds, no sun, no ground, no text, no frame borders, no shadow."
+  },
+  {
+    "ad": "on1_gunduz",
+    "oran": "16:9",
+    "cikti": "ham/on1_gunduz.jpg",
+    "istem": "16-bit pixel art for a side-scrolling game, flat front elevation view without perspective. Exactly 4 distinct tall city buildings in a single row, evenly spaced with generous empty space between them, each standing on the bottom edge of the image and fully inside the frame. From left to right: (1) a red brick six-storey New York loft with a black iron fire escape zigzagging down the facade and a wooden water tank on the roof; (2) a slender Art Deco tower with stepped setbacks and a pale green copper crown; (3) a tall silver Art Deco skyscraper with a terraced stainless steel crown full of triangular windows and a needle spire, the tallest of the four; (4) a tall glass office tower with a flat crown and a rooftop antenna. Detailed but readable facades: a clear window grid with light blue glass and small white glints, some windows with half-drawn blinds, cornices and ledges; roofs are drawn as solid roofs and rooftop equipment, never as windows. Warm, saturated cozy palette, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. Daytime light from the left. Perfectly flat solid magenta background (#FF00FF), no text, no letters or numbers on any sign, no frame borders, no shadow, no ground, no street."
+  },
+  {
+    "ad": "on2_gunduz",
+    "oran": "16:9",
+    "cikti": "ham/on2_gunduz.jpg",
+    "istem": "16-bit pixel art for a side-scrolling game, flat front elevation view without perspective. Exactly 3 distinct tall city buildings in a single row, evenly spaced with generous empty space between them, each standing on the bottom edge of the image and fully inside the frame. From left to right: (1) a modern white and grey office tower whose top is cut by a sharp 45-degree sloped roof; (2) a sleek dark teal glass skyscraper with a glowing rooftop crown band; (3) a beige limestone setback skyscraper with strong vertical ribs and a flat top with a small mechanical penthouse. Detailed but readable facades: a clear window grid with light blue glass and small white glints, some windows with half-drawn blinds, ledges; roofs are drawn as solid roofs and rooftop equipment, never as windows. Warm, saturated cozy palette, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. Daytime light from the left. Perfectly flat solid magenta background (#FF00FF), no text, no letters or numbers on any sign, no frame borders, no shadow, no ground, no street."
+  },
+  {
+    "ad": "on3_gunduz",
+    "oran": "16:9",
+    "cikti": "ham/on3_gunduz.jpg",
+    "istem": "16-bit pixel art for a side-scrolling game, flat front elevation view without perspective. Exactly 3 distinct city buildings in a single row, evenly spaced with generous empty space between them, each standing on the bottom edge of the image and fully inside the frame. From left to right: (1) a tall neo-gothic cream stone tower with a pointed green copper roof and small pinnacles; (2) a wide, shorter red brick warehouse building with tall arched windows and a stepped brick parapet; (3) a cream stucco Art Deco apartment tower with rounded corners, a blank round clock face without numerals near the top and a small rooftop tower. Detailed but readable facades: a clear window grid with light blue glass and small white glints, some windows with half-drawn blinds, cornices and ledges; roofs are drawn as solid roofs and rooftop equipment, never as windows. Warm, saturated cozy palette, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. Daytime light from the left. Perfectly flat solid magenta background (#FF00FF), no text, no letters or numbers on any sign, no frame borders, no shadow, no ground, no street."
+  }
+]

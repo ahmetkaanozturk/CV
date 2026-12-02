@@ -2003,7 +2003,8 @@ body {
   position: absolute !important;
   left: 0 !important;
   right: 0 !important;
-  top: 34px !important;
+  /* Üst bariyer (18px) ile alt bariyer (7.5px) arasındaki görünür asfaltın ortası; yol yüksekliği değişse de ortalı kalır */
+  top: calc(50% + 2.25px) !important;
   border-top: 3px dashed #fbbf24 !important;
   z-index: 6 !important;
 }
@@ -8177,3 +8178,65 @@ html.scene-paused .veh.px .c-strip, html.scene-paused .veh.px .c-tail { animatio
 .phase-night .veh.px .c-beam, .phase-night .veh.px .c-pool, .phase-dusk .veh.px .c-beam, .phase-dusk .veh.px .c-pool { opacity: 1; }
 .phase-night .veh.px .c-tail, .phase-dusk .veh.px .c-tail { opacity: .45; animation: brake 6s linear var(--bd, 0s) infinite; }
 @keyframes brake { 0%, 79.9% { opacity: .45; } 80%, 92.9% { opacity: 1; } 93%, 100% { opacity: .45; } }
+
+/* ==========================================================================
+   UZAK SİLÜET: agy ile üretilmiş piksel şerit (img/binalar/uzak-*.png, 2x).
+   Eski CSS kuleleri (çatısına kadar pencereli) gizlenir.
+   ========================================================================== */
+html .skyline-distant {
+  background: url("img/binalar/uzak-gunduz.png") left bottom / auto 240px repeat-x !important;
+  image-rendering: pixelated;
+  height: 240px !important;
+  padding: 0 !important;
+  opacity: 0.82 !important;
+}
+html .skyline-distant > * { display: none !important; }
+html.phase-dusk .skyline-distant { filter: brightness(0.78) sepia(0.25) hue-rotate(-12deg) saturate(1.2) !important; opacity: 0.85 !important; }
+html.phase-night .skyline-distant { filter: brightness(0.38) saturate(1.3) hue-rotate(8deg) !important; opacity: 0.9 !important; }
+
+/* ==========================================================================
+   ÖN PLAN BİNALARI: Gemini ile üretilmiş piksel görseller (img/binalar/pN-gunduz|gece.png, 2x).
+   Eski CSS cephe, pencere ve çatı süsleri gizlenir; kutu görselin en-boy oranını alır.
+   Akşam: gündüz görseli + ton; gece: gece görseli.
+   ========================================================================== */
+html:root body .city-backdrop .building.building {
+  background-color: transparent !important;
+  background-position: center bottom !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  flex: 0 1 auto !important;
+  image-rendering: pixelated;
+  filter: none !important;
+  transform: none !important;
+}
+html:root body .city-backdrop .building.building > *,
+html:root body .city-backdrop .building.building::before,
+html:root body .city-backdrop .building.building::after { display: none !important; }
+html:root.phase-dusk body .city-backdrop .building.building { filter: brightness(0.82) sepia(0.3) saturate(1.15) hue-rotate(-10deg) !important; }
+html:root body .city-backdrop .building.building.p1 { aspect-ratio: 58 / 122 !important; background-image: url("img/binalar/p1-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p1 { background-image: url("img/binalar/p1-gece.png") !important; }
+html:root body .city-backdrop .building.building.p2 { aspect-ratio: 54 / 148 !important; background-image: url("img/binalar/p2-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p2 { background-image: url("img/binalar/p2-gece.png") !important; }
+html:root body .city-backdrop .building.building.p3 { aspect-ratio: 48 / 161 !important; background-image: url("img/binalar/p3-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p3 { background-image: url("img/binalar/p3-gece.png") !important; }
+html:root body .city-backdrop .building.building.p4 { aspect-ratio: 53 / 135 !important; background-image: url("img/binalar/p4-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p4 { background-image: url("img/binalar/p4-gece.png") !important; }
+html:root body .city-backdrop .building.building.p5 { aspect-ratio: 51 / 113 !important; background-image: url("img/binalar/p5-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p5 { background-image: url("img/binalar/p5-gece.png") !important; }
+html:root body .city-backdrop .building.building.p6 { aspect-ratio: 62 / 155 !important; background-image: url("img/binalar/p6-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p6 { background-image: url("img/binalar/p6-gece.png") !important; }
+html:root body .city-backdrop .building.building.p7 { aspect-ratio: 73 / 138 !important; background-image: url("img/binalar/p7-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p7 { background-image: url("img/binalar/p7-gece.png") !important; }
+html:root body .city-backdrop .building.building.p8 { aspect-ratio: 37 / 121 !important; background-image: url("img/binalar/p8-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p8 { background-image: url("img/binalar/p8-gece.png") !important; }
+html:root body .city-backdrop .building.building.p9 { aspect-ratio: 116 / 129 !important; background-image: url("img/binalar/p9-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p9 { background-image: url("img/binalar/p9-gece.png") !important; }
+html:root body .city-backdrop .building.building.p10 { aspect-ratio: 71 / 143 !important; background-image: url("img/binalar/p10-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p10 { background-image: url("img/binalar/p10-gece.png") !important; }
+html.phase-night .skyline-distant { background-image: url("img/binalar/uzak-gece.png") !important; filter: brightness(0.62) saturate(0.85) !important; opacity: 0.75 !important; }

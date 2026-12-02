@@ -1,0 +1,16 @@
+[
+  {
+    "ad": "esyalar_gece",
+    "oran": "16:9",
+    "cikti": "ham/esyalar_gece.jpg",
+    "ref": ["ham/esyalar_gunduz.jpg"],
+    "istem": "Redraw the reference image at night. Keep the identical 4 objects: the same shapes, sizes, positions and spacing and the same 16-bit pixel art style with dark one-pixel outlines and crisp pixel edges. Night colours: all objects in darker navy-tinted shades; the street lamp's lantern is switched on and glows warm yellow with a small soft yellow halo; the two insulators on the catenary mast have a tiny red light. The background stays a perfectly flat solid magenta (#FF00FF): no sky, no stars, no text, no frame borders, no ground."
+  },
+  {
+    "ad": "tren_gece",
+    "oran": "21:9",
+    "cikti": "ham/tren_gece.jpg",
+    "ref": ["ham/tren_gunduz.jpg"],
+    "istem": "Redraw the reference image at night. Keep the identical 2 train pieces: the same shapes, sizes, positions and details and the same 16-bit pixel art style with dark one-pixel outlines and crisp pixel edges. Night colours: the body in darker blue-grey shades, every passenger window lit warm yellow from inside, the driver window lit, a bright white headlight on the nose and a small red light at the rear end. The background stays a perfectly flat solid magenta (#FF00FF): no sky, no stars, no text, no frame borders, no rails."
+  }
+]

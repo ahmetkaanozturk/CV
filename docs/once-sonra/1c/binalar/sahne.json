@@ -1,0 +1,56 @@
+[
+  {
+    "ad": "agaclar_gunduz",
+    "oran": "16:9",
+    "cikti": "ham/agaclar_gunduz.jpg",
+    "istem": "16-bit pixel art for a side-scrolling city game, flat side view. Exactly 6 separate trees and bushes in a single row, evenly spaced with generous empty space between them, each standing on the bottom edge of the image and fully inside the frame. From left to right: (1) a round leafy green oak tree; (2) a tall slim dark green pine tree; (3) a round tree with orange and red autumn leaves; (4) a wide low rounded green bush; (5) a large broad green oak tree with a thick trunk; (6) a medium dark green pine tree. Warm, saturated cozy palette, clear leaf clusters with light from the upper left, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. Perfectly flat solid magenta background (#FF00FF), no text, no frame borders, no shadow, no ground, no grass."
+  },
+  {
+    "ad": "viyaduk_gunduz",
+    "oran": "21:9",
+    "cikti": "ham/viyaduk_gunduz.jpg",
+    "istem": "16-bit pixel art for a side-scrolling city game, flat side elevation view without perspective. A horizontal section of an elevated concrete railway viaduct that fills the whole image width edge to edge and joins seamlessly when tiled horizontally. From top to bottom: a low grey metal safety railing, one steel rail track on wooden sleepers, a thick light concrete deck with a darker edge beam, and below the deck exactly two sturdy concrete pillars with wide round arches between them reaching down to the bottom edge of the image. Warm, saturated cozy palette, light from the upper left, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. Everything above the railing and the open space inside the arches is a perfectly flat solid magenta background (#FF00FF). No train, no trees, no sky, no ground, no text, no frame borders."
+  },
+  {
+    "ad": "esyalar_gunduz",
+    "oran": "16:9",
+    "cikti": "ham/esyalar_gunduz.jpg",
+    "istem": "16-bit pixel art for a side-scrolling city game, flat side view. Exactly 4 separate objects in a single row, evenly spaced with generous empty space between them, each standing on the bottom edge of the image and fully inside the frame. From left to right: (1) a tall thin grey steel railway catenary mast with a horizontal arm at the top holding two small insulators, the tallest object; (2) a black cast iron park street lamp with a classic lantern head, unlit; (3) a wooden park bench with black iron legs seen from the front; (4) a small green metal park trash bin. Warm, saturated cozy palette, light from the upper left, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. Perfectly flat solid magenta background (#FF00FF), no text, no frame borders, no shadow, no ground."
+  },
+  {
+    "ad": "seritler_gunduz",
+    "oran": "16:9",
+    "cikti": "ham/seritler_gunduz.jpg",
+    "istem": "16-bit pixel art tiles for a side-scrolling city game. Exactly 3 long horizontal strips stacked from top to bottom, each strip spanning the full image width edge to edge and joining seamlessly when tiled horizontally, separated by wide bands of empty background. Top strip: a grassy park bank seen from the side, lush green grass with small white, yellow and red flowers and clover, a darker soil edge at the bottom. Middle strip: a narrow earthen walking path paved with small rounded cobblestones in warm beige and grey. Bottom strip: a grey steel highway guardrail, a horizontal corrugated beam on short dark posts with small orange reflectors. Warm, saturated cozy palette, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. The background between and around the strips is perfectly flat solid magenta (#FF00FF). No text, no frame borders, no people, no cars."
+  },
+  {
+    "ad": "golet_gunduz",
+    "oran": "21:9",
+    "cikti": "ham/golet_gunduz.jpg",
+    "istem": "16-bit pixel art for a side-scrolling city game. One very wide and shallow oval park pond seen from a low side angle, about eight times wider than it is tall, filling most of the image width and centered: a rim of rounded grey stones, calm blue water with small light ripples, a few green lily pads with one pink-free white flower, tall reeds and cattails at both ends, and a small round stone fountain in the middle with a thin water jet. Warm, saturated cozy palette, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. Everything around the pond is a perfectly flat solid magenta background (#FF00FF). No text, no frame borders, no ducks, no fish, no people."
+  },
+  {
+    "ad": "canlilar_gunduz",
+    "oran": "16:9",
+    "cikti": "ham/canlilar_gunduz.jpg",
+    "istem": "16-bit pixel art sprites for a side-scrolling city game, strict side profile facing RIGHT. Exactly 6 separate small creatures and one tree on a grid of 2 rows and 4 columns, evenly spaced with generous empty space between them, the last cell empty. Top row: (1) a red-brown squirrel sitting upright with a big bushy tail; (2) the same squirrel running; (3) a mallard duck swimming, only the body above the water line; (4) a white duck swimming. Bottom row: (5) an orange monarch-style butterfly with open wings, seen from above; (6) a small orange koi fish seen from above; (7) a green weeping willow tree with long hanging branches standing on the cell bottom. Each sprite is large and centered in its cell and fully inside it. Warm, saturated cozy palette, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. Perfectly flat solid magenta background (#FF00FF), no text, no frame borders, no grid lines, no shadow, no ground, no water."
+  },
+  {
+    "ad": "araclar_gunduz",
+    "oran": "16:9",
+    "cikti": "ham/araclar_gunduz.jpg",
+    "istem": "16-bit pixel art vehicle sprites for a side-scrolling city game, strict side profile facing RIGHT, all at the same scale. Exactly 6 vehicles on a grid of 3 rows and 2 columns, evenly spaced with generous empty space between them, each large and centered in its cell and fully inside it. (1) a yellow taxi sedan with a blank roof sign without letters; (2) a red sports coupe; (3) a blue compact hatchback; (4) a white delivery van; (5) a green station wagon; (6) a long orange and cream city bus with a row of windows, about one and a half times longer than the cars. Light grey windows, black tyres with grey hubcaps, small headlights and red tail lights. Warm, saturated cozy palette, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. Perfectly flat solid magenta background (#FF00FF), no text, no letters or numbers anywhere, no frame borders, no grid lines, no shadow, no road."
+  },
+  {
+    "ad": "tren_gunduz",
+    "oran": "21:9",
+    "cikti": "ham/tren_gunduz.jpg",
+    "istem": "16-bit pixel art for a side-scrolling city game, strict side profile facing RIGHT, flat side view. Exactly 2 separate pieces of one modern commuter train stacked from top to bottom with a wide band of empty space between them, each spanning most of the image width: top, the leading locomotive car with an aerodynamic sloped nose on the right end, a driver window and a row of passenger windows; bottom, one passenger car with a row of square windows and two sliding doors. White body with a red and dark blue stripe along the side, grey roof with a small pantograph on the locomotive, dark bogies with wheels at the bottom. Warm, saturated cozy palette, dark one-pixel outlines, crisp pixel edges, no anti-aliasing blur. Perfectly flat solid magenta background (#FF00FF), no text, no letters or numbers, no logo, no frame borders, no rails, no ground."
+  },
+  {
+    "ad": "gok_gunduz",
+    "oran": "16:9",
+    "cikti": "ham/gok_gunduz.jpg",
+    "istem": "16-bit pixel art sky sprites for a side-scrolling city game. Exactly 6 separate objects on a grid of 2 rows and 3 columns, evenly spaced with generous empty space between them, each centered in its cell and fully inside it. Top row: (1) a round warm yellow sun with short pixel rays; (2) a full pale cream moon with soft grey craters; (3) a white passenger jet airliner in strict side profile facing RIGHT with a light blue stripe and small windows. Bottom row: (4) a large fluffy white cumulus cloud; (5) a medium flat white cloud; (6) a small white cloud. Clouds have soft light-blue shading at the bottom. Crisp pixel edges, dark outlines only on the airliner, no anti-aliasing blur. Perfectly flat solid magenta background (#FF00FF), no text, no letters, no frame borders, no grid lines, no sky colour."
+  }
+]

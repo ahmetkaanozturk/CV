@@ -1,0 +1,30 @@
+[
+  {
+    "ad": "uzak_gece",
+    "oran": "16:9",
+    "cikti": "ham/uzak_gece.jpg",
+    "ref": ["ham/uzak_gunduz.jpg"],
+    "istem": "Redraw the reference image at night. Keep the identical skyline: the same building shapes, widths, heights, rooftops and positions, the same framing and the same 16-bit pixel art style with crisp pixel edges. Night colours: dark navy and deep slate blue silhouettes with low contrast; sparse lit windows, about one window in five glowing warm yellow or amber and a few cool cyan, the rest dark; tiny red aircraft warning lights on the tallest spires and antennas; rooftops stay dark and never have windows. The left and right edges must still join seamlessly when tiled horizontally. Everything above the skyline stays a perfectly flat solid magenta background (#FF00FF): no sky, no stars, no moon, no text, no frame borders."
+  },
+  {
+    "ad": "on1_gece",
+    "oran": "16:9",
+    "cikti": "ham/on1_gece.jpg",
+    "ref": ["ham/on1_gunduz.jpg"],
+    "istem": "Redraw the reference image at night. Keep the identical 4 buildings: the same shapes, sizes, positions, spacing, rooftop details and the same 16-bit pixel art style with dark one-pixel outlines and crisp pixel edges. Night colours: facades in darker navy, deep blue and dark brick shades; about half of the windows lit warm yellow or amber, a few cool cyan, the rest dark blue; small rooftop lights and the crowns softly glowing. Roofs stay roofs, never windows. The background stays a perfectly flat solid magenta (#FF00FF): no sky, no stars, no moon, no text, no frame borders, no ground."
+  },
+  {
+    "ad": "on2_gece",
+    "oran": "16:9",
+    "cikti": "ham/on2_gece.jpg",
+    "ref": ["ham/on2_gunduz.jpg"],
+    "istem": "Redraw the reference image at night. Keep the identical 3 buildings: the same shapes, sizes, positions, spacing, rooftop details and the same 16-bit pixel art style with dark one-pixel outlines and crisp pixel edges. Night colours: facades in darker navy, deep blue and dark stone shades; about half of the windows lit warm yellow or amber, a few cool cyan, the rest dark blue; small rooftop lights and the crowns softly glowing. Roofs stay roofs, never windows. The background stays a perfectly flat solid magenta (#FF00FF): no sky, no stars, no moon, no text, no frame borders, no ground."
+  },
+  {
+    "ad": "on3_gece",
+    "oran": "16:9",
+    "cikti": "ham/on3_gece.jpg",
+    "ref": ["ham/on3_gunduz.jpg"],
+    "istem": "Redraw the reference image at night. Keep the identical 3 buildings: the same shapes, sizes, positions, spacing, rooftop details and the same 16-bit pixel art style with dark one-pixel outlines and crisp pixel edges. Night colours: facades in darker navy, deep blue and dark brick shades; about half of the windows lit warm yellow or amber, a few cool cyan, the rest dark blue; small rooftop lights and the crowns softly glowing; the clock face glows softly. Roofs stay roofs, never windows. The background stays a perfectly flat solid magenta (#FF00FF): no sky, no stars, no moon, no text, no frame borders, no ground."
+  }
+]
