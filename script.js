@@ -1,5 +1,264 @@
 const $ = (selector) => document.querySelector(selector);
 
+// ==========================================================================
+// BÖLÜM 1c: PİKSEL-ART ÇİZİCİ (ağaçlar ve araçlar)
+// Çizimler sayfa açılırken bir kez üretilir (tür/varyant başına önbellek);
+// her renk tonu tek <path>. Her karede JS çalışmaz: ağaç tepesi ve tekerlek
+// yalnız CSS transform ile hareket eder, gövde/gövde altı sabit kalır.
+// ==========================================================================
+const PXART = (() => {
+  const rngOf = (seed) => () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  // Piksel ızgarası: anahtar satır sıralı sayı -> sıralayınca yatay koşular birleşir
+  const KEY = (x, y) => (y + 8) * 1024 + (x + 8);
+  const grid = () => {
+    const m = new Map();
+    const g = {
+      set(x, y, c) { if (c == null) m.delete(KEY(x, y)); else m.set(KEY(x, y), c); },
+      get(x, y) { return m.get(KEY(x, y)); },
+      rect(x, y, w, h, c) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) g.set(x + i, y + j, c); },
+      path(order) {
+        const by = new Map();
+        m.forEach((c, k) => { if (!by.has(c)) by.set(c, []); by.get(c).push(k); });
+        let s = "";
+        order.forEach((c) => {
+          const ks = by.get(c);
+          if (!ks) return;
+          ks.sort((a, b) => a - b);
+          let d = "";
+          for (let i = 0; i < ks.length;) {
+            let n = 1;
+            while (i + n < ks.length && ks[i + n] === ks[i] + n) n++;
+            const x = (ks[i] % 1024) - 8, y = Math.floor(ks[i] / 1024) - 8;
+            d += "M" + x + " " + y + "h" + n + "v1h-" + n + "z";
+            i += n;
+          }
+          s += '<path class="' + c + '" d="' + d + '"/>';
+        });
+        return s;
+      }
+    };
+    return g;
+  };
+  const line = (g, x0, y0, x1, y1, k) => {
+    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+    for (let i = 0; i <= n; i++) {
+      const x = Math.round(x0 + (x1 - x0) * i / n), y = Math.round(y0 + (y1 - y0) * i / n);
+      for (let j = 0; j < k; j++) g.set(x + j, y, i < n * 0.4 ? "tk" : "tkd");
+    }
+  };
+
+  // ---------------- AĞAÇLAR ----------------
+  const blobs = (list) => (x, y) => list.some(([cx, cy, r]) => (x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r);
+  const PINE_TIERS = [[1, 19, 6], [9, 31, 10], [19, 45, 14], [31, 59, 17]];
+  const pineTier = (x, y) => {
+    let f = null;
+    PINE_TIERS.forEach(([t, b, hw]) => { if (y >= t && y <= b && Math.abs(x + 0.5 - 18) <= 1.2 + hw * (y - t) / (b - t)) f = (y - t) / (b - t); });
+    return f;
+  };
+  const TREES = {
+    oak: { W: 52, H: 70, CH: 48, tx: 23, tw: 6, ttop: 42, cut: 42, n: 46, r0: 3.2, r1: 5.8, lx: 25, ly: 20,
+      shape: blobs([[26, 20, 15], [13, 28, 10], [39, 27, 10], [19, 11, 9], [34, 10, 9], [26, 32, 11], [7, 33, 6], [45, 33, 6]]),
+      br: [[23, 47, 12, 31, 2], [28, 47, 39, 30, 2], [25, 47, 25, 24, 2], [26, 38, 33, 22, 1], [24, 36, 17, 21, 1]],
+      holes: [[15, 30, 2, 2], [33, 28, 2, 1], [22, 35, 1, 2], [29, 36, 2, 1], [10, 24, 1, 1], [40, 19, 1, 1]] },
+    autumn: { W: 46, H: 64, CH: 44, tx: 20, tw: 6, ttop: 38, cut: 38, n: 40, r0: 3, r1: 5.2, lx: 22, ly: 18,
+      shape: blobs([[23, 18, 13], [12, 25, 9], [34, 25, 9], [17, 10, 8], [30, 9, 8], [23, 29, 10], [6, 30, 5], [40, 30, 5]]),
+      br: [[20, 43, 11, 28, 2], [24, 43, 34, 27, 2], [22, 43, 22, 22, 2]],
+      holes: [[13, 27, 2, 1], [30, 26, 1, 2], [20, 32, 1, 1], [36, 18, 1, 1]] },
+    pine: { W: 36, H: 76, CH: 62, tx: 16, tw: 4, ttop: 56, cut: 59, n: 44, r0: 2.2, r1: 3.4, lx: 16, ly: 22,
+      shape: (x, y) => pineTier(x, y) != null,
+      tierF: (x, y) => { const f = pineTier(x, y); return f == null ? 0.5 : f; },
+      br: [[17, 61, 17, 12, 2]], holes: [] },
+    bush: { W: 44, H: 24, CH: 22, tw: 0, cut: 21, n: 26, r0: 2.8, r1: 4.6, lx: 20, ly: 8,
+      shape: blobs([[22, 14, 9], [11, 15, 8], [33, 15, 8], [16, 8, 6], [28, 8, 6], [5, 18, 4], [39, 18, 4]]),
+      br: [], holes: [] }
+  };
+
+  const crownOf = (P, seed) => {
+    const r = rngOf(seed), g = grid();
+    const cl = [];
+    for (let t = 0; cl.length < P.n && t < 4000; t++) {
+      const x = 1 + r() * (P.W - 2), y = 1 + r() * (P.cut - 3);
+      if (P.shape(Math.floor(x), Math.floor(y))) cl.push([x, y, P.r0 + r() * (P.r1 - P.r0)]);
+    }
+    cl.sort((a, b) => a[1] - b[1]); // alttaki kümeler önde
+    P.br.forEach((b) => line(g, ...b));
+    if (P.tw) {
+      const h = P.CH - P.ttop;
+      g.rect(P.tx, P.ttop, P.tw, h, "tk"); g.rect(P.tx, P.ttop, 1, h, "tkl"); g.rect(P.tx + P.tw - 2, P.ttop, 2, h, "tkd");
+    }
+    const leaf = new Map();
+    for (let y = 0; y <= P.cut; y++) for (let x = 0; x < P.W; x++) {
+      let o = null;
+      for (const k of cl) if ((x + 0.5 - k[0]) ** 2 + (y + 0.5 - k[1]) ** 2 <= k[2] * k[2]) o = k;
+      if (!o && !P.shape(x, y)) continue;
+      let v = 0.5 * (((P.lx - x) * 0.35 + (P.ly - y) * 0.6) / 16 - Math.max(0, y - P.cut * 0.7) / 14) + (r() - 0.5) * 0.22;
+      if (P.tierF) v -= 0.7 * P.tierF(x, y) - 0.25;
+      if (o) {
+        const dx = x + 0.5 - o[0], dy = y + 0.5 - o[1];
+        v += 0.65 * (-(dx * 0.55 + dy * 0.85) / o[2]);
+        if (Math.hypot(dx, dy) > o[2] - 1.1 && (dy > 0.3 || dx > 0.8)) v -= 0.75; // küme alt-sağ kenarı
+      } else v -= 0.35;
+      leaf.set(KEY(x, y), v > 0.58 ? "tc3" : v > 0.08 ? "tc2" : v > -0.42 ? "tc1" : "tc4");
+    }
+    P.holes.forEach(([x, y, w, h]) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) leaf.delete(KEY(x + i, y + j)); });
+    leaf.forEach((c, k) => g.set((k % 1024) - 8, Math.floor(k / 1024) - 8, c));
+    for (let i = 0; i < 14; i++) {
+      const x = Math.floor(P.W * 0.15 + r() * P.W * 0.6), y = 2 + Math.floor(r() * P.cut * 0.5);
+      if (g.get(x, y) === "tc2") g.set(x, y, "tc3");
+    }
+    return g.path(["tkd", "tk", "tkl", "tc4", "tc1", "tc2", "tc3"]);
+  };
+
+  const trunkOf = (P) => {
+    const g = grid(), H = P.H, cx = Math.floor(P.W / 2), sw = Math.round(P.W * 0.55), sx = cx - Math.floor(sw / 2);
+    g.rect(sx, H - 2, sw, 1, "gs"); g.rect(sx + 3, H - 3, sw - 6, 1, "gs"); g.rect(sx + 3, H - 1, sw - 6, 1, "gs");
+    g.rect(cx - Math.floor(sw / 4), H - 2, Math.floor(sw / 2), 1, "gs2");
+    if (P.tw) {
+      const x0 = P.tx, w = P.tw;
+      g.rect(x0, P.ttop + 2, w, H - P.ttop - 5, "tk");
+      g.rect(x0 - 1, H - 8, w + 2, 6, "tk"); g.rect(x0 - 3, H - 4, w + 6, 2, "tk");
+      g.set(x0 - 4, H - 3, "tkd"); g.set(x0 + w + 3, H - 3, "tkd");
+      for (let y = P.ttop + 2; y < H - 2; y++) {
+        g.set(x0, y, y > H - 9 ? "tk" : "tkl"); g.set(x0 + w - 1, y, "tkd");
+        if (w > 4 && y % 5 !== 2) g.set(x0 + w - 2, y, "tkd");
+      }
+      for (let y = P.ttop + 4; y < H - 4; y += 3) g.set(x0 + 1 + ((y * 7) % Math.max(1, w - 3)), y, "tkd"); // kabuk çizgileri
+      if (w >= 6) { const ky = P.ttop + 10; g.rect(x0 + 2, ky, 2, 2, "tkd"); g.set(x0 + 2, ky - 1, "tkl"); g.set(x0 + 1, ky + 1, "tkl"); } // budak
+      g.set(x0 - 1, H - 8, "tkl"); g.set(x0 - 2, H - 4, "tkl");
+    }
+    [[-8, 2], [-7, 1], [7, 2], [8, 1], [-5, 1]].forEach(([dx, h]) => g.rect(cx + dx, H - 2 - h, 1, h, "tc2"));
+    return g.path(["gs", "gs2", "tk", "tkl", "tkd", "tc2"]);
+  };
+
+  const treeCache = {};
+  const tree = (type, w, h, variant) => {
+    if (!TREES[type]) type = "oak";
+    const P = TREES[type];
+    const v = Math.abs(variant | 0) % 2;
+    const key = type + v;
+    if (!treeCache[key]) treeCache[key] = { crown: crownOf(P, 7 + v * 31 + type.length * 101), trunk: trunkOf(P) };
+    const c = treeCache[key];
+    return '<svg class="tr-trunk" viewBox="0 0 ' + P.W + " " + P.H + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" shape-rendering="crispEdges">' + c.trunk + "</svg>" +
+      // Tepe bir HTML kabında: <svg> öğesindeki transform animasyonu kompozitöre gidemiyor
+      '<span class="tr-crown" style="width:' + w.toFixed(1) + "px;height:" + (h * P.CH / P.H).toFixed(1) + 'px"><svg viewBox="0 0 ' + P.W + " " + P.CH + '" width="100%" height="100%" preserveAspectRatio="none" shape-rendering="crispEdges">' + c.crown + "</svg></span>";
+  };
+
+  // ---------------- ARAÇLAR ----------------
+  // Tekerlek: 3 karelik şerit; 5 kollu jant kare başına 24° döner -> 72° = dikişsiz döngü
+  let wheelSvg = null;
+  const wheel = (cx, cy) => {
+    if (!wheelSvg) {
+      const g = grid();
+      for (let f = 0; f < 3; f++) for (let j = 0; j < 12; j++) for (let i = 0; i < 12; i++) {
+        const dx = i + 0.5 - 6, dy = j + 0.5 - 6, d = Math.hypot(dx, dy);
+        if (d > 5.5) continue;
+        const a = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
+        let c;
+        if (d > 4.4) c = (Math.floor(((a - f * 24 + 720) % 360) / 36) % 2) ? "wt2" : "wt";
+        else if (d > 3.5) c = "wr2";
+        else if (d > 1.3) {
+          let best = 360;
+          for (let k = 0; k < 5; k++) { const e = Math.abs(a - (k * 72 + f * 24) % 360); best = Math.min(best, e, 360 - e); }
+          c = best < 16 ? "wr" : "wh2";
+        } else c = "wc";
+        g.set(f * 12 + i, j, c);
+      }
+      wheelSvg = '<svg viewBox="0 0 36 12" width="36" height="12" shape-rendering="crispEdges">' + g.path(["wt", "wt2", "wr2", "wr", "wh2", "wc"]) + "</svg>";
+    }
+    return '<span class="c-wheel" style="left:' + (cx - 6) + "px;top:" + (cy - 6) + 'px"><span class="c-strip">' + wheelSvg + "</span></span>";
+  };
+
+  const span = (y, a, b) => { const r = []; for (let x = a; x <= b; x++) r.push([x, y]); return r; };
+  const rowsOf = (list) => list.flatMap(([y, a, b]) => span(y, a, b));
+  const fill = (ys, f) => { const r = []; ys.forEach((y) => { const [a, b] = f(y); r.push([y, a, b]); }); return r; };
+  const R = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
+
+  const CARS = {
+    // 0: sedan
+    0: () => ({ W: 72, H: 28, wheels: [[17, 22], [56, 22]], hl: 14, tl: 14,
+      body: [...fill(R(6, 11), (y) => [23 - (y - 6), 44 + Math.round((y - 6) * 1.4)]), [12, 9, 60], [13, 5, 66], ...fill(R(14, 21), () => [3, 69]), [22, 5, 67], [10, 52, 53], [11, 52, 53]],
+      win: [...fill(R(7, 11), (y) => [23 - (y - 6) + 1, 31]), ...fill(R(7, 11), (y) => [34, 44 + Math.round((y - 6) * 1.4) - 1])],
+      glare: [[27, 7], [26, 8], [25, 9], [28, 7], [47, 8], [48, 9], [46, 8]],
+      hi: [6, 12], hi2: [16], sh: [19, 20], sh2: [21, 22], seams: [[33, 7, 20], [50, 13, 20]],
+      ex: [[39, 8, 2, 2, "kdr"], [38, 10, 4, 2, "kdr"], [29, 14, 2, 1, "khd"], [46, 14, 2, 1, "khd"], [66, 14, 3, 2, "khl"], [68, 16, 1, 1, "kind"], [3, 17, 1, 1, "kind"],
+        [3, 14, 2, 3, "ktl"], [65, 19, 5, 2, "kbp"], [3, 19, 4, 2, "kbp"], [65, 20, 5, 1, "kbpd"], [3, 20, 4, 1, "kbpd"], [0, 21, 3, 1, "kex"]] }),
+    // 1: spor kupe (alçak, rüzgârlık)
+    1: () => ({ W: 72, H: 28, wheels: [[17, 22], [56, 22]], hl: 14, tl: 15,
+      body: [[9, 31, 45], [10, 27, 48], [11, 23, 51], [12, 18, 55], [13, 6, 64], [14, 4, 68], ...fill(R(15, 21), () => [3, 69]), [22, 5, 67], [10, 2, 9], [11, 4, 4], [11, 8, 8], [12, 4, 4], [12, 8, 8]],
+      win: [[10, 28, 37], [11, 24, 37], [12, 19, 37], [10, 40, 47], [11, 40, 50], [12, 40, 54]],
+      glare: [[30, 10], [29, 11], [25, 12], [44, 10], [45, 11], [46, 12]],
+      hi: [9, 13, 10], hi2: [16], sh: [19, 20], sh2: [21, 22], seams: [[38, 10, 20]],
+      ex: [[42, 10, 2, 1, "kdr"], [41, 11, 4, 2, "kdr"], [33, 15, 2, 1, "khd"], [42, 18, 6, 1, "kln"], [64, 14, 4, 1, "khl"], [68, 16, 1, 1, "kind"], [3, 15, 3, 1, "ktl"],
+        [65, 20, 5, 1, "kbpd"], [3, 20, 4, 1, "kbpd"], [0, 21, 3, 1, "kex"]] }),
+    // 2: SUV (yüksek, tavan bagajı)
+    2: () => ({ W: 72, H: 28, wheels: [[16, 22], [57, 22]], hl: 13, tl: 12,
+      body: [[4, 17, 49], [5, 16, 50], ...fill(R(6, 10), (y) => [15, 50 + (y - 5)]), [11, 5, 64], [12, 4, 68], ...fill(R(13, 21), () => [3, 69]), [22, 4, 68], [9, 57, 58], [10, 57, 58]],
+      win: [...fill(R(6, 9), () => [17, 26]), ...fill(R(6, 9), () => [29, 38]), ...fill(R(6, 9), (y) => [41, 50 + (y - 5) - 1])],
+      glare: [[19, 6], [18, 7], [31, 6], [30, 7], [44, 6], [43, 7]],
+      hi: [4, 11], hi2: [15], sh: [19, 20], sh2: [21, 22], seams: [[27, 11, 20], [39, 11, 20]],
+      ex: [[18, 2, 28, 1, "kbpd"], [19, 3, 1, 1, "kbpd"], [44, 3, 1, 1, "kbpd"], [45, 7, 2, 2, "kdr"], [44, 9, 4, 1, "kdr"], [23, 13, 2, 1, "khd"], [35, 13, 2, 1, "khd"],
+        [65, 13, 4, 2, "khl"], [66, 16, 4, 2, "kbpd"], [68, 15, 1, 1, "kind"], [3, 12, 2, 4, "ktl"], [64, 19, 6, 2, "kbp"], [2, 19, 5, 2, "kbp"], [0, 21, 2, 1, "kex"]] }),
+    // 3: hiper araba (kama, koyu kanopi, neon alt ışık)
+    3: () => ({ W: 72, H: 28, wheels: [[17, 22], [56, 22]], hl: 15, tl: 15,
+      body: [[10, 33, 46], [11, 29, 50], [12, 25, 54], [13, 20, 59], [14, 6, 66], [15, 4, 69], ...fill(R(16, 21), () => [3, 69]), [22, 5, 67], [11, 2, 9], [12, 5, 5]],
+      win: [[11, 30, 49], [12, 26, 53], [13, 22, 57]], tint: true,
+      glare: [[34, 11], [33, 12], [46, 11]],
+      hi: [10, 14, 11], hi2: [17], sh: [19, 20], sh2: [21, 22], seams: [],
+      ex: [[40, 17, 10, 2, "kav"], [63, 15, 5, 1, "khl"], [68, 17, 1, 1, "kind"], [3, 15, 6, 1, "ktl"], [10, 23, 52, 1, "kneon"], [0, 21, 3, 1, "kex"]] }),
+    // 4: şehir otobüsü (108x34)
+    4: () => ({ W: 108, H: 34, wheels: [[22, 28], [88, 28]], hl: 21, tl: 20,
+      body: [[2, 4, 103], ...fill(R(3, 27), () => [2, 105]), [28, 3, 104]],
+      win: [...[6, 18, 30, 42, 54].flatMap((x) => fill(R(7, 14), () => [x, x + 9])), ...fill(R(7, 26), () => [70, 77]), ...fill(R(5, 18), () => [96, 104])],
+      glare: [[8, 7], [7, 8], [20, 7], [19, 8], [32, 7], [44, 7], [56, 7], [98, 6], [97, 7]],
+      hi: [2], hi2: [5], sh: [24, 25], sh2: [26, 27, 28], seams: [],
+      ex: [[2, 18, 104, 1, "kln"], [73, 7, 2, 20, "kln"], [80, 3, 14, 2, "ksign"], [9, 11, 2, 2, "kdr"], [8, 13, 4, 2, "kdr"], [33, 11, 2, 2, "kdr"], [32, 13, 4, 2, "kdr"],
+        [57, 10, 2, 2, "kdr"], [56, 12, 4, 3, "kdr"], [99, 10, 2, 2, "kdr"], [98, 12, 4, 2, "kdr"], [103, 21, 2, 3, "khl"], [104, 24, 1, 1, "kind"], [2, 20, 2, 4, "ktl"],
+        [101, 26, 5, 2, "kbp"], [2, 26, 4, 2, "kbp"], [106, 8, 1, 3, "ko"], [0, 27, 3, 1, "kex"]] })
+  };
+
+  const carCache = {};
+  const car = (kind) => {
+    if (carCache[kind]) return carCache[kind];
+    const S = CARS[kind] ? CARS[kind]() : CARS[0]();
+    const g = grid(), body = new Set();
+    rowsOf(S.body).forEach(([x, y]) => body.add(KEY(x, y)));
+    // Tekerlek yuvaları
+    S.wheels.forEach(([cx, cy]) => {
+      for (let y = cy - 7; y <= cy + 1; y++) for (let x = cx - 8; x <= cx + 8; x++) if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= 6.1 * 6.1) body.delete(KEY(x, y));
+    });
+    const has = (x, y) => body.has(KEY(x, y));
+    body.forEach((k) => {
+      const x = (k % 1024) - 8, y = Math.floor(k / 1024) - 8;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { if (!has(x + dx, y + dy)) g.set(x + dx, y + dy, "ko"); });
+    });
+    body.forEach((k) => g.set((k % 1024) - 8, Math.floor(k / 1024) - 8, "kb"));
+    S.wheels.forEach(([cx, cy]) => {
+      for (let y = cy - 6; y <= cy; y++) for (let x = cx - 6; x <= cx + 6; x++) if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= 5.6 * 5.6 && !has(x, y)) g.set(x, y, "kav");
+    });
+    const onBody = (x, y) => { const c = g.get(x, y); return c === "kb" || c === "khi" || c === "khi2" || c === "ksh" || c === "ksh2"; };
+    const band = (ys, c) => ys.forEach((y) => { for (let x = 0; x < S.W; x++) if (g.get(x, y) === "kb") g.set(x, y, c); });
+    band(S.hi, "khi"); band(S.hi2, "khi2"); band(S.sh, "ksh"); band(S.sh2, "ksh2");
+    rowsOf(S.win).forEach(([x, y]) => g.set(x, y, S.tint ? "kwt" : "kw"));
+    S.glare.forEach(([x, y]) => { const c = g.get(x, y); if (c === "kw" || c === "kwt") g.set(x, y, "kg"); });
+    S.seams.forEach(([x, a, b]) => { for (let y = a; y <= b; y++) if (onBody(x, y)) g.set(x, y, "kln"); });
+    S.ex.forEach(([x, y, w, h, c]) => g.rect(x, y, w, h, c));
+    const svg = '<svg class="car-body" viewBox="0 0 ' + S.W + " " + S.H + '" width="' + S.W + '" height="' + S.H + '" shape-rendering="crispEdges">' +
+      g.path(["kav", "ko", "kb", "khi", "khi2", "ksh", "ksh2", "kln", "khd", "kw", "kwt", "kg", "kdr", "khl", "kind", "ktl", "kbp", "kbpd", "kex", "kneon", "ksign"]) + "</svg>";
+    carCache[kind] = svg + S.wheels.map(([cx, cy]) => wheel(cx, cy)).join("") +
+      '<span class="c-beam" style="left:' + (S.W - 3) + "px;top:" + (S.hl - 2) + 'px" aria-hidden="true"></span>' +
+      '<span class="c-pool" style="left:' + (S.W + 4) + 'px" aria-hidden="true"></span>' +
+      '<span class="c-tail" style="top:' + (S.tl - 3) + 'px" aria-hidden="true"></span>';
+    return carCache[kind];
+  };
+
+  return { tree, car };
+})();
+
 const scene = $(".scene");
 const sun = $(".sun");
 const moon = $(".moon");
@@ -434,272 +693,8 @@ setInterval(updateLiveClock, 1000);
   bottom.querySelectorAll(".car,.veh").forEach((c) => c.remove());
   const colors = ["#7658d7", "#7ebc89", "#ffd35a", "#e25d4e", "#4aa3d8", "#f27d4b", "#e8e8f0"];
   const roadEl = bottom.querySelector(".road");
-  const carSvg = (kind) => {
-    // 0: Classic Executive Sedan
-    // 1: Sleek Sports Coupe
-    // 2: Rugged Modern SUV
-    // 3: Cyber / Hypercar
-    // 4: Modern City Transit Bus (Şehir Otobüsü)
-    if (kind === 1) {
-      // Sleek Sports Car
-      return `<svg viewBox="0 0 76 24" width="76" height="24">
-        <path class="cb" d="M3 17v-4l8-4 16-5h22l14 7 10 2v4z"/>
-        <path d="M27 4.8h22l13 6.2" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.6"/>
-        <line x1="41" y1="6" x2="41" y2="17" stroke="#111827" stroke-width="0.8" opacity="0.5"/>
-        <rect x="35" y="12" width="4" height="1" rx="0.5" fill="#ffffff" opacity="0.7"/>
-        <path d="M54 10.5h3v2h-3z" fill="var(--c)" stroke="#111827" stroke-width="0.7"/>
-        <path class="cw" d="M29 6h16l10 5H24z"/>
-        <polygon points="31,6.5 35,6.5 29,10.5 26,10.5" fill="#ffffff" class="veh-glare"/>
-        <polygon points="40,6.5 43,6.5 36,10.5 34,10.5" fill="#ffffff" class="veh-glare-soft"/>
-        <circle cx="46" cy="8.5" r="2.1" fill="#111827" class="veh-driver"/>
-        <path d="M43 11c0-2 6-2 6 0z" fill="#111827" class="veh-driver"/>
-        <line x1="50.5" y1="9" x2="52" y2="11" stroke="#111827" stroke-width="1"/>
-        <polygon points="70,12 75,13 75,15 69,14" class="hl" fill="#475569"/>
-        <rect class="tl" x="1" y="12" width="3" height="3" fill="#7f1d1d"/>
-        <line x1="2" y1="12.5" x2="10" y2="12.5" stroke="#7f1d1d" stroke-width="1" class="tl-strip"/>
-        <rect x="2" y="10.5" width="6" height="1" fill="#111827"/>
-        <circle cx="2" cy="16.5" r="1.3" fill="#cbd5e1" stroke="#0f172a" stroke-width="0.6"/>
-        <circle cx="5" cy="16.5" r="1.3" fill="#cbd5e1" stroke="#0f172a" stroke-width="0.6"/>
-        <rect x="71" y="17" width="4" height="1.5" fill="#0f172a"/>
-        <g class="wh">
-          <!-- Rear Sports Wheel (cx=18, cy=18) -->
-          <g class="wheel-group">
-            <path d="M11.3 18 a6.7 6.7 0 0 1 13.4 0" fill="#090d16"/>
-            <ellipse cx="18" cy="22.7" rx="5.2" ry="1.2" fill="rgba(0,0,0,0.45)"/>
-            <circle cx="18" cy="18" r="5.2" fill="#090d16"/>
-            <circle cx="18" cy="18" r="3.9" fill="none" stroke="#e2e8f0" stroke-width="1.1"/>
-            <rect x="14.6" y="16.2" width="2.2" height="3.6" rx="0.5" fill="#ef4444"/>
-            <circle cx="18" cy="18" r="2.7" fill="#1e293b"/>
-            <line x1="18" y1="18" x2="18" y2="14.8" stroke="#cbd5e1" stroke-width="0.9"/>
-            <line x1="18" y1="18" x2="15.2" y2="20.4" stroke="#cbd5e1" stroke-width="0.9"/>
-            <line x1="18" y1="18" x2="20.8" y2="20.4" stroke="#cbd5e1" stroke-width="0.9"/>
-            <line x1="18" y1="18" x2="14.8" y2="16.9" stroke="#cbd5e1" stroke-width="0.9"/>
-            <line x1="18" y1="18" x2="21.2" y2="16.9" stroke="#cbd5e1" stroke-width="0.9"/>
-            <circle cx="18" cy="18" r="1.1" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-          </g>
-          <!-- Front Sports Wheel (cx=58, cy=18) -->
-          <g class="wheel-group">
-            <path d="M51.3 18 a6.7 6.7 0 0 1 13.4 0" fill="#090d16"/>
-            <ellipse cx="58" cy="22.7" rx="5.2" ry="1.2" fill="rgba(0,0,0,0.45)"/>
-            <circle cx="58" cy="18" r="5.2" fill="#090d16"/>
-            <circle cx="58" cy="18" r="3.9" fill="none" stroke="#e2e8f0" stroke-width="1.1"/>
-            <rect x="54.6" y="16.2" width="2.2" height="3.6" rx="0.5" fill="#ef4444"/>
-            <circle cx="58" cy="18" r="2.7" fill="#1e293b"/>
-            <line x1="58" y1="18" x2="58" y2="14.8" stroke="#cbd5e1" stroke-width="0.9"/>
-            <line x1="58" y1="18" x2="55.2" y2="20.4" stroke="#cbd5e1" stroke-width="0.9"/>
-            <line x1="58" y1="18" x2="60.8" y2="20.4" stroke="#cbd5e1" stroke-width="0.9"/>
-            <line x1="58" y1="18" x2="54.8" y2="16.9" stroke="#cbd5e1" stroke-width="0.9"/>
-            <line x1="58" y1="18" x2="61.2" y2="16.9" stroke="#cbd5e1" stroke-width="0.9"/>
-            <circle cx="58" cy="18" r="1.1" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-          </g>
-        </g>
-      </svg>`;
-    } else if (kind === 2) {
-      // Rugged Modern SUV
-      return `<svg viewBox="0 0 76 30" width="76" height="30">
-        <rect x="14" y="1" width="38" height="2" rx="0.5" fill="#334155" stroke="#111827" stroke-width="0.6"/>
-        <line x1="20" y1="1" x2="20" y2="3.5" stroke="#111827" stroke-width="1.2"/>
-        <line x1="33" y1="1" x2="33" y2="3.5" stroke="#111827" stroke-width="1.2"/>
-        <line x1="46" y1="1" x2="46" y2="3.5" stroke="#111827" stroke-width="1.2"/>
-        <path class="cb" d="M2 22v-8q0-3 4-4h8l9-7h25l12 7h12q3 0 3 4v8z"/>
-        <line x1="23" y1="4" x2="48" y2="4" stroke="#ffffff" stroke-width="0.8" opacity="0.6"/>
-        <line x1="39" y1="4" x2="39" y2="21" stroke="#111827" stroke-width="0.8" opacity="0.5"/>
-        <rect x="34" y="15" width="4" height="1" rx="0.5" fill="#ffffff" opacity="0.7"/>
-        <rect x="45" y="15" width="4" height="1" rx="0.5" fill="#ffffff" opacity="0.7"/>
-        <rect x="68" y="22.5" width="6" height="2" fill="#94a3b8"/>
-        <path d="M58 11.5h3.5v2.5h-3.5z" fill="var(--c)" stroke="#111827" stroke-width="0.7"/>
-        <path class="cw" d="M24 5h14v7H20zM41 5h15l8 7H41z"/>
-        <polygon points="26,5.5 30,5.5 24,11.5 21,11.5" fill="#ffffff" class="veh-glare"/>
-        <polygon points="44,5.5 48,5.5 40,11.5 37,11.5" fill="#ffffff" class="veh-glare"/>
-        <circle cx="47" cy="8.5" r="2.2" fill="#111827" class="veh-driver"/>
-        <path d="M44 12c0-2.5 6-2.5 6 0z" fill="#111827" class="veh-driver"/>
-        <rect x="71" y="18" width="3" height="3" fill="#111827"/>
-        <circle cx="72" cy="20" r="1" fill="#475569" class="fog-lamp"/>
-        <rect class="hl" x="71" y="14" width="4" height="3.5" rx="0.5" fill="#475569"/>
-        <rect class="tl" x="1" y="12" width="3" height="6" rx="0.5" fill="#7f1d1d"/>
-        <g class="wh">
-          <!-- Rear SUV Wheel (cx=17, cy=23) -->
-          <g class="wheel-group">
-            <path d="M9.3 23 a7.7 7.7 0 0 1 15.4 0" fill="#090d16"/>
-            <ellipse cx="17" cy="28.7" rx="6.2" ry="1.4" fill="rgba(0,0,0,0.45)"/>
-            <circle cx="17" cy="23" r="6.2" fill="#090d16"/>
-            <circle cx="17" cy="23" r="4.7" fill="none" stroke="#e2e8f0" stroke-width="1.2"/>
-            <rect x="13.2" y="21" width="2.4" height="4" rx="0.5" fill="#ef4444"/>
-            <circle cx="17" cy="23" r="3.2" fill="#1e293b"/>
-            <line x1="17" y1="19.2" x2="17" y2="26.8" stroke="#94a3b8" stroke-width="1"/>
-            <line x1="13.5" y1="21" x2="20.5" y2="25" stroke="#94a3b8" stroke-width="1"/>
-            <line x1="13.5" y1="25" x2="20.5" y2="21" stroke="#94a3b8" stroke-width="1"/>
-            <circle cx="17" cy="23" r="1.3" fill="#ffffff" stroke="#0f172a" stroke-width="0.5"/>
-          </g>
-          <!-- Front SUV Wheel (cx=57, cy=23) -->
-          <g class="wheel-group">
-            <path d="M49.3 23 a7.7 7.7 0 0 1 15.4 0" fill="#090d16"/>
-            <ellipse cx="57" cy="28.7" rx="6.2" ry="1.4" fill="rgba(0,0,0,0.45)"/>
-            <circle cx="57" cy="23" r="6.2" fill="#090d16"/>
-            <circle cx="57" cy="23" r="4.7" fill="none" stroke="#e2e8f0" stroke-width="1.2"/>
-            <rect x="53.2" y="21" width="2.4" height="4" rx="0.5" fill="#ef4444"/>
-            <circle cx="57" cy="23" r="3.2" fill="#1e293b"/>
-            <line x1="57" y1="19.2" x2="57" y2="26.8" stroke="#94a3b8" stroke-width="1"/>
-            <line x1="53.5" y1="21" x2="60.5" y2="25" stroke="#94a3b8" stroke-width="1"/>
-            <line x1="53.5" y1="25" x2="60.5" y2="21" stroke="#94a3b8" stroke-width="1"/>
-            <circle cx="57" cy="23" r="1.3" fill="#ffffff" stroke="#0f172a" stroke-width="0.5"/>
-          </g>
-        </g>
-      </svg>`;
-    } else if (kind === 3) {
-      // Futuristic Hypercar
-      return `<svg viewBox="0 0 78 22" width="78" height="22">
-        <path class="cb" d="M2 16v-3l12-6 24-3h16l14 6 8 3v3z"/>
-        <path d="M14 10l24-3h16l14 5" fill="none" stroke="#00ffff" stroke-width="0.9" opacity="0.85" class="veh-neon"/>
-        <line x1="38" y1="4.5" x2="54" y2="4.5" stroke="#ffffff" stroke-width="0.8" opacity="0.7"/>
-        <rect x="2" y="9.5" width="7" height="1.5" rx="0.5" fill="#0f172a"/>
-        <line x1="8" y1="11" x2="8" y2="13" stroke="#0f172a" stroke-width="1"/>
-        <path class="cw" d="M34 6h15l10 4H26z"/>
-        <polygon points="36,6.5 40,6.5 32,9.5 29,9.5" fill="#ffffff" class="veh-glare"/>
-        <circle cx="42" cy="7.8" r="1.8" fill="#111827" class="veh-driver"/>
-        <path d="M40 10c0-1.8 4-1.8 4 0z" fill="#111827" class="veh-driver"/>
-        <polygon points="72,11 77,12 77,14 71,13" class="hl" fill="#475569"/>
-        <rect class="tl" x="1" y="11" width="3" height="2" fill="#7f1d1d"/>
-        <line x1="1" y1="11.5" x2="9" y2="11.5" stroke="#7f1d1d" stroke-width="1" class="tl-strip"/>
-        <g class="wh">
-          <!-- Rear Cyber Wheel (cx=19, cy=17) -->
-          <g class="wheel-group">
-            <path d="M12.7 17 a6.3 6.3 0 0 1 12.6 0" fill="#090d16"/>
-            <ellipse cx="19" cy="21.4" rx="4.8" ry="1" fill="rgba(0,0,0,0.45)"/>
-            <circle cx="19" cy="17" r="4.8" fill="#050811"/>
-            <circle cx="19" cy="17" r="3.6" fill="none" stroke="#00ffff" stroke-width="1.1" class="wh-neon"/>
-            <circle cx="19" cy="17" r="2.2" fill="#0f172a"/>
-            <circle cx="19" cy="17" r="1.1" fill="#00ffff"/>
-          </g>
-          <!-- Front Cyber Wheel (cx=60, cy=17) -->
-          <g class="wheel-group">
-            <path d="M53.7 17 a6.3 6.3 0 0 1 12.6 0" fill="#090d16"/>
-            <ellipse cx="60" cy="21.4" rx="4.8" ry="1" fill="rgba(0,0,0,0.45)"/>
-            <circle cx="60" cy="17" r="4.8" fill="#050811"/>
-            <circle cx="60" cy="17" r="3.6" fill="none" stroke="#00ffff" stroke-width="1.1" class="wh-neon"/>
-            <circle cx="60" cy="17" r="2.2" fill="#0f172a"/>
-            <circle cx="60" cy="17" r="1.1" fill="#00ffff"/>
-          </g>
-        </g>
-      </svg>`;
-    } else if (kind === 4) {
-      // Modern City Transit Bus
-      return `<svg viewBox="0 0 108 34" width="108" height="34">
-        <rect x="28" y="1" width="36" height="3.5" rx="1" fill="#334155" stroke="#111827" stroke-width="0.8"/>
-        <line x1="32" y1="2.5" x2="60" y2="2.5" stroke="#64748b" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-        <rect x="34" y="0" width="24" height="1.8" rx="0.5" fill="#475569"/>
-        <rect x="74" y="2" width="16" height="2.2" rx="0.5" fill="#334155" stroke="#111827" stroke-width="0.6"/>
-        <path class="cb" d="M3 26v-18q0-4 5-4h90q6 0 7 6l1 16z"/>
-        <line x1="8" y1="4.8" x2="98" y2="4.8" stroke="#ffffff" stroke-width="0.8" opacity="0.6"/>
-        <rect x="85" y="3.5" width="18" height="4" rx="0.8" fill="#0a0f1d" stroke="#111827" stroke-width="0.8"/>
-        <rect x="87" y="4.5" width="14" height="2" fill="#f59e0b" class="bus-dest-led"/>
-        <rect x="104.5" y="12" width="2" height="5" rx="0.5" fill="var(--c)" stroke="#111827" stroke-width="0.6"/>
-        <path class="cw" d="M86 7h16l2 12H86zM64 7h18v12H64zM42 7h18v12H42zM20 7h18v12H20zM6 7h10v12H6z"/>
-        <polygon points="8,7.5 12,7.5 7,18.5 6,18.5" fill="#ffffff" class="veh-glare"/>
-        <polygon points="22,7.5 26,7.5 21,18.5 20,18.5" fill="#ffffff" class="veh-glare"/>
-        <polygon points="44,7.5 48,7.5 43,18.5 42,18.5" fill="#ffffff" class="veh-glare"/>
-        <polygon points="66,7.5 70,7.5 65,18.5 64,18.5" fill="#ffffff" class="veh-glare"/>
-        <polygon points="88,7.5 92,7.5 87,18.5 86,18.5" fill="#ffffff" class="veh-glare"/>
-        <g class="bus-passengers">
-          <circle cx="11" cy="11.5" r="2.2"/><path d="M8 17c0-2.5 6-2.5 6 0z"/>
-          <circle cx="25" cy="11.5" r="2"/><path d="M22 17c0-2.2 6-2.2 6 0z"/>
-          <circle cx="33" cy="11.5" r="2"/><path d="M30 17c0-2.2 6-2.2 6 0z"/>
-          <circle cx="51" cy="11.5" r="2.2"/><path d="M48 17c0-2.5 6-2.5 6 0z"/>
-          <circle cx="73" cy="11.5" r="2.2"/><path d="M70 17c0-2.5 6-2.5 6 0z"/>
-          <circle cx="94" cy="11.5" r="2.3"/><path d="M91 17c0-2.5 6-2.5 6 0z"/>
-          <line x1="98" y1="12" x2="100" y2="15" stroke="#111827" stroke-width="1.3"/>
-        </g>
-        <g stroke="#111827" stroke-width="1.2">
-          <line x1="39" y1="7" x2="39" y2="25"/>
-          <line x1="42" y1="7" x2="42" y2="25"/>
-          <line x1="82" y1="7" x2="82" y2="25"/>
-          <line x1="85" y1="7" x2="85" y2="25"/>
-        </g>
-        <line x1="40.5" y1="14" x2="40.5" y2="17" stroke="#ffffff" stroke-width="0.8"/>
-        <line x1="83.5" y1="14" x2="83.5" y2="17" stroke="#ffffff" stroke-width="0.8"/>
-        <rect class="hl" x="103" y="19" width="4" height="6" rx="0.5" fill="#475569"/>
-        <rect class="tl" x="1" y="17" width="3" height="7" rx="0.5" fill="#7f1d1d"/>
-        <g class="wh">
-          <!-- Rear Bus Wheels (cx=26, cy=27) -->
-          <g class="wheel-group">
-            <path d="M18 27 a8 8 0 0 1 16 0" fill="#090d16"/>
-            <ellipse cx="26" cy="33" rx="6.5" ry="1.2" fill="rgba(0,0,0,0.45)"/>
-            <circle cx="26" cy="27" r="6.5" fill="#090d16"/>
-            <circle cx="26" cy="27" r="4.9" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
-            <circle cx="26" cy="27" r="3.4" fill="#1e293b"/>
-            <circle cx="24" cy="25" r="0.4" fill="#cbd5e1"/>
-            <circle cx="28" cy="25" r="0.4" fill="#cbd5e1"/>
-            <circle cx="24" cy="29" r="0.4" fill="#cbd5e1"/>
-            <circle cx="28" cy="29" r="0.4" fill="#cbd5e1"/>
-            <circle cx="26" cy="27" r="1.4" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-          </g>
-          <!-- Front Bus Wheels (cx=82, cy=27) -->
-          <g class="wheel-group">
-            <path d="M74 27 a8 8 0 0 1 16 0" fill="#090d16"/>
-            <ellipse cx="82" cy="33" rx="6.5" ry="1.2" fill="rgba(0,0,0,0.45)"/>
-            <circle cx="82" cy="27" r="6.5" fill="#090d16"/>
-            <circle cx="82" cy="27" r="4.9" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
-            <circle cx="82" cy="27" r="3.4" fill="#1e293b"/>
-            <circle cx="80" cy="25" r="0.4" fill="#cbd5e1"/>
-            <circle cx="84" cy="25" r="0.4" fill="#cbd5e1"/>
-            <circle cx="80" cy="29" r="0.4" fill="#cbd5e1"/>
-            <circle cx="84" cy="29" r="0.4" fill="#cbd5e1"/>
-            <circle cx="82" cy="27" r="1.4" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-          </g>
-        </g>
-      </svg>`;
-    } else {
-      // Classic Executive Sedan
-      return `<svg viewBox="0 0 74 26" width="74" height="26">
-        <path class="cb" d="M2 19v-5q0-3 4-4l10-1 9-6h22l10 7h13q3 0 3 4v5z"/>
-        <line x1="25" y1="4.8" x2="47" y2="4.8" stroke="#ffffff" stroke-width="0.8" opacity="0.6"/>
-        <line x1="42" y1="5" x2="42" y2="18" stroke="#111827" stroke-width="0.8" opacity="0.5"/>
-        <rect x="36" y="13" width="4" height="1" rx="0.5" fill="#ffffff" opacity="0.7"/>
-        <rect x="46" y="13" width="4" height="1" rx="0.5" fill="#ffffff" opacity="0.7"/>
-        <line x1="70" y1="14" x2="73" y2="14" stroke="#e2e8f0" stroke-width="1"/>
-        <line x1="70" y1="16" x2="73" y2="16" stroke="#e2e8f0" stroke-width="1"/>
-        <path d="M57 11h3v2h-3z" fill="var(--c)" stroke="#111827" stroke-width="0.7"/>
-        <path class="cw" d="M27 5h14v6H20zM44 5h10l8 6H44z"/>
-        <polygon points="29,5.5 33,5.5 27,10.5 24,10.5" fill="#ffffff" class="veh-glare"/>
-        <polygon points="46,5.5 50,5.5 42,10.5 39,10.5" fill="#ffffff" class="veh-glare"/>
-        <circle cx="49" cy="8.5" r="2.1" fill="#111827" class="veh-driver"/>
-        <path d="M46 11c0-2 6-2 6 0z" fill="#111827" class="veh-driver"/>
-        <line x1="53" y1="9" x2="54.5" y2="11" stroke="#111827" stroke-width="1"/>
-        <rect class="hl" x="69" y="12" width="4" height="3" rx="0.5" fill="#475569"/>
-        <rect class="tl" x="1" y="12" width="3" height="3.5" rx="0.5" fill="#7f1d1d"/>
-        <g class="wh">
-          <!-- Rear Sedan Wheel (cx=17, cy=20) -->
-          <g class="wheel-group">
-            <path d="M10.3 20 a6.7 6.7 0 0 1 13.4 0" fill="#090d16"/>
-            <ellipse cx="17" cy="24.8" rx="5.2" ry="1.2" fill="rgba(0,0,0,0.45)"/>
-            <circle cx="17" cy="20" r="5.2" fill="#090d16"/>
-            <circle cx="17" cy="20" r="3.9" fill="none" stroke="#e2e8f0" stroke-width="1.1"/>
-            <rect x="13.8" y="18.2" width="2" height="3.5" rx="0.5" fill="#ef4444"/>
-            <circle cx="17" cy="20" r="2.7" fill="#1e293b"/>
-            <line x1="13.6" y1="20" x2="20.4" y2="20" stroke="#94a3b8" stroke-width="0.8"/>
-            <line x1="17" y1="16.6" x2="17" y2="23.4" stroke="#94a3b8" stroke-width="0.8"/>
-            <line x1="14.6" y1="17.6" x2="19.4" y2="22.4" stroke="#94a3b8" stroke-width="0.8"/>
-            <line x1="14.6" y1="22.4" x2="19.4" y2="17.6" stroke="#94a3b8" stroke-width="0.8"/>
-            <circle cx="17" cy="20" r="1.1" fill="#ffffff" stroke="#0f172a" stroke-width="0.5"/>
-          </g>
-          <!-- Front Sedan Wheel (cx=56, cy=20) -->
-          <g class="wheel-group">
-            <path d="M49.3 20 a6.7 6.7 0 0 1 13.4 0" fill="#090d16"/>
-            <ellipse cx="56" cy="24.8" rx="5.2" ry="1.2" fill="rgba(0,0,0,0.45)"/>
-            <circle cx="56" cy="20" r="5.2" fill="#090d16"/>
-            <circle cx="56" cy="20" r="3.9" fill="none" stroke="#e2e8f0" stroke-width="1.1"/>
-            <rect x="52.8" y="18.2" width="2" height="3.5" rx="0.5" fill="#ef4444"/>
-            <circle cx="56" cy="20" r="2.7" fill="#1e293b"/>
-            <line x1="52.6" y1="20" x2="59.4" y2="20" stroke="#94a3b8" stroke-width="0.8"/>
-            <line x1="56" y1="16.6" x2="56" y2="23.4" stroke="#94a3b8" stroke-width="0.8"/>
-            <line x1="53.6" y1="17.6" x2="58.4" y2="22.4" stroke="#94a3b8" stroke-width="0.8"/>
-            <line x1="53.6" y1="22.4" x2="58.4" y2="17.6" stroke="#94a3b8" stroke-width="0.8"/>
-            <circle cx="56" cy="20" r="1.1" fill="#ffffff" stroke="#0f172a" stroke-width="0.5"/>
-          </g>
-        </g>
-      </svg>`;
-    }
-  };
+  // Bölüm 1c: piksel-art araçlar (PXART, dosya başı)
+  const carSvg = (kind) => PXART.car(kind);
 
   const addCars = (dir, dur) => {
     // 3 vehicles per lane (reduced from 5 per lane) -> 6 vehicles total (reduced by 4 cars as requested)
@@ -709,8 +704,10 @@ setInterval(updateLiveClock, 1000);
       const kind = vehicles[i];
       const isBus = kind === 4;
       const car = document.createElement("div");
-      car.className = "veh " + dir + (isBus ? " bus" : "");
-      car.innerHTML = carSvg(kind) + '<span class="headlight-beam" aria-hidden="true"></span><span class="road-light-patch" aria-hidden="true"></span>';
+      car.className = "veh px " + dir + (isBus ? " bus" : "");
+      car.style.setProperty("--wr", (0.22 + Math.random() * 0.08).toFixed(2) + "s");
+      car.style.setProperty("--bd", (-Math.random() * 6).toFixed(2) + "s"); // fren ışıkları birlikte yanmasın
+      car.innerHTML = carSvg(kind);
       const color = isBus ? (dir === "ltr" ? "#f59e0b" : "#0284c7") : colors[(i * 2 + (dir === "rtl" ? 3 : 0)) % colors.length];
       car.style.setProperty("--c", color);
       car.style.setProperty("--dur", dur + "s");
@@ -821,57 +818,9 @@ setInterval(updateLiveClock, 1000);
   const row = document.createElement("div");
   row.className = "tree-row";
 
-  // 1. Tall Stately Woodland Pine
-  const tallPine = (w, h) => `<svg viewBox="0 0 36 76" width="${w}" height="${h}" shape-rendering="crispEdges">
-    <rect class="tk" x="16" y="58" width="4" height="18"/>
-    <rect class="tc4" x="4" y="44" width="28" height="18"/>
-    <rect class="tc4" x="8" y="28" width="20" height="18"/>
-    <rect class="tc4" x="12" y="14" width="12" height="16"/>
-    <rect class="tc1" x="2" y="42" width="32" height="18"/>
-    <rect class="tc1" x="6" y="26" width="24" height="18"/>
-    <rect class="tc1" x="10" y="12" width="16" height="16"/>
-    <rect class="tc2" x="6" y="42" width="16" height="12"/>
-    <rect class="tc2" x="10" y="26" width="12" height="12"/>
-    <rect class="tc2" x="14" y="12" width="8" height="10"/>
-    <rect class="tc3" x="16" y="6" width="4" height="8"/>
-  </svg>`;
-
-  // 2. Broad Canopy Ancient Oak
-  const broadOak = (w, h) => `<svg viewBox="0 0 52 70" width="${w}" height="${h}" shape-rendering="crispEdges">
-    <rect class="tk" x="22" y="46" width="8" height="24"/>
-    <rect class="tc4" x="4" y="20" width="44" height="28"/>
-    <rect class="tc4" x="12" y="8" width="28" height="16"/>
-    <rect class="tc1" x="2" y="18" width="48" height="26"/>
-    <rect class="tc1" x="10" y="6" width="32" height="16"/>
-    <rect class="tc2" x="8" y="14" width="30" height="18"/>
-    <rect class="tc2" x="14" y="2" width="24" height="12"/>
-    <rect class="tc3" x="14" y="10" width="12" height="8"/>
-    <rect class="tc3" x="22" y="4" width="10" height="6"/>
-  </svg>`;
-
-  // 3. Golden Amber Autumn Tree
-  const autumnTree = (w, h) => `<svg viewBox="0 0 46 64" width="${w}" height="${h}" shape-rendering="crispEdges">
-    <rect class="tk" x="20" y="42" width="6" height="22"/>
-    <rect class="tc4" x="6" y="20" width="34" height="24"/>
-    <rect class="tc4" x="12" y="8" width="22" height="14"/>
-    <rect class="tc1" x="4" y="18" width="38" height="24"/>
-    <rect class="tc1" x="10" y="6" width="26" height="14"/>
-    <rect class="tc2" x="8" y="14" width="24" height="16"/>
-    <rect class="tc2" x="14" y="4" width="18" height="10"/>
-    <rect class="tc3" x="14" y="10" width="10" height="6"/>
-  </svg>`;
-
-  // 4. Dense Woodland Undergrowth Bush
-  const forestBush = (w, h) => `<svg viewBox="0 0 44 24" width="${w}" height="${h}" shape-rendering="crispEdges">
-    <rect class="tc4" x="2" y="10" width="40" height="14"/>
-    <rect class="tc1" x="0" y="8" width="44" height="14"/>
-    <rect class="tc1" x="6" y="2" width="18" height="10"/>
-    <rect class="tc1" x="22" y="0" width="16" height="12"/>
-    <rect class="tc2" x="8" y="6" width="14" height="8"/>
-    <rect class="tc3" x="24" y="4" width="10" height="6"/>
-  </svg>`;
-
+  // Bölüm 1c: ağaçlar PXART.tree ile çizilir (tepe sallanır, gövde ve gölge sabit)
   let x = -30, n = 0;
+  const kindCount = { bush: 0, pine: 0, autumn: 0, oak: 0 }; // varyantlar tür içinde sırayla
   const maxTreeX = Math.min(Math.max((window.innerWidth || 1920) + 350, 2400), 8200);
 
   while (x < maxTreeX) {
@@ -882,7 +831,7 @@ setInterval(updateLiveClock, 1000);
     const s = isBush ? (0.85 + Math.random() * 0.4) : (0.9 + Math.random() * 0.55);
     const el = document.createElement("div");
     
-    el.className = `tree ${isBush ? "f-bush" : isPine ? "f-pine" : isAutumn ? "f-autumn" : "f-oak"}`;
+    el.className = `tree px ${isBush ? "f-bush" : isPine ? "f-pine" : isAutumn ? "f-autumn" : "f-oak"}`;
     el.style.left = `${x}px`;
     el.style.bottom = "0px";
     el.style.zIndex = isBush ? 2 : (n % 2);
@@ -895,24 +844,19 @@ setInterval(updateLiveClock, 1000);
     let treeW;
     if (isBush) {
       treeW = 44 * s;
-      el.innerHTML = forestBush(treeW, 24 * s);
+      el.innerHTML = PXART.tree("bush", treeW, 24 * s, kindCount.bush++);
     } else if (isPine) {
       treeW = 36 * s;
-      el.innerHTML = tallPine(treeW, 76 * s);
+      el.innerHTML = PXART.tree("pine", treeW, 76 * s, kindCount.pine++);
     } else if (isAutumn) {
       treeW = 46 * s;
-      el.innerHTML = autumnTree(treeW, 64 * s);
+      el.innerHTML = PXART.tree("autumn", treeW, 64 * s, kindCount.autumn++);
     } else {
       treeW = 52 * s;
-      el.innerHTML = broadOak(treeW, 70 * s);
+      el.innerHTML = PXART.tree("oak", treeW, 70 * s, kindCount.oak++);
     }
 
-    // Yerde duran sabit gölge (sallanan ağaçtan ayrı; filtre yok)
-    const shadow = document.createElement("span");
-    shadow.className = "tree-shadow";
-    shadow.style.left = `${(x + treeW * 0.08).toFixed(1)}px`;
-    shadow.style.width = `${(treeW * 0.84).toFixed(1)}px`;
-    row.appendChild(shadow);
+    // Yerdeki gölge artık gövde SVG'sinde (sabit, piksel)
 
     x += isBush ? 28 + Math.random() * 22 : isPine ? 32 + Math.random() * 26 : isAutumn ? 36 + Math.random() * 26 : 38 + Math.random() * 28;
 
@@ -1730,7 +1674,7 @@ setInterval(updateLiveClock, 1000);
   let probe = null;
   const sync = () => {
     if (!probe || !probe.effect) {
-      const tree = document.querySelector(".tree-row .tree");
+      const tree = document.querySelector(".tree-row .tr-crown") || document.querySelector(".tree-row .tree");
       probe = tree && tree.getAnimations ? tree.getAnimations().find((a) => /^windLean/.test(a.animationName || "")) : null;
     }
     if (!probe || probe.currentTime == null) return;

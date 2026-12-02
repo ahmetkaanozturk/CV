@@ -8142,3 +8142,89 @@ html.scene-paused .tree-row .tree,
 html.scene-paused .water-reeds i { animation-play-state: paused !important; }
 /* Kayan yıldız akşamda da görünsün (oluşturucu akşam ve gece üretir) */
 html.phase-dusk .shooting-star { display: block; }
+
+
+/* ==========================================================================
+   BÖLÜM 1c — PİKSEL-ART AĞAÇLAR VE ARAÇLAR (çizim: script.js → PXART)
+   Ağaç: gövde + yerdeki gölge sabit; yalnız tepe SVG'si eğilir (skewX:
+   piksel satırları yatay kalır) ve ortak rüzgârla yaslanır (rotate).
+   Araç: tekerlek 3 karelik şerit (steps), gece far konisi/yol ışığı/stop.
+   Hepsi yalnız transform/opacity; hareket eden kısımda filter yok.
+   ========================================================================== */
+html .tree-row .tree.px { animation: none !important; }
+.tree-row .tree.px .tr-trunk { display: block; }
+.tree-row .tree.px .tr-crown svg { display: block; }
+.tree-row .tree.px .tr-crown {
+  position: absolute; left: 0; top: 0; display: block;
+  transform-origin: 50% 100%;
+  animation: crownSway var(--sw, 4s) ease-in-out var(--sd, 0s) infinite alternate,
+    var(--wn, windLeanTree) 64s linear var(--wl, 0s) infinite backwards;
+}
+@keyframes crownSway { from { transform: skewX(1.8deg); } to { transform: skewX(-2.4deg); } }
+html.scene-paused .tree-row .tr-crown { animation-play-state: paused !important; }
+.tree-row .tree.px .tkl { fill: #6e4527; }
+.tree-row .tree.px .tkd { fill: #2c180a; }
+.tree-row .tree.px .gs { fill: #000; fill-opacity: .2; }
+.tree-row .tree.px .gs2 { fill: #000; fill-opacity: .34; }
+.tree-row .f-oak .tc3 { fill: #7cc96f; }
+.tree-row .f-oak .tc4 { fill: #17461c; }
+
+.veh.px svg { shape-rendering: crispEdges !important; }
+.veh.px::before {
+  left: 6px; right: 5px; bottom: -1px; height: 2px; border-radius: 0;
+  background: rgba(0, 0, 0, .38) !important; box-shadow: none !important;
+}
+.veh.bus.px::before { left: 6px !important; right: 5px !important; bottom: -1px !important; height: 2px !important; background: rgba(0, 0, 0, .38) !important; box-shadow: none !important; }
+.veh.px::after { content: ""; position: absolute; left: 10px; right: 9px; bottom: -2px; height: 1px; background: rgba(0, 0, 0, .22); z-index: 1; pointer-events: none; }
+.veh.px .kb { fill: var(--c, #7658d7); }
+.veh.px .ko { fill: #1b2333; }
+.veh.px .kav { fill: #0b0f19; }
+.veh.px .khi { fill: var(--c); fill: color-mix(in srgb, var(--c, #7658d7) 62%, #fff); }
+.veh.px .khi2 { fill: var(--c); fill: color-mix(in srgb, var(--c, #7658d7) 84%, #fff); }
+.veh.px .ksh { fill: var(--c); fill: color-mix(in srgb, var(--c, #7658d7) 78%, #000); }
+.veh.px .ksh2 { fill: var(--c); fill: color-mix(in srgb, var(--c, #7658d7) 52%, #000); }
+.veh.px .kln { fill: #000; fill-opacity: .32; }
+.veh.px .khd { fill: #e2e8f0; fill-opacity: .85; }
+.veh.px .kw { fill: #a9dff0; }
+.veh.px .kwt { fill: #1e293b; }
+.phase-night .veh.px .kwt, .phase-dusk .veh.px .kwt { fill: #111a2e; }
+.veh.px .kg { fill: #fff; fill-opacity: .75; }
+.veh.px .kdr { fill: #111827; fill-opacity: .8; }
+.veh.px .khl { fill: #94a3b8; }
+.veh.px .kind { fill: #f59e0b; }
+.veh.px .ktl { fill: #9b1c1c; }
+.veh.px .kbp { fill: #a3adbd; }
+.veh.px .kbpd { fill: #4b5563; }
+.veh.px .kex { fill: #6b7280; }
+.veh.px .kneon { fill: #0e7490; }
+.veh.px .ksign { fill: #7c5a12; }
+.phase-night .veh.px .kw, .phase-dusk .veh.px .kw { fill: #2a3850; }
+.phase-night .veh.px .kg, .phase-dusk .veh.px .kg { fill-opacity: .2; }
+.phase-night .veh.px .khl, .phase-dusk .veh.px .khl { fill: #fffbe6; }
+.phase-night .veh.px .ktl, .phase-dusk .veh.px .ktl { fill: #ff3030; }
+.phase-night .veh.px .kneon, .phase-dusk .veh.px .kneon { fill: #22d3ee; }
+.phase-night .veh.px .ksign, .phase-dusk .veh.px .ksign { fill: #fbbf24; }
+.phase-night .veh.bus.px .kw, .phase-dusk .veh.bus.px .kw { fill: #ffd35a; }
+.veh.px .c-wheel { position: absolute; width: 12px; height: 12px; overflow: hidden; z-index: 3; }
+.veh.px .c-strip { display: block; width: 36px; height: 12px; animation: wheelRoll var(--wr, .25s) linear infinite; }
+.veh.px .c-strip svg, .veh.bus.px .c-strip svg { display: block; position: static; width: 36px !important; height: 12px !important; }
+/* steps() kompozitöre gitmiyor: aynı kare atlamayı bekleyen anahtar karelerle (linear) */
+@keyframes wheelRoll { 0%, 33.3% { transform: translateX(0); } 33.4%, 66.6% { transform: translateX(-12px); } 66.7%, 100% { transform: translateX(-24px); } }
+html.scene-paused .veh.px .c-strip, html.scene-paused .veh.px .c-tail { animation-play-state: paused !important; }
+.veh.px .wt { fill: #111827; } .veh.px .wt2 { fill: #2b3444; } .veh.px .wr2 { fill: #8b96a8; }
+.veh.px .wr { fill: #e2e8f0; } .veh.px .wh2 { fill: #3b4555; } .veh.px .wc { fill: #f8fafc; }
+.veh.px .c-beam, .veh.px .c-pool, .veh.px .c-tail { position: absolute; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.veh.px .c-beam {
+  width: 96px; height: 18px; z-index: 4;
+  background: linear-gradient(90deg, rgba(255,250,215,.85), rgba(255,240,170,.4) 30%, rgba(255,230,140,.12) 65%, transparent 95%);
+  clip-path: polygon(0 11%, 16% 11%, 16% 9%, 33% 9%, 33% 7%, 50% 7%, 50% 5%, 66% 5%, 66% 3%, 83% 3%, 83% 0, 100% 0, 100% 100%, 83% 100%, 83% 87%, 66% 87%, 66% 74%, 50% 74%, 50% 61%, 33% 61%, 33% 48%, 16% 48%, 16% 35%, 0 35%);
+}
+.veh.px .c-pool { bottom: -4px; width: 90px; height: 6px; z-index: 1;
+  background: radial-gradient(ellipse at 35% 50%, rgba(255,240,160,.55), rgba(255,230,120,.18) 55%, transparent 75%); }
+.veh.px .c-tail { left: -14px; width: 17px; height: 9px; z-index: 1;
+  background: linear-gradient(270deg, rgba(255,45,45,.8), rgba(255,45,45,0));
+  clip-path: polygon(100% 25%, 50% 25%, 50% 10%, 0 10%, 0 100%, 50% 100%, 50% 80%, 100% 80%); }
+.veh.bus.px .c-beam { width: 120px; height: 20px; }
+.phase-night .veh.px .c-beam, .phase-night .veh.px .c-pool, .phase-dusk .veh.px .c-beam, .phase-dusk .veh.px .c-pool { opacity: 1; }
+.phase-night .veh.px .c-tail, .phase-dusk .veh.px .c-tail { opacity: .45; animation: brake 6s linear var(--bd, 0s) infinite; }
+@keyframes brake { 0%, 79.9% { opacity: .45; } 80%, 92.9% { opacity: 1; } 93%, 100% { opacity: .45; } }

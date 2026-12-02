@@ -1,0 +1,89 @@
+body { margin: 16px; background: #111827; color: #e5e7eb; font: 14px/1.4 system-ui, sans-serif; }
+h1, h2 { font-size: 16px; margin: 6px 0 10px; }
+.izgara { display: grid; grid-template-columns: repeat(2, 660px); gap: 12px 16px; }
+.izgara.kucuk { grid-template-columns: repeat(4, 220px); }
+.pano b { display: block; margin-top: 4px; font-size: 13px; }
+.pano { overflow: hidden; }
+.izgara .sahne { position: relative; width: 220px; height: 100px; overflow: hidden; transform: scale(3); transform-origin: 0 0; margin-bottom: 200px; }
+.izgara.kucuk .sahne { transform: none; margin-bottom: 0; }
+.gunduz .sahne { background: linear-gradient(#7cc8f0, #cdeefd); }
+.gece .sahne { background: linear-gradient(#070d24, #1b2550); }
+.cim { position: absolute; left: 0; right: 0; top: 68px; height: 12px; background: #3f7a35; border-top: 2px solid #5a9a45; }
+.gece .cim { background: #1f3a22; border-top-color: #2b4a2c; }
+.yol { position: absolute; left: 0; right: 0; top: 80px; bottom: 0; background: #3b4250; }
+.yol i { position: absolute; left: 0; right: 0; top: 9px; height: 1px; background: repeating-linear-gradient(90deg, #e5e7eb 0 8px, transparent 8px 16px); opacity: .7; }
+.gece .yol { background: #22262f; }
+.gece .ton { filter: brightness(.55) saturate(.85); } /* sitedeki gece tonlamasının (initPhaseTint) karşılığı */
+
+/* ---------- ESKİ (styles.css'ten) ---------- */
+.tree { position: absolute; left: 14px; bottom: 26px; width: 52px; height: 70px; transform-origin: 50% 100%; animation: treeSway 4.5s ease-in-out infinite alternate; }
+.tree svg { display: block; overflow: visible; }
+.tree .tk { fill: #4a2d18; } .tree .tc1 { fill: #2e7d32; } .tree .tc2 { fill: #43a047; } .tree .tc3 { fill: #66bb6a; } .tree .tc4 { fill: #1b5220; }
+@keyframes treeSway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.6deg); } }
+.tree-shadow { position: absolute; left: 18px; width: 44px; bottom: 23px; height: 7px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.34) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,0) 72%); }
+.veh { position: absolute; left: 70px; bottom: 4px; width: 72px; height: 28px; isolation: isolate; }
+.veh svg { display: block; overflow: visible; position: relative; z-index: 2; shape-rendering: geometricPrecision; }
+.veh .cb { fill: var(--c); stroke: #1b2333; stroke-width: 2; }
+.veh .cw { fill: #a9dff0; stroke: #1b2333; stroke-width: 1.5; }
+.gece .veh .cw { fill: #33445e; }
+.veh .hl { fill: #475569; opacity: .75; } .gece .veh .hl { fill: #fffbeb; opacity: 1; }
+.veh .tl { fill: #7f1d1d; opacity: .8; } .gece .veh .tl { fill: #ff2a2a; opacity: 1; }
+.veh .tl-strip { stroke: #7f1d1d; } .gece .veh .tl-strip { stroke: #ff2a2a; }
+.veh-glare { opacity: .45; } .veh-glare-soft { opacity: .25; } .gece .veh-glare { opacity: .2; }
+.veh-driver { fill: #111827 !important; opacity: .85; }
+.veh::before { content: ""; position: absolute; bottom: 0; left: 6px; right: 6px; height: 4.5px; border-radius: 3px; z-index: 1;
+  background: radial-gradient(ellipse at 18% 60%, rgba(0,0,0,.95) 0%, rgba(0,0,0,.9) 45%, transparent 72%), radial-gradient(ellipse at 82% 60%, rgba(0,0,0,.95) 0%, rgba(0,0,0,.9) 45%, transparent 72%), linear-gradient(180deg, rgba(10,15,25,.8) 0%, rgba(10,15,25,.45) 60%, transparent 100%);
+  box-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.headlight-beam { position: absolute; right: -136px; top: 1px; width: 140px; height: 26px; z-index: 10; opacity: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(255,250,185,.75) 15%, rgba(255,240,155,.38) 45%, rgba(255,225,115,.14) 75%, rgba(255,220,90,0) 100%);
+  clip-path: polygon(0% 48%, 100% 0%, 100% 100%, 0% 55%); }
+.road-light-patch { position: absolute; right: -125px; bottom: -3px; width: 95px; height: 15px; z-index: 9; opacity: 0; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255,245,160,.45) 0%, rgba(255,230,120,.18) 50%, transparent 80%); }
+.gece .headlight-beam, .gece .road-light-patch { opacity: 1; }
+
+/* ---------- YENİ ---------- */
+/* Ağaç: gövde sabit, yalnız tepe SVG'si kendi katmanında eğilir (skewX: piksel satırları yatay kalır) */
+.n-tree { position: absolute; left: 14px; bottom: 22px; width: 52px; height: 70px; }
+.n-tree-in { position: absolute; inset: 0; }
+.n-tree svg { display: block; position: absolute; left: 0; width: 100%; }
+.tr-trunk { top: 0; height: 100%; }
+.tr-crown { top: 0; height: 68.571%; transform-origin: 50% 100%; will-change: transform; animation: crownSway 4.5s ease-in-out infinite alternate; }
+@keyframes crownSway { from { transform: skewX(1.8deg); } to { transform: skewX(-2.4deg); } }
+.n-tree .tk { fill: #4a2d18; } .n-tree .tkl { fill: #6e4527; } .n-tree .tkd { fill: #2c180a; }
+.n-tree .tc1 { fill: #2e7d32; } .n-tree .tc2 { fill: #43a047; } .n-tree .tc3 { fill: #7cc96f; } .n-tree .tc4 { fill: #17461c; }
+.n-tree .gs { fill: #000; fill-opacity: .2; } .n-tree .gs2 { fill: #000; fill-opacity: .34; }
+
+/* Araba: piksel gövde, dönen tekerlek (3 karelik şerit, steps), gece far konisi, yol ışığı, stop parıltısı */
+.n-car { position: absolute; left: 70px; bottom: 3px; width: 72px; height: 28px; }
+.n-car .car-body { display: block; position: relative; z-index: 2; }
+.n-car::before, .n-car::after { content: ""; position: absolute; background: #000; z-index: 1; }
+.n-car::before { left: 6px; right: 5px; bottom: -1px; height: 2px; opacity: .38; }
+.n-car::after { left: 10px; right: 9px; bottom: -2px; height: 1px; opacity: .22; }
+.n-car .cb { fill: var(--c); } .n-car .co { fill: #1b2333; } .n-car .cav { fill: #0b0f19; }
+.n-car .chi { fill: color-mix(in srgb, var(--c) 62%, #fff); } .n-car .chi2 { fill: color-mix(in srgb, var(--c) 84%, #fff); }
+.n-car .csh { fill: color-mix(in srgb, var(--c) 78%, #000); } .n-car .csh2 { fill: color-mix(in srgb, var(--c) 52%, #000); }
+.n-car .cln { fill: #000; fill-opacity: .32; } .n-car .chd { fill: #e2e8f0; fill-opacity: .85; }
+.n-car .cw { fill: #a9dff0; } .n-car .cg { fill: #fff; fill-opacity: .75; }
+.n-car .hl { fill: #94a3b8; } .n-car .ind { fill: #f59e0b; } .n-car .tl { fill: #9b1c1c; }
+.n-car .bp { fill: #a3adbd; } .n-car .bpd { fill: #4b5563; } .n-car .ex { fill: #6b7280; }
+.gece .n-car .cw { fill: #2a3850; } .gece .n-car .cg { fill-opacity: .2; }
+.gece .n-car .hl { fill: #fffbe6; } .gece .n-car .tl { fill: #ff3030; }
+.c-wheel { position: absolute; width: 12px; height: 12px; overflow: hidden; z-index: 3; }
+.c-strip { display: block; width: 36px; height: 12px; will-change: transform; animation: wheelRoll .27s steps(3) infinite; }
+.c-strip svg { display: block; }
+@keyframes wheelRoll { to { transform: translateX(-36px); } }
+.c-wheel .wt { fill: #111827; } .c-wheel .wt2 { fill: #2b3444; } .c-wheel .wr2 { fill: #8b96a8; }
+.c-wheel .wr { fill: #e2e8f0; } .c-wheel .wh2 { fill: #3b4555; } .c-wheel .wc { fill: #f8fafc; }
+.c-beam, .c-pool, .c-tail { position: absolute; pointer-events: none; opacity: 0; }
+.n-car .cdr { fill: #111827; fill-opacity: .8; }
+.c-beam { left: 69px; top: 12px; width: 96px; height: 18px; z-index: 4;
+  background: linear-gradient(90deg, rgba(255,250,215,.85), rgba(255,240,170,.4) 30%, rgba(255,230,140,.12) 65%, transparent 95%);
+  clip-path: polygon(0 11%, 16% 11%, 16% 9%, 33% 9%, 33% 7%, 50% 7%, 50% 5%, 66% 5%, 66% 3%, 83% 3%, 83% 0, 100% 0, 100% 100%, 83% 100%, 83% 87%, 66% 87%, 66% 74%, 50% 74%, 50% 61%, 33% 61%, 33% 48%, 16% 48%, 16% 35%, 0 35%); }
+.c-pool { left: 76px; bottom: -4px; width: 90px; height: 6px; z-index: 1;
+  background: radial-gradient(ellipse at 35% 50%, rgba(255,240,160,.55), rgba(255,230,120,.18) 55%, transparent 75%); }
+.c-tail { left: -14px; top: 11px; width: 17px; height: 9px; z-index: 1;
+  background: linear-gradient(270deg, rgba(255,45,45,.8), rgba(255,45,45,0));
+  clip-path: polygon(100% 25%, 50% 25%, 50% 10%, 0 10%, 0 100%, 50% 100%, 50% 80%, 100% 80%); }
+.gece .c-beam, .gece .c-pool { opacity: 1; }
+.gece .c-tail { animation: brake 6s steps(1) infinite; }
+@keyframes brake { 0% { opacity: .45; } 80% { opacity: 1; } 93% { opacity: .45; } }
