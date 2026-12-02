@@ -1,0 +1,90 @@
+{
+  "tarih": "2026-12-02T15:06:41.227Z",
+  "ortam": "Başsız Chrome (headless=new), bu bilgisayar",
+  "sonuc": {
+    "masaustu-gece": {
+      "eco": false,
+      "animasyon": 343,
+      "dom": 3281,
+      "jsMsSn": 102,
+      "stilMsSn": 90.5,
+      "layoutMsSn": 8.7,
+      "paintMsSn": 13.5,
+      "katmanMsSn": 121.1,
+      "rasterMsSn": 5.5,
+      "fps": 92.4,
+      "dusenKare": 868,
+      "akicilik": 34.7
+    },
+    "masaustu-gunduz": {
+      "eco": false,
+      "animasyon": 343,
+      "dom": 3281,
+      "jsMsSn": 5,
+      "stilMsSn": 81.8,
+      "layoutMsSn": 8.4,
+      "paintMsSn": 14.7,
+      "katmanMsSn": 95.4,
+      "rasterMsSn": 5.9,
+      "fps": 95.8,
+      "dusenKare": 853,
+      "akicilik": 36
+    },
+    "mobil-gece": {
+      "eco": false,
+      "animasyon": 343,
+      "dom": 3303,
+      "jsMsSn": 106,
+      "stilMsSn": 84.5,
+      "layoutMsSn": 8.2,
+      "paintMsSn": 12.9,
+      "katmanMsSn": 84.9,
+      "rasterMsSn": 8.5,
+      "fps": 94.4,
+      "dusenKare": 855,
+      "akicilik": 35.6
+    },
+    "mobil-gece-cpu4x": {
+      "eco": false,
+      "animasyon": 352,
+      "dom": 3351,
+      "jsMsSn": 303.1,
+      "stilMsSn": 245.9,
+      "rasterMsSn": 5.6,
+      "layoutMsSn": 20,
+      "paintMsSn": 34.7,
+      "katmanMsSn": 196.7,
+      "fps": 92.6,
+      "dusenKare": 872,
+      "akicilik": 34.7
+    },
+    "mobil-gunduz": {
+      "eco": false,
+      "animasyon": 339,
+      "dom": 3260,
+      "jsMsSn": 4.9,
+      "stilMsSn": 84.6,
+      "layoutMsSn": 8.3,
+      "paintMsSn": 16.2,
+      "katmanMsSn": 81,
+      "rasterMsSn": 9.2,
+      "fps": 94.8,
+      "dusenKare": 860,
+      "akicilik": 35.5
+    },
+    "mobil-gunduz-cpu4x": {
+      "eco": false,
+      "animasyon": 345,
+      "dom": 3308,
+      "rasterMsSn": 4.9,
+      "jsMsSn": 13.1,
+      "stilMsSn": 270.3,
+      "layoutMsSn": 21.2,
+      "paintMsSn": 38.8,
+      "katmanMsSn": 182.4,
+      "fps": 108.4,
+      "dusenKare": 815,
+      "akicilik": 39.9
+    }
+  }
+}

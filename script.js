@@ -634,15 +634,7 @@ setInterval(updateLiveClock, 1000);
   life.setAttribute("aria-hidden", "true");
   $(".scene").appendChild(life);
 
-  // SVG Helper 1: Realistic Pixel Leaves (Maple, Birch, Oak)
-  const leafSvgs = [
-    // Type A: Maple Leaf (Akçaağaç - 5 loblu damarlı)
-    `<svg viewBox="0 0 16 16" width="100%" height="100%"><path d="M8 1 L9 4 L12 2 L11 6 L15 7 L12 9 L13 13 L9 11 L8 15 L7 11 L3 13 L4 9 L1 7 L5 6 L4 2 L7 4 Z" fill="currentColor"/><line x1="8" y1="4" x2="8" y2="15" stroke="rgba(0,0,0,0.25)" stroke-width="0.8"/></svg>`,
-    // Type B: Golden Birch Leaf (Huş Yaprağı - Sivri damarlı)
-    `<svg viewBox="0 0 14 14" width="100%" height="100%"><path d="M7 1 Q12 4 12 9 Q7 13 7 14 Q7 13 2 9 Q2 4 7 1 Z" fill="currentColor"/><line x1="7" y1="2" x2="7" y2="13" stroke="rgba(0,0,0,0.22)" stroke-width="0.7"/></svg>`,
-    // Type C: Oak Leaf (Meşe Yaprağı - Kıvrımlı kenarlı)
-    `<svg viewBox="0 0 14 16" width="100%" height="100%"><path d="M7 1 C9 2 11 3 10 5 C12 6 12 8 11 10 C12 12 10 14 7 15 C4 14 2 12 3 10 C2 8 2 6 4 5 C3 3 5 2 7 1 Z" fill="currentColor"/><line x1="7" y1="2" x2="7" y2="14" stroke="rgba(0,0,0,0.22)" stroke-width="0.7"/></svg>`
-  ];
+  // Yaprak renk paleti (yapraklar initSceneFx içinde piksel sprite olarak çiziliyor)
   const leafColors = ["#e11d48", "#ea580c", "#f59e0b", "#84cc16", "#16a34a", "#b45309", "#d97706"];
 
   // SVG Helper 2: Anatomically Authentic Swallow Bird (Kırlangıç: Doğal Yuvarlak Baş & İnce Gaga, Çatal Kuyruk)
@@ -713,24 +705,9 @@ setInterval(updateLiveClock, 1000);
   });
   life.appendChild(flock);
 
-  // 2. Spawn 18 Swirling 3D Falling Leaves with Dynamic Tumbling
-  for (let i = 0; i < 18; i++) {
-    const leaf = document.createElement("span");
-    leaf.className = "leaf";
-    leaf.style.setProperty("--y", `${rnd(80, 520)}px`);
-    leaf.style.setProperty("--dur", `${rnd(8, 16)}s`);
-    leaf.style.setProperty("--delay", `${-rnd(0, 16)}s`);
-    leaf.style.setProperty("--fall", `${rnd(140, 320)}px`);
-    const size = rnd(9, 14);
-    leaf.style.setProperty("--s", `${size}px`);
-    leaf.style.setProperty("--sway", `${rnd(1.8, 3.2)}s`);
-    leaf.style.setProperty("--spin", `${rnd(2.5, 5.5)}s`);
-    leaf.style.color = pick(leafColors);
-    const leafInner = document.createElement("i");
-    leafInner.innerHTML = pick(leafSvgs);
-    leaf.appendChild(leafInner);
-    life.appendChild(leaf);
-  }
+  // 2. Savrulan yapraklar artık tek bir <canvas> üzerinde çiziliyor (initSceneFx).
+  //    Renk paleti oradan da kullanılsın diye paylaşılıyor.
+  window.__leafColors = leafColors;
 
   // 3. Spawn 2 Occasional Gentle Breeze Wisps (Nadir ve Dinlendirici Tatlı Rüzgar)
   for (let i = 0; i < 2; i++) {
@@ -819,19 +796,29 @@ setInterval(updateLiveClock, 1000);
     el.style.setProperty("--sw", `${3.5 + Math.random() * 3.5}s`);
     el.style.setProperty("--sd", `${-Math.random() * 5}s`);
 
+    let treeW;
     if (isBush) {
-      el.innerHTML = forestBush(44 * s, 24 * s);
-      x += 28 + Math.random() * 22;
+      treeW = 44 * s;
+      el.innerHTML = forestBush(treeW, 24 * s);
     } else if (isPine) {
-      el.innerHTML = tallPine(36 * s, 76 * s);
-      x += 32 + Math.random() * 26;
+      treeW = 36 * s;
+      el.innerHTML = tallPine(treeW, 76 * s);
     } else if (isAutumn) {
-      el.innerHTML = autumnTree(46 * s, 64 * s);
-      x += 36 + Math.random() * 26;
+      treeW = 46 * s;
+      el.innerHTML = autumnTree(treeW, 64 * s);
     } else {
-      el.innerHTML = broadOak(52 * s, 70 * s);
-      x += 38 + Math.random() * 28;
+      treeW = 52 * s;
+      el.innerHTML = broadOak(treeW, 70 * s);
     }
+
+    // Yerde duran sabit gölge (sallanan ağaçtan ayrı; filtre yok)
+    const shadow = document.createElement("span");
+    shadow.className = "tree-shadow";
+    shadow.style.left = `${(x + treeW * 0.08).toFixed(1)}px`;
+    shadow.style.width = `${(treeW * 0.84).toFixed(1)}px`;
+    row.appendChild(shadow);
+
+    x += isBush ? 28 + Math.random() * 22 : isPine ? 32 + Math.random() * 26 : isAutumn ? 36 + Math.random() * 26 : 38 + Math.random() * 28;
 
     row.appendChild(el);
     n++;
@@ -993,20 +980,7 @@ setInterval(updateLiveClock, 1000);
     sky.appendChild(starfield);
   }
   starfield.innerHTML = "";
-
-  // 60 high-altitude sparkling stars (all in the upper 45% of the sky, above the plaza towers)
-  for (let i = 0; i < 60; i++) {
-    const s = document.createElement("span");
-    s.className = "star-twinkle";
-    const size = Math.random() < 0.2 ? 3 : Math.random() < 0.55 ? 2 : 1;
-    s.style.width = `${size}px`;
-    s.style.height = `${size}px`;
-    s.style.left = `${(Math.random() * 98).toFixed(1)}%`;
-    s.style.top = `${(Math.random() * 42).toFixed(1)}%`; // Keep strictly in top sky!
-    s.style.setProperty("--tw-dur", `${(2 + Math.random() * 3).toFixed(1)}s`);
-    s.style.setProperty("--tw-delay", `${-(Math.random() * 4).toFixed(1)}s`);
-    starfield.appendChild(s);
-  }
+  // Parıldayan yıldızlar artık .stars içindeki tek bir <canvas> üzerinde çiziliyor (initSceneFx).
 
   // Graceful shooting stars (Meteors in high sky, gentle realistic speed)
   const spawnShootingStar = () => {
@@ -1173,325 +1147,405 @@ setInterval(updateLiveClock, 1000);
 
 
 // ==========================================================================
-// 100% PHYSICALLY SYNCHRONIZED TRAIN REFLECTION ON POND
-// Tren gölün üstündeyken tam altına yansır; göle girince başlar, gölden çıkınca biter!
+// TRENİN GÖLDEKİ YANSIMASI (CSS ile senkron)
+// Eskiden her karede çalışan bir JS döngüsü trenin konumunu hesaplıyordu.
+// Artık yansıma trenle AYNI CSS animasyonunu (railRun) kullanıyor: gölün sol
+// kenarı kadar geri kaydırılıyor ve göl kenarında kırpılıyor. JS yalnızca
+// evre değişince / yeniden boyutlanınca iki animasyonun başlangıcını eşitler.
 // ==========================================================================
 (function initTrainPondReflectionSync() {
   const train = document.querySelector(".rail-train");
-  const pond = document.querySelector(".water-pond");
   const follower = document.querySelector(".pond-train-reflection-follower");
+  if (!train || !follower) return;
 
-  if (!train || !pond || !follower) return;
+  const setPondOffset = () => {
+    const trainBox = train.offsetParent;
+    const pondBox = follower.offsetParent;
+    if (!trainBox || !pondBox) return; // yansıma gizliyken (gündüz) ölçülemez
+    const dx = pondBox.getBoundingClientRect().left - trainBox.getBoundingClientRect().left;
+    follower.style.setProperty("--pond-x", dx.toFixed(1) + "px");
+  };
+  const railAnim = (el) => (el.getAnimations ? el.getAnimations().find((a) => a.animationName === "railRun") : null);
+  // Not: startTime/updateTiming ile WAAPI üzerinden eşitlemek animasyonu ana iş
+  // parçacığına düşürüyordu (ölçüldü). Bunun yerine trenin o anki ilerlemesi
+  // negatif animation-delay olarak verilip animasyon bir kez yeniden başlatılır;
+  // böylece yansıma kompozitörde kalır.
+  const sync = () => {
+    const ta = railAnim(train);
+    if (!ta || !railAnim(follower)) return;
+    const dur = ta.effect.getComputedTiming().duration;
+    // +16 ms: yeni animasyon bir sonraki karede başladığı için bir karelik payı telafi eder
+    const elapsed = (((ta.currentTime || 0) + 16) % dur + dur) % dur;
+    follower.style.animationDuration = dur + "ms";
+    follower.style.animationDelay = -elapsed.toFixed(0) + "ms";
+    follower.style.animationName = "none";
+    void follower.offsetWidth;
+    follower.style.animationName = "";
+    // Azaltılmış harekette tren yavaşlatılmışsa yansıma da aynı hızda koşsun
+    const fa = railAnim(follower);
+    if (fa && fa.playbackRate !== ta.playbackRate) fa.playbackRate = ta.playbackRate;
+  };
+  let refreshTimer = null;
+  const refresh = () => {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => requestAnimationFrame(() => { setPondOffset(); sync(); }), 120);
+  };
 
-  let pondLeft = 0;
-  let pondRight = 0;
-  function cachePondBounds() {
-    const pr = pond.getBoundingClientRect();
-    pondLeft = pr.left;
-    pondRight = pr.right;
-  }
-  cachePondBounds();
-  window.addEventListener("resize", cachePondBounds, { passive: true });
-
-  let trainAnim = null;
-  function getTrainAnim() {
-    if (trainAnim && trainAnim.playState === "running") return trainAnim;
-    if (train.getAnimations) {
-      const list = train.getAnimations();
-      if (list && list.length > 0) {
-        trainAnim = list[0];
-        return trainAnim;
-      }
-    }
-    return null;
-  }
-
-  let frameCount = 0;
-  function updateReflection() {
-    if (document.hidden) {
-      requestAnimationFrame(updateReflection);
-      return;
-    }
-
-    // Tren ışıkları gündüz ve şafak vakitlerinde kapalı olduğu için göle sarı ışık yansıması vurmaz.
-    // Sadece gece (phase-night) ve alacakaranlık (phase-dusk) anında ışık yansır.
-    const isTrainLightsActive = document.body.classList.contains("phase-night") ||
-                                document.body.classList.contains("phase-dusk") ||
-                                document.documentElement.classList.contains("phase-night") ||
-                                document.documentElement.classList.contains("phase-dusk");
-
-    if (!isTrainLightsActive) {
-      if (follower.style.opacity !== "0") follower.style.opacity = "0";
-      requestAnimationFrame(updateReflection);
-      return;
-    }
-
-    // Smooth 30fps tracking without main-thread / compositor synchronous layout thrashing
-    frameCount++;
-    if (frameCount % 2 === 0) {
-      const anim = getTrainAnim();
-      let trainLeft = -9999;
-      let trainRight = -9999;
-
-      if (anim && typeof anim.currentTime === "number") {
-        const dur = (anim.effect && anim.effect.getComputedTiming) ? anim.effect.getComputedTiming().duration : 22000;
-        const progress = (((anim.currentTime % dur) + dur) % dur) / dur;
-        const totalDist = window.innerWidth + 1080;
-        trainLeft = -920 + progress * totalDist;
-        trainRight = trainLeft + 800;
-      } else {
-        // Fallback: Pure mathematical projection (Zero layout thrashing, 100% smooth)
-        const dur = 22000;
-        const progress = (performance.now() % dur) / dur;
-        const totalDist = window.innerWidth + 1080;
-        trainLeft = -920 + progress * totalDist;
-        trainRight = trainLeft + 800;
-      }
-
-      if (trainRight > pondLeft && trainLeft < pondRight) {
-        const offset = trainLeft - pondLeft;
-        follower.style.transform = "translate3d(" + offset.toFixed(1) + "px, 0, 0)";
-        if (follower.style.opacity !== "1") follower.style.opacity = "1";
-      } else {
-        if (follower.style.opacity !== "0") follower.style.opacity = "0";
-      }
-    }
-    requestAnimationFrame(updateReflection);
-  }
-  requestAnimationFrame(updateReflection);
+  let lastPhase = "";
+  const phaseOf = () => (document.documentElement.className.match(/phase-\w+/) || [""])[0];
+  new MutationObserver(() => {
+    const p = phaseOf();
+    if (p !== lastPhase) { lastPhase = p; refresh(); }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("resize", refresh, { passive: true });
+  lastPhase = phaseOf();
+  refresh();
 })();
 
 
 // ==========================================================================
-// 100% INDEPENDENT ORGANIC FIREFLIES (BİRBİRİNDEN BAĞIMSIZ ATEŞ BÖCEKLERİ)
-// Birbirinden bağımsız yönlerde, aniden parlayıp süzülen ve kaybolan gerçekçi ateş böcekleri
+// GECE / GÜNDÜZ RENK TONLAMASI (kapsayıcı `filter` yerine)
+// Eskiden .tree-row, kuğular, fıskiye, sincap alanı ve kediler gece/akşam
+// `filter: brightness() saturate() sepia()` ile karartılıyordu. Filtreli bir
+// kapsayıcının içinde animasyon olunca her karede yeniden rasterleştirme
+// gerekiyordu. Aynı renk matrisleri burada her öğenin kendi rengine bir kez
+// (yalnızca evre değişince) uygulanıyor; sonuç birebir aynı, maliyet sıfır.
 // ==========================================================================
-(function initIndependentFireflies() {
-  const viaductContainer = document.querySelector(".viaduct-fireflies-layer");
-  const birchContainer = document.querySelector(".fireflies-layer");
+(function initPhaseTint() {
+  // CSS Filter Effects 1 belirtimindeki doğrusal renk matrisleri
+  const MATRIX = {
+    brightness: (a) => [a, 0, 0, 0, a, 0, 0, 0, a],
+    saturate: (s) => [
+      0.213 + 0.787 * s, 0.715 - 0.715 * s, 0.072 - 0.072 * s,
+      0.213 - 0.213 * s, 0.715 + 0.285 * s, 0.072 - 0.072 * s,
+      0.213 - 0.213 * s, 0.715 - 0.715 * s, 0.072 + 0.928 * s
+    ],
+    sepia: (a) => {
+      const b = 1 - Math.min(1, a);
+      return [
+        0.393 + 0.607 * b, 0.769 - 0.769 * b, 0.189 - 0.189 * b,
+        0.349 - 0.349 * b, 0.686 + 0.314 * b, 0.168 - 0.168 * b,
+        0.272 - 0.272 * b, 0.534 - 0.534 * b, 0.131 + 0.869 * b
+      ];
+    }
+  };
+  // styles.css'teki eski filtrelerin birebir karşılığı
+  const RULES = [
+    { sel: ".tree-row", ph: { night: [["brightness", 0.55], ["saturate", 0.85]], dusk: [["brightness", 0.82], ["sepia", 0.2]], dawn: [["brightness", 0.92]] } },
+    { sel: ".pond-swimmer svg, .grass-squirrel svg", ph: { night: [["brightness", 0.72]], dusk: [["brightness", 0.88], ["sepia", 0.15]] } },
+    { sel: ".hakkimda-cat svg", ph: { night: [["brightness", 0.78]], dusk: [["brightness", 0.9], ["sepia", 0.12]] } },
+    { sel: ".squirrel-habitat", ph: { night: [["brightness", 0.72], ["saturate", 0.85]], dusk: [["brightness", 0.88], ["sepia", 0.18]] } },
+    { sel: ".pond-fountain svg", ph: { night: [["brightness", 0.72], ["saturate", 0.9]], dusk: [["brightness", 0.88], ["sepia", 0.12]] } }
+  ];
+  const SVG_PROPS = ["fill", "stroke", "stop-color", "flood-color"];
+  const HTML_PROPS = ["background-color", "background-image", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "box-shadow", "color"];
 
-  const fireflyData = [];
+  const containers = new Map(); // öğe -> kural
+  RULES.forEach((rule) => document.querySelectorAll(rule.sel).forEach((el) => containers.set(el, rule)));
+  if (!containers.size) return;
 
-  // Real-life Firefly (Lampyridae) Biological Motion Model:
-  // - Weak fliers: slow, lazy meandering flight (6 to 14 px/s)
-  // - Sinusoidal vertical wing-flutter hover (gentle bobbing 2-3px)
-  // - Anchored local habitat pocket (drifts in 25-40px radius from home)
-  // - Bioluminescent flash cycle (onset ramp-up -> warm glowing plateau -> phosphorescent decay -> refractory dark drift)
-  function makeFirefly(container, anchorXPercent, anchorYPx) {
-    if (!container) return null;
-    const span = document.createElement("span");
-    span.className = "natural-firefly";
-    span.style.left = anchorXPercent + "%";
-    span.style.bottom = anchorYPx + "px";
-    const core = document.createElement("i");
-    core.className = "ff-core";
-    span.appendChild(core);
-    container.appendChild(span);
+  const touched = new Set();
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const applyOps = (rgb, ops) => {
+    let [r, g, b] = rgb;
+    for (const [name, amount] of ops) {
+      const m = MATRIX[name](amount);
+      const nr = m[0] * r + m[1] * g + m[2] * b;
+      const ng = m[3] * r + m[4] * g + m[5] * b;
+      const nb = m[6] * r + m[7] * g + m[8] * b;
+      r = clamp01(nr); g = clamp01(ng); b = clamp01(nb);
+    }
+    return [r, g, b];
+  };
+  const tintString = (value, ops) =>
+    value.replace(/rgba?\(([^)]+)\)/g, (match, inner) => {
+      const parts = inner.split(/[\s,/]+/).filter(Boolean).map(Number);
+      const [r, g, b] = applyOps([parts[0] / 255, parts[1] / 255, parts[2] / 255], ops);
+      const to255 = (v) => Math.round(v * 255);
+      return parts.length > 3 && parts[3] !== 1
+        ? `rgba(${to255(r)}, ${to255(g)}, ${to255(b)}, ${parts[3]})`
+        : `rgb(${to255(r)}, ${to255(g)}, ${to255(b)})`;
+    });
 
-    const angle = Math.random() * Math.PI * 2;
-    const speed = 7 + Math.random() * 6; // Real life: 7-13 pixels per second
+  const animatedProps = (el) => {
+    const set = new Set();
+    if (!el.getAnimations) return set;
+    el.getAnimations().forEach((a) => {
+      if (!a.effect || !a.effect.getKeyframes) return;
+      a.effect.getKeyframes().forEach((k) => Object.keys(k).forEach((p) => set.add(p.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase()))));
+    });
+    return set;
+  };
 
+  const restore = () => {
+    touched.forEach((el) => {
+      const orig = el.__tintOrig;
+      if (!orig) return;
+      Object.keys(orig).forEach((prop) => {
+        const [val, prio] = orig[prop];
+        if (val) el.style.setProperty(prop, val, prio);
+        else el.style.removeProperty(prop);
+      });
+      el.__tintOrig = null;
+    });
+    touched.clear();
+  };
+
+  let currentPhase = null;
+  const apply = () => {
+    const cls = document.documentElement.classList;
+    const phase = ["night", "dusk", "dawn", "day"].find((p) => cls.contains("phase-" + p)) || "day";
+    if (phase === currentPhase) return;
+    currentPhase = phase;
+
+    // 1) Önceki tonlamayı geri al, 2) hepsini oku, 3) hepsini yaz (tek stil hesabı)
+    restore();
+    // Okurken CSS geçişlerini kapat: yoksa getComputedStyle eski (tonlu) rengi döndürür
+    document.documentElement.classList.add("tint-reading");
+    const jobs = [];
+    containers.forEach((rule, container) => {
+      container.classList.add("tint-js");
+      const ownOps = rule.ph[phase];
+      if (!ownOps) return;
+      [container, ...container.querySelectorAll("*")].forEach((el) => {
+        // İç içe kapsayıcılar: önce içteki, sonra dıştaki filtre (CSS sırası)
+        const ops = [];
+        for (let p = el; p; p = p.parentElement) {
+          const r = containers.get(p);
+          if (r && r.ph[phase]) ops.push(...r.ph[phase]);
+          if (p === document.body) break;
+        }
+        jobs.push({ el, ops });
+      });
+    });
+    const seen = new Set();
+    const writes = [];
+    jobs.forEach(({ el, ops }) => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      const cs = getComputedStyle(el);
+      const skip = animatedProps(el);
+      const props = el instanceof SVGElement ? SVG_PROPS : HTML_PROPS;
+      props.forEach((prop) => {
+        if (skip.has(prop)) return;
+        const val = cs.getPropertyValue(prop);
+        if (!val || val.indexOf("rgb") === -1) return;
+        writes.push([el, prop, tintString(val, ops)]);
+      });
+    });
+    document.documentElement.classList.remove("tint-reading");
+    writes.forEach(([el, prop, val]) => {
+      if (!el.__tintOrig) el.__tintOrig = {};
+      if (!(prop in el.__tintOrig)) el.__tintOrig[prop] = [el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)];
+      el.style.setProperty(prop, val, "important");
+      touched.add(el);
+    });
+  };
+
+  apply();
+  new MutationObserver(() => apply()).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+})();
+
+// ==========================================================================
+// SAHNE EFEKTLERİ: YILDIZ, YAPRAK, ATEŞ BÖCEĞİ
+// Eskiden 60 yıldız + 18 yaprak + 10 ateş böceği ayrı DOM öğesi ve ayrı
+// animasyondu. Şimdi üç küçük <canvas>; çizim motoru fx-worker.js içinde.
+// Tarayıcı destekliyorsa tuvaller OffscreenCanvas olarak bir Worker'a
+// devredilir: ana iş parçacığı her karede uyanmaz, CSS animasyonları
+// kompozitörde kalır. Destek yoksa aynı motor burada çalışır.
+// Ayrıca: görünmezken durdurma, kademeli kalite, azaltılmış hareket.
+// ==========================================================================
+(function initSceneFx() {
+  const scene = document.querySelector(".scene");
+  if (!scene) return;
+  const root = document.documentElement;
+  const isDark = () => root.classList.contains("phase-night") || root.classList.contains("phase-dusk");
+
+  // ---- Azaltılmış hareket: hareket kalır ama yavaşlar ----
+  const reduceMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  const motionNow = () => (reduceMq && reduceMq.matches ? 0.35 : 1);
+  let motion = motionNow();
+  const applyCssMotion = () => {
+    if (!document.getAnimations) return;
+    document.getAnimations().forEach((a) => {
+      if (a.playbackRate !== motion) a.playbackRate = motion;
+    });
+  };
+  let motionTimer = null;
+
+  // ---- Kademeli kalite: yalnızca tuval parçacık sayısı ölçeklenir ----
+  const cores = navigator.hardwareConcurrency || 4;
+  const mem = navigator.deviceMemory || 8;
+  let quality = 1;
+  if (cores <= 4 || mem <= 4) quality = 0.8;
+  if (cores <= 2 || mem <= 2) quality = 0.6;
+  const widthFactor = Math.max(0.55, Math.min(1.4, (window.innerWidth || 1440) / 1440));
+
+  // ---- Katmanlar ----
+  const defs = [
+    { id: "stars", kind: "stars", host: document.querySelector(".sky .stars"), pad: 0 },
+    { id: "leaves", kind: "leaves", host: document.querySelector(".life-layer"), pad: 0 },
+    { id: "ff-viaduct", kind: "fireflies", host: document.querySelector(".viaduct-fireflies-layer"), pad: 48,
+      anchors: [{ x: 8, y: 35 }, { x: 24, y: 55 }, { x: 42, y: 40 }, { x: 58, y: 65 }, { x: 74, y: 45 }, { x: 88, y: 50 }] },
+    { id: "ff-birch", kind: "fireflies", host: document.querySelector(".fireflies-layer"), pad: 48,
+      anchors: [{ x: 12, y: 65 }, { x: 28, y: 85 }, { x: 48, y: 55 }, { x: 70, y: 75 }] }
+  ].filter((d) => d.host);
+
+  const measure = (d) => {
+    const r = d.host.getBoundingClientRect();
     return {
-      el: span,
-      anchorX: anchorXPercent,
-      anchorY: anchorYPx,
-      driftX: (Math.random() - 0.5) * 20,
-      driftY: (Math.random() - 0.5) * 16,
-      angle: angle,
-      speed: speed,
-      flightTime: Math.random() * 10,
-      phase: Math.random() * Math.PI * 2,
-      // Life state: "dark" | "ignite" | "glow" | "decay"
-      state: "dark",
-      timer: 800 + Math.random() * 3000, // Initial stagger
-      opacity: 0,
-      scale: 0.9
+      w: Math.max(1, Math.round(r.width + d.pad * 2)),
+      h: Math.max(1, Math.round(r.height + d.pad * 2)),
+      pad: d.pad,
+      scale: Math.min(2, window.devicePixelRatio || 1)
     };
-  }
-
-  // Populate viaduct fireflies (spread organically under bridge piers and grassy edge)
-  if (viaductContainer) {
-    viaductContainer.innerHTML = "";
-    const viaductAnchors = [
-      { x: 8,  y: 35 },
-      { x: 24, y: 55 },
-      { x: 42, y: 40 },
-      { x: 58, y: 65 },
-      { x: 74, y: 45 },
-      { x: 88, y: 50 }
-    ];
-    viaductAnchors.forEach(a => {
-      const f = makeFirefly(viaductContainer, a.x, a.y);
-      if (f) fireflyData.push(f);
-    });
-  }
-
-  // Populate birch tree & lake bank fireflies
-  if (birchContainer) {
-    birchContainer.innerHTML = "";
-    const birchAnchors = [
-      { x: 12, y: 65 },
-      { x: 28, y: 85 },
-      { x: 48, y: 55 },
-      { x: 70, y: 75 }
-    ];
-    birchAnchors.forEach(a => {
-      const f = makeFirefly(birchContainer, a.x, a.y);
-      if (f) fireflyData.push(f);
-    });
-  }
-
-  let lastTime = performance.now();
-  let isPageVisible = !document.hidden;
-  let isSceneVisible = true;
-
-  document.addEventListener("visibilitychange", () => {
-    isPageVisible = !document.hidden;
+  };
+  defs.forEach((d) => {
+    if (d.kind === "fireflies") d.host.innerHTML = "";
+    const c = document.createElement("canvas");
+    c.className = "fx-canvas fx-" + d.kind;
+    c.setAttribute("aria-hidden", "true");
+    d.host.appendChild(c);
+    d.canvas = c;
+    d.size = measure(d);
+    c.style.width = d.size.w + "px";
+    c.style.height = d.size.h + "px";
+    c.style.left = -d.pad + "px";
+    c.style.top = -d.pad + "px";
   });
 
+  const starHost = document.querySelector(".sky .stars");
+  const starsOn = () => !starHost || parseFloat(getComputedStyle(starHost).opacity) > 0.01;
+  const cfg = {
+    widthFactor,
+    quality,
+    motion,
+    dark: isDark(),
+    starsOn: starsOn(),
+    running: false,
+    leafColors: window.__leafColors || ["#e11d48", "#ea580c", "#f59e0b", "#84cc16", "#16a34a", "#b45309", "#d97706"]
+  };
+
+  // ---- Motoru başlat: Worker + OffscreenCanvas, yoksa ana iş parçacığı ----
+  let send = null;
+  const useWorker = "Worker" in window && defs.length && defs.every((d) => d.canvas.transferControlToOffscreen);
+  const initMsg = (canvasOf) => ({
+    t: "init",
+    cfg,
+    layers: defs.map((d) => Object.assign({ id: d.id, kind: d.kind, canvas: canvasOf(d), anchors: d.anchors }, d.size))
+  });
+  const startMainThread = () => {
+    const boot = () => {
+      if (!window.SceneFxEngine) return;
+      const engine = window.SceneFxEngine();
+      send = (m) => engine.handle(m);
+      send(initMsg((d) => d.canvas));
+      updateRunning();
+    };
+    if (window.SceneFxEngine) boot();
+    else {
+      const s = document.createElement("script");
+      s.src = "fx-worker.js?v=1";
+      s.onload = boot;
+      document.head.appendChild(s);
+    }
+  };
+  // Devredilmiş tuval yeniden kullanılamaz: yedeğe geçerken yenileriyle değiştir
+  const replaceCanvases = () => defs.forEach((d) => {
+    const c = d.canvas.cloneNode(false);
+    d.canvas.replaceWith(c);
+    d.canvas = c;
+  });
+  if (useWorker) {
+    try {
+      const worker = new Worker("fx-worker.js?v=1");
+      const offs = defs.map((d) => d.canvas.transferControlToOffscreen());
+      const msg = initMsg((d) => offs[defs.indexOf(d)]);
+      worker.onerror = () => {
+        worker.terminate();
+        send = null;
+        replaceCanvases();
+        startMainThread();
+      };
+      worker.postMessage(msg, offs);
+      send = (m) => worker.postMessage(m);
+    } catch (err) {
+      send = null;
+      replaceCanvases();
+    }
+  }
+  if (!send) startMainThread();
+
+  // Mesajlar cfg'ye de işlenir: yedek motor geç yüklenirse güncel durumla başlar
+  const post = (m) => {
+    Object.keys(m).forEach((k) => { if (k !== "t" && k in cfg) cfg[k] = m[k]; });
+    if (send) send(m);
+  };
+
+  // ---- Durum değişiklikleri (yalnızca değişince mesaj) ----
+  let lastDark = cfg.dark, lastStars = cfg.starsOn;
+  new MutationObserver(() => {
+    const d = isDark();
+    if (d !== lastDark) { lastDark = d; post({ t: "state", dark: d }); }
+  }).observe(root, { attributes: true, attributeFilter: ["class"] });
+  // .stars opaklığı 1.2 sn'lik geçişle değişir; saniyede bir bakmak yeterli
+  setInterval(() => {
+    if (document.hidden) return;
+    const s = starsOn();
+    if (s !== lastStars) { lastStars = s; post({ t: "state", starsOn: s }); }
+  }, 1000);
+
+  const syncMotion = () => {
+    motion = motionNow();
+    applyCssMotion();
+    post({ t: "state", motion });
+    if (motionTimer) clearInterval(motionTimer);
+    // Sonradan doğan animasyonlar (kayan yıldız, uçak) için ara sıra yeniden uygula
+    motionTimer = motion < 1 ? setInterval(applyCssMotion, 2000) : null;
+  };
+  if (reduceMq) {
+    if (reduceMq.addEventListener) reduceMq.addEventListener("change", syncMotion);
+    else if (reduceMq.addListener) reduceMq.addListener(syncMotion);
+    if (motion < 1) syncMotion();
+  }
+
+  // ---- Boyutlandırma ----
+  const resizeOne = (d) => {
+    const s = measure(d);
+    if (d.size && s.w === d.size.w && s.h === d.size.h && s.scale === d.size.scale) return;
+    d.size = s;
+    d.canvas.style.width = s.w + "px";
+    d.canvas.style.height = s.h + "px";
+    post(Object.assign({ t: "resize", id: d.id }, s));
+  };
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => defs.forEach(resizeOne));
+    defs.forEach((d) => ro.observe(d.host));
+  }
+  // Pencere olayı da dinlenir: yakınlaştırma / ekran değişince DPR değişir ama kutu boyutu aynı kalabilir
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => defs.forEach(resizeOne), 120);
+  }, { passive: true });
+
+  // ---- Görünmeyeni durdur: sekme gizli ya da sahne ekran dışında ----
+  let pageVisible = !document.hidden;
+  let sceneVisible = true;
+  function updateRunning() {
+    const run = pageVisible && sceneVisible;
+    root.classList.toggle("scene-paused", !run);
+    post({ t: "state", running: run });
+  }
+  document.addEventListener("visibilitychange", () => {
+    pageVisible = !document.hidden;
+    updateRunning();
+  });
   if ("IntersectionObserver" in window) {
-    const sceneObs = new IntersectionObserver((entries) => {
-      isSceneVisible = entries[0].isIntersecting;
-    }, { threshold: 0.02 });
-    const sceneEl = document.querySelector(".scene");
-    if (sceneEl) sceneObs.observe(sceneEl);
+    new IntersectionObserver((entries) => {
+      sceneVisible = entries[entries.length - 1].isIntersecting;
+      updateRunning();
+    }, { threshold: 0.01 }).observe(scene);
   }
-
-  let ffFrame = 0;
-  function animateFireflies(now) {
-    if (!isPageVisible || !isSceneVisible) {
-      lastTime = now;
-      requestAnimationFrame(animateFireflies);
-      return;
-    }
-    const isDark = document.body.classList.contains("phase-night") ||
-                   document.body.classList.contains("phase-dusk");
-    if (!isDark) {
-      lastTime = now;
-      requestAnimationFrame(animateFireflies);
-      return;
-    }
-
-    // 30 FPS pacing: Ateş böcekleri için her 2 karede bir güncelleme yaparak araçların GPU akıcılığını korur
-    ffFrame++;
-    if (ffFrame % 2 !== 0) {
-      requestAnimationFrame(animateFireflies);
-      return;
-    }
-
-    const dt = Math.min(65, now - lastTime);
-    lastTime = now;
-    const dtSec = dt / 1000;
-
-    fireflyData.forEach((f) => {
-      f.flightTime += dtSec;
-
-      // 1. Organic lazy curvilinear flight (heading gently meanders)
-      f.angle += (Math.random() - 0.5) * 1.8 * dtSec;
-
-      // Habitat bounding: if drifting too far from anchor, softly steer back
-      if (f.driftX > 32) f.angle = Math.PI - 0.3;
-      else if (f.driftX < -32) f.angle = 0.3;
-      if (f.driftY > 22) f.angle = -Math.PI / 2;
-      else if (f.driftY < -22) f.angle = Math.PI / 2;
-
-      // Continuous slow drift in pixels (NOT screen percentage!)
-      const vx = Math.cos(f.angle) * f.speed;
-      const vy = Math.sin(f.angle) * f.speed;
-      f.driftX += vx * dtSec;
-      f.driftY += vy * dtSec;
-
-      // Real-life biological wing-flutter hover (gentle sinusoidal oscillation)
-      const hoverY = Math.sin(f.flightTime * 2.8 + f.phase) * 2.2;
-      const hoverX = Math.cos(f.flightTime * 1.6 + f.phase) * 1.2;
-
-      // 2. Bioluminescent flash state machine (natural Luciferin-Luciferase dynamics)
-      if (f.state === "dark") {
-        f.timer -= dt;
-        f.opacity = 0;
-        if (f.timer <= 0) {
-          f.state = "ignite";
-          f.timer = 350 + Math.random() * 200; // ~450ms smooth glow ramp-up
-        }
-      } else if (f.state === "ignite") {
-        f.timer -= dt;
-        f.opacity += dtSec * 2.2;
-        f.scale = 0.9 + (f.opacity * 0.25);
-        if (f.opacity >= 0.88 || f.timer <= 0) {
-          f.opacity = 0.88;
-          f.state = "glow";
-          f.timer = 900 + Math.random() * 1100; // 0.9s to 2.0s glowing plateau
-        }
-      } else if (f.state === "glow") {
-        f.timer -= dt;
-        // Warm living pulse while hovering
-        const pulse = Math.sin(f.flightTime * 4.5) * 0.08;
-        f.opacity = Math.max(0.65, Math.min(0.95, 0.84 + pulse));
-        f.scale = 1.05 + pulse;
-        if (f.timer <= 0) {
-          f.state = "decay";
-          f.timer = 400 + Math.random() * 250; // ~500ms phosphorescent decay
-        }
-      } else if (f.state === "decay") {
-        f.timer -= dt;
-        f.opacity -= dtSec * 1.8;
-        f.scale = Math.max(0.85, f.scale - dtSec * 0.3);
-        if (f.opacity <= 0 || f.timer <= 0) {
-          f.opacity = 0;
-          f.state = "dark";
-          // Refractory resting period: 2.2s to 5.2s between flashes
-          f.timer = 2200 + Math.random() * 3000;
-        }
-      }
-
-      // Apply rendered position via pure GPU hardware compositing (Zero layout thrashing)
-      const posX = f.driftX + hoverX;
-      const posY = -(f.driftY + hoverY);
-
-      f.el.style.transform = "translate3d(" + posX.toFixed(1) + "px, " + posY.toFixed(1) + "px, 0) scale(" + f.scale.toFixed(2) + ")";
-      f.el.style.opacity = Math.max(0, Math.min(1, f.opacity)).toFixed(2);
-    });
-
-    requestAnimationFrame(animateFireflies);
-  }
-
-  requestAnimationFrame(animateFireflies);
-})();
-
-// ==========================================================================
-// LOW-SPEC HARDWARE DETECTION & ADAPTIVE ECO ACCELERATOR
-// User constraint strictly preserved: Zero elements removed or hidden!
-// Automatically optimizes GPU compositing for budget CPU/RAM/GPU devices.
-// ==========================================================================
-(function initPerformanceWatchdog() {
-  const isLowSpec = Boolean(
-    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
-    (navigator.deviceMemory && navigator.deviceMemory <= 4)
-  );
-
-  function activateEcoMode() {
-    document.documentElement.classList.add("perf-mode-eco");
-  }
-
-  if (isLowSpec) {
-    activateEcoMode();
-  }
-
-  // Dynamic FPS Drop Watchdog
-  let frameCount = 0;
-  let slowFrames = 0;
-  let lastFrame = performance.now();
-
-  function monitorFps(now) {
-    const delta = now - lastFrame;
-    lastFrame = now;
-    if (delta > 28) slowFrames++;
-    frameCount++;
-    if (frameCount < 90) {
-      requestAnimationFrame(monitorFps);
-    } else if (slowFrames > 18) {
-      activateEcoMode();
-    }
-  }
-  requestAnimationFrame(monitorFps);
+  updateRunning();
 })();
