@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bölüm 1b — önce / sonra</title>
+<style>
+  body { margin: 0; padding: 24px; background: #0f172a; color: #e2e8f0; font: 14px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 0 0 18px; color: #94a3b8; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+  .row.mobil { grid-template-columns: repeat(4, 1fr); }
+  figure { margin: 0; }
+  figcaption { font-weight: 600; margin-bottom: 6px; }
+  img { width: 100%; display: block; border: 1px solid #334155; border-radius: 4px; }
+  .once figcaption { color: #fca5a5; }
+  .sonra figcaption { color: #86efac; }
+</style>
+</head>
+<body>
+<h1>Bölüm 1b — rüzgâr, parallax, geçiş: Bölüm 1 / Bölüm 1b</h1>
+<p>Aynı sahne, aynı saatler (00:00 gece, 13:00 gündüz). Rüzgâr ve parallax hareket olduğu için durağan karede görünmez; ağaçların eğimi o anki rüzgâra göre biraz farklıdır. Parçacık konumları rastgeledir.</p>
+
+<div class="row">
+  <figure class="once"><figcaption>Bölüm 1 — masaüstü gece</figcaption><img src="bolum1/masaustu-gece.png" alt=""></figure>
+  <figure class="sonra"><figcaption>Bölüm 1b — masaüstü gece</figcaption><img src="bolum1b/masaustu-gece.png" alt=""></figure>
+</div>
+<div class="row">
+  <figure class="once"><figcaption>Bölüm 1 — masaüstü gündüz</figcaption><img src="bolum1/masaustu-gunduz.png" alt=""></figure>
+  <figure class="sonra"><figcaption>Bölüm 1b — masaüstü gündüz</figcaption><img src="bolum1b/masaustu-gunduz.png" alt=""></figure>
+</div>
+<div class="row mobil">
+  <figure class="once"><figcaption>Bölüm 1 — mobil gece</figcaption><img src="bolum1/mobil-gece.png" alt=""></figure>
+  <figure class="sonra"><figcaption>Bölüm 1b — mobil gece</figcaption><img src="bolum1b/mobil-gece.png" alt=""></figure>
+  <figure class="once"><figcaption>Bölüm 1 — mobil gündüz</figcaption><img src="bolum1/mobil-gunduz.png" alt=""></figure>
+  <figure class="sonra"><figcaption>Bölüm 1b — mobil gündüz</figcaption><img src="bolum1b/mobil-gunduz.png" alt=""></figure>
+</div>
+</body>
+</html>

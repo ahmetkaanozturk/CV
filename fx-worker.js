@@ -21,7 +21,7 @@
       ? function (fn) { return self.requestAnimationFrame(fn); }
       : function (fn) { return setTimeout(function () { fn(performance.now()); }, 16); };
 
-    var state = { dark: false, starsOn: true, motion: 1, running: false, quality: 1, wind: 0 };
+    var state = { dark: false, starsOn: true, motion: 1, running: false, quality: 1, windCurve: null, windPeriod: 64, windBase: 0, windWall: 0, windRate: 1 };
     var layers = {};
     var clock = 0, last = 0, loopActive = false;
     var probeFrames = 0, probeTime = 0, probed = false;
@@ -124,7 +124,7 @@
         var key = (i % 3) + color;
         if (!cache[key]) cache[key] = leafSprite(i % 3, color);
         leaves.push({
-          y0: rand(80, 520), dur: dur, t0: -rand(0, dur), fall: rand(140, 320),
+          y0: rand(80, 520), dur: dur, p: Math.random(), fall: rand(140, 320),
           sway: rand(1.8, 3.2), swayAmp: rand(14, 26),
           spin: rand(2.5, 5.5) * (Math.random() < 0.5 ? -1 : 1),
           tumble: rand(1.6, 3.4), phase: Math.random() * TAU, sprite: cache[key]
@@ -132,17 +132,34 @@
       }
     };
     var easeInOut = function (p) { return p * p * (3 - 2 * p); };
-    var drawLeaves = function (L, t) {
+    // Ortak rüzgâr: sayfadaki CSS eğrisinin aynısı, duvar saatiyle eşlenir.
+    // lagSec: esinti soldan sağa geçer (ağaçlardaki konum gecikmesiyle aynı, 900 px/sn)
+    var windAt = function (lagSec) {
+      var c = state.windCurve;
+      if (!c || !c.length) return 0.3;
+      var P = state.windPeriod;
+      var t = ((state.windBase + (Date.now() - state.windWall) * state.windRate) / 1000 - lagSec) % P;
+      if (t < 0) t += P;
+      var f = t / P * c.length, i = Math.floor(f) % c.length, k = f - Math.floor(f);
+      return c[i] + (c[(i + 1) % c.length] - c[i]) * k;
+    };
+    var drawLeaves = function (L, t, dt) {
       var ctx = L.ctx, w = L.w, sc = L.scale;
+      var dts = (dt || 0) / 1000;
       ctx.setTransform(sc, 0, 0, sc, 0, 0);
       ctx.clearRect(0, 0, L.w, L.h);
       var count = Math.round(leaves.length * state.quality);
       for (var i = 0; i < count; i++) {
         var f = leaves[i];
-        var p = ((((t - f.t0) / f.dur) % 1) + 1) % 1;
+        // Ortak rüzgâr: esintide yaprak hızlanır ve daha çok savrulur
+        var wind = windAt(Math.max(0, -0.06 * w + f.p * 1.14 * w) / 900);
+        f.p = (f.p + (0.55 + 1.1 * wind) * dts / f.dur) % 1;
+        if (!(f.p >= 0)) f.p = Math.random(); // NaN / negatif koruması
+        var p = f.p;
+        var gustAmp = 0.8 + wind * 0.7;
         var alpha = p < 0.06 ? p / 0.06 : p > 0.85 ? (1 - p) / 0.15 : 1;
         var x = -0.06 * w + p * 1.14 * w;
-        var y = f.y0 + f.fall * easeInOut(p) + Math.sin((t / f.sway) * TAU + f.phase) * f.swayAmp;
+        var y = f.y0 + f.fall * easeInOut(p) + Math.sin((t / f.sway) * TAU + f.phase) * f.swayAmp * gustAmp;
         var rot = (t / f.spin) * TAU + f.phase;
         var flip = Math.cos((t / f.tumble) * TAU + f.phase); // 3B takla
         var sx = Math.abs(flip) < 0.15 ? 0.15 * (flip < 0 ? -1 : 1) : flip;

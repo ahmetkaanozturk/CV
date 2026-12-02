@@ -109,6 +109,20 @@ const getPhase = (minutes) => {
 };
 
 let currentPhase = null;
+let phaseFadeTimer = null;
+// Faz değişince renkler bir anda değil, kısa bir geçişle değişsin;
+// akşam pencere ışıkları teker teker yansın.
+const onPhaseChange = (prev, next, source) => {
+  const root = document.documentElement;
+  root.classList.add("phase-fade");
+  clearTimeout(phaseFadeTimer);
+  phaseFadeTimer = setTimeout(() => root.classList.remove("phase-fade"), 1700);
+  const dark = (p) => p === "night" || p === "dusk";
+  if (window.__winRollout) {
+    if (dark(next) && !dark(prev)) window.__winRollout(true, source === "live" ? 9000 : 3500);
+    else if (!dark(next)) window.__winRollout(false);
+  }
+};
 let lastTop = "", lastBottom = "", lastGround = "", lastStarsOpacity = "";
 
 const paintWorld = (minutes, source = "live") => {
@@ -155,7 +169,9 @@ const paintWorld = (minutes, source = "live") => {
 
   // DOM Sınıf Güncellemesi: SADECE faz değiştiğinde çalışır (Her saniye veya slider hareketinde değil!)
   if (currentPhase !== phase) {
+    const prevPhase = currentPhase;
     currentPhase = phase;
+    if (prevPhase) onPhaseChange(prevPhase, phase, source);
     const allPhases = ["phase-night", "phase-dawn", "phase-day", "phase-dusk"];
     document.documentElement.classList.remove(...allPhases);
     document.documentElement.classList.add("phase-" + phase);
@@ -238,6 +254,53 @@ setInterval(updateLiveClock, 1000);
   // Skyline: 2.5D Multi-layer Depth (Distant Skyline + Foreground Modern Plazas)
   const backdrop = $(".city-backdrop");
 
+  // Uzak binalar da öndekiler gibi: cephe rengi + gerçek piksel pencere ızgarası.
+  // Pencere dokusu her bina için bir kez küçük bir SVG karosu olarak üretilir
+  // (gündüz / akşam / gece); DOM ve animasyon eklemez.
+  const DIST_PAL = [
+    ["#8a4838", "#4a2219"], ["#8a7e6e", "#4a4033"], ["#3c5678", "#1c2c40"],
+    ["#2f6f6a", "#18403d"], ["#5a6577", "#2e3542"], ["#9a6a4a", "#553823"],
+    ["#4f6b5a", "#28392e"], ["#6b5a7a", "#382e42"]
+  ];
+  const svgUrl = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+  const distTile = (cols, rows, cw, ch, frame, paint) => {
+    let r = "";
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const px = x * cw + 2, py = y * ch + 2;
+        r += `<rect x="${px}" y="${py}" width="${cw - 4}" height="${ch - 5}" fill="${frame}"/>`;
+        r += paint(px + 1, py + 1, cw - 6, ch - 7);
+        if (x === 0) r += `<rect x="0" y="${y * ch + ch - 2}" width="${cols * cw}" height="1" fill="rgba(0,0,0,0.22)"/>`;
+      }
+    }
+    return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="${cols * cw}" height="${rows * ch}" shape-rendering="crispEdges">${r}</svg>`);
+  };
+  const rect = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  const styleDistTower = (tower, idx) => {
+    const [face, dark] = DIST_PAL[(idx * 5 + 3) % DIST_PAL.length];
+    const cw = 10 + (idx % 2), ch = 13 + (idx % 3 === 0 ? 1 : 0);
+    const cols = 4, rows = 5;
+    const day = distTile(cols, rows, cw, ch, "#16202b", (x, y, w, h) => {
+      const blind = Math.random() < 0.15;
+      return rect(x, y, w, h, "#8fc7dd") + rect(x, y, 2, 2, "#e6f7fd") + (blind ? rect(x, y, w, Math.ceil(h / 2), "#dfe6ee") : "");
+    });
+    const lit = (chance, dimC) => (x, y, w, h) => {
+      if (Math.random() < chance) {
+        const c = ["#ffd35a", "#ffd35a", "#8ce0f1", "#f59e0b"][Math.floor(Math.random() * 4)];
+        return rect(x, y, w, h, c) + rect(x, y, 2, 1, "#fff8e1");
+      }
+      return rect(x, y, w, h, dimC);
+    };
+    const dusk = distTile(cols, rows, cw, ch, "#121a26", lit(0.3, "#2b3952"));
+    const night = distTile(cols, rows, cw, ch, "#0a0f17", lit(0.42, "#141c28"));
+    tower.style.setProperty("--dt-c", face);
+    tower.style.setProperty("--dt-d", dark);
+    tower.style.setProperty("--dt-ts", `${cols * cw}px ${rows * ch}px`);
+    tower.style.setProperty("--dt-day", day);
+    tower.style.setProperty("--dt-dusk", dusk);
+    tower.style.setProperty("--dt-night", night);
+  };
+
   // 1. Distant Metropolitan Skyline (Arka plan derinlik katan atmosferik silüet)
   const distantSkyline = document.createElement("div");
   distantSkyline.className = "skyline-distant";
@@ -247,6 +310,7 @@ setInterval(updateLiveClock, 1000);
     const tower = document.createElement("div");
     tower.className = "dist-tower dt-" + ((idx % 4) + 1);
     tower.style.height = h + "%";
+    styleDistTower(tower, idx);
     if (h > 78) {
       const beacon = document.createElement("span");
       beacon.className = "dist-beacon";
@@ -332,9 +396,38 @@ setInterval(updateLiveClock, 1000);
       target.classList.remove("is-dark");
       target.classList.add(Math.random() > 0.35 ? "lit-gold" : "lit-cyan");
     } else {
-      target.className = "px-win is-dark";
+      target.classList.remove("lit-gold", "lit-cyan", "lit-amber");
+      target.classList.add("is-dark");
     }
   }, 5500);
+
+  // Akşam olunca pencereler rastgele sırayla teker teker yansın.
+  // Yanık pencereler önce "win-off" ile sönük başlar, sonra küçük gruplar halinde açılır.
+  let rolloutTimer = null;
+  const stopRollout = () => {
+    if (rolloutTimer) clearInterval(rolloutTimer);
+    rolloutTimer = null;
+    backdrop.querySelectorAll(".px-win.win-off").forEach((w) => w.classList.remove("win-off"));
+  };
+  window.__winRollout = (on, totalMs) => {
+    stopRollout();
+    if (!on) return;
+    const lit = [...backdrop.querySelectorAll(".px-win:not(.is-dark)")];
+    for (let i = lit.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [lit[i], lit[j]] = [lit[j], lit[i]];
+    }
+    lit.forEach((w) => w.classList.add("win-off"));
+    const tick = 90;
+    const perTick = Math.max(1, Math.ceil(lit.length / (totalMs / tick)));
+    let k = 0;
+    rolloutTimer = setInterval(() => {
+      // Düzensiz aralık: her adımda 0..2*perTick pencere
+      const n = Math.round(Math.random() * 2 * perTick);
+      for (let m = 0; m < n && k < lit.length; m++) lit[k++].classList.remove("win-off");
+      if (k >= lit.length) { clearInterval(rolloutTimer); rolloutTimer = null; }
+    }, tick);
+  };
 
   // Traffic: top lane drives right, bottom lane drives left
   const bottom = $(".scene-bottom");
@@ -795,6 +888,9 @@ setInterval(updateLiveClock, 1000);
     el.style.zIndex = isBush ? 2 : (n % 2);
     el.style.setProperty("--sw", `${3.5 + Math.random() * 3.5}s`);
     el.style.setProperty("--sd", `${-Math.random() * 5}s`);
+    // Ortak rüzgâr (initWind): çam sert, çalı alçak ve az eğilir; esinti soldan sağa dalga gibi geçer
+    el.style.setProperty("--wn", isBush ? "windLeanBush" : isPine ? "windLeanPine" : "windLeanTree");
+    el.style.setProperty("--wl", `${(Math.max(0, x) / 900).toFixed(2)}s`);
 
     let treeW;
     if (isBush) {
@@ -1292,11 +1388,25 @@ setInterval(updateLiveClock, 1000);
   };
 
   let currentPhase = null;
+  let fadeTimer = null;
   const apply = () => {
     const cls = document.documentElement.classList;
     const phase = ["night", "dusk", "dawn", "day"].find((p) => cls.contains("phase-" + p)) || "day";
     if (phase === currentPhase) return;
+    const first = currentPhase === null;
     currentPhase = phase;
+    // Önceki geçiş sürüyorsa bitir: okunan renk ara değer olmasın
+    clearTimeout(fadeTimer);
+    document.documentElement.classList.remove("tint-fade");
+
+    // Yumuşak geçiş için şu anki (eski fazın) tonlu değerlerini ve asıllarını sakla
+    const old = [];
+    if (!first) {
+      touched.forEach((el) => {
+        const orig = el.__tintOrig || {};
+        Object.keys(orig).forEach((prop) => old.push([el, prop, el.style.getPropertyValue(prop), orig[prop][0], orig[prop][1]]));
+      });
+    }
 
     // 1) Önceki tonlamayı geri al, 2) hepsini oku, 3) hepsini yaz (tek stil hesabı)
     restore();
@@ -1333,6 +1443,19 @@ setInterval(updateLiveClock, 1000);
         writes.push([el, prop, tintString(val, ops)]);
       });
     });
+    if (!first) {
+      // Geçişler kapalıyken eski tonu geri koy ve hesaplat; sonra geçişleri açıp yeni tona geçir.
+      // Böylece renkler arada asıl (gündüz) rengine sıçramadan 1.2 sn'de kayar.
+      old.forEach(([el, prop, cur]) => el.style.setProperty(prop, cur, "important"));
+      void document.documentElement.offsetWidth;
+      old.forEach(([el, prop, , val, prio]) => {
+        if (val) el.style.setProperty(prop, val, prio);
+        else el.style.removeProperty(prop);
+      });
+      document.documentElement.classList.add("tint-fade");
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => document.documentElement.classList.remove("tint-fade"), 1500);
+    }
     document.documentElement.classList.remove("tint-reading");
     writes.forEach(([el, prop, val]) => {
       if (!el.__tintOrig) el.__tintOrig = {};
@@ -1423,6 +1546,11 @@ setInterval(updateLiveClock, 1000);
     dark: isDark(),
     starsOn: starsOn(),
     running: false,
+    windCurve: null,
+    windPeriod: 64,
+    windBase: 0,
+    windWall: 0,
+    windRate: 1,
     leafColors: window.__leafColors || ["#e11d48", "#ea580c", "#f59e0b", "#84cc16", "#16a34a", "#b45309", "#d97706"]
   };
 
@@ -1445,7 +1573,7 @@ setInterval(updateLiveClock, 1000);
     if (window.SceneFxEngine) boot();
     else {
       const s = document.createElement("script");
-      s.src = "fx-worker.js?v=1";
+      s.src = "fx-worker.js?v=2";
       s.onload = boot;
       document.head.appendChild(s);
     }
@@ -1458,7 +1586,7 @@ setInterval(updateLiveClock, 1000);
   });
   if (useWorker) {
     try {
-      const worker = new Worker("fx-worker.js?v=1");
+      const worker = new Worker("fx-worker.js?v=2");
       const offs = defs.map((d) => d.canvas.transferControlToOffscreen());
       const msg = initMsg((d) => offs[defs.indexOf(d)]);
       worker.onerror = () => {
@@ -1509,6 +1637,9 @@ setInterval(updateLiveClock, 1000);
     if (motion < 1) syncMotion();
   }
 
+  // Ortak rüzgâr (initWind): yapraklar ağaçlarla aynı rüzgârla savrulur
+  window.addEventListener("scenewind", (e) => post(Object.assign({ t: "state" }, e.detail)));
+
   // ---- Boyutlandırma ----
   const resizeOne = (d) => {
     const s = measure(d);
@@ -1548,4 +1679,156 @@ setInterval(updateLiveClock, 1000);
     }, { threshold: 0.01 }).observe(scene);
   }
   updateRunning();
+})();
+
+// ==========================================================================
+// BÖLÜM 1b: ORTAK RÜZGÂR
+// Tek bir rüzgâr eğrisi (0..1): yavaş değişen taban + ara sıra esinti.
+// Açılışta bir kez 64 sn'lik döngü olarak üretilir ve CSS keyframe'ine
+// çevrilir: ağaçlar ve sazlar "rotate" ile kompozitörde eğilir, ana iş
+// parçacığı hiç uyanmaz. Esinti soldan sağa dalga gibi geçer (konuma göre
+// gecikme). Tuvaldeki yapraklar aynı eğriyi saatle okur (fx-worker.js).
+// ==========================================================================
+(function initWind() {
+  const root = document.documentElement;
+  const PERIOD = 64, STEP = 0.5, N = PERIOD / STEP, TAU = Math.PI * 2;
+  const ph = [Math.random() * TAU, Math.random() * TAU, Math.random() * TAU];
+  const curve = [];
+  for (let i = 0; i < N; i++) {
+    const t = i * STEP;
+    // Döngüye tam oturan, farklı periyotlu sinüsler: düzensiz ama yumuşak taban (~0.15–0.45)
+    curve.push(0.3 + 0.09 * Math.sin(TAU * 2 * t / PERIOD + ph[0]) + 0.05 * Math.sin(TAU * 5 * t / PERIOD + ph[1]) + 0.03 * Math.sin(TAU * 17 * t / PERIOD + ph[2]));
+  }
+  // Esintiler: hızlı gelir, yavaş diner; döngüde 2–4 kez
+  for (let g = 3 + Math.random() * 6; g < PERIOD - 8;) {
+    const dur = 4 + Math.random() * 3, amp = 0.35 + Math.random() * 0.35;
+    for (let i = Math.ceil(g / STEP); i * STEP <= g + dur && i < N; i++) {
+      const p = (i * STEP - g) / dur;
+      curve[i] += amp * (p < 0.25 ? Math.sin((p / 0.25) * Math.PI / 2) : Math.pow(Math.max(0, 1 - (p - 0.25) / 0.75), 2));
+    }
+    g += dur + 7 + Math.random() * 12;
+  }
+  for (let i = 0; i < N; i++) curve[i] = Math.min(1, curve[i]);
+
+  // Eğilme açısı = (rüzgâr - 0.15) * şiddet; türüne göre dört keyframe
+  const kf = (name, amp) => {
+    const deg = (w) => ((w - 0.15) * amp).toFixed(2) + "deg";
+    let s = "@keyframes " + name + "{";
+    curve.forEach((w, i) => { s += (i / N * 100).toFixed(3) + "%{rotate:" + deg(w) + "}"; });
+    return s + "100%{rotate:" + deg(curve[0]) + "}}";
+  };
+  const style = document.createElement("style");
+  style.textContent = kf("windLeanBush", 1.6) + kf("windLeanPine", 2.6) + kf("windLeanTree", 3.2) + kf("windLeanReed", 14);
+  document.head.appendChild(style);
+
+  // Sazların gecikmesi de konumlarına göre (ağaçlarınki ağaç satırı kurulurken verildi)
+  document.querySelectorAll(".water-reeds").forEach((r) => {
+    r.style.setProperty("--wl", (Math.max(0, r.getBoundingClientRect().left) / 900).toFixed(2) + "s");
+  });
+
+  // Yaprak motoruna eğri + saat eşlemesi: CSS animasyonunun o anki zamanı okunur (yazılmaz)
+  let probe = null;
+  const sync = () => {
+    if (!probe || !probe.effect) {
+      const tree = document.querySelector(".tree-row .tree");
+      probe = tree && tree.getAnimations ? tree.getAnimations().find((a) => /^windLean/.test(a.animationName || "")) : null;
+    }
+    if (!probe || probe.currentTime == null) return;
+    window.dispatchEvent(new CustomEvent("scenewind", {
+      detail: { windCurve: curve, windPeriod: PERIOD, windBase: probe.currentTime, windWall: Date.now(), windRate: probe.playbackRate ?? 1 }
+    }));
+  };
+  setTimeout(sync, 600);
+  setInterval(() => { if (!document.hidden && !root.classList.contains("scene-paused")) sync(); }, 10000);
+  // Sahne duraklatılıp yeniden başlayınca saat kayar: hemen yeniden eşle
+  let wasPaused = root.classList.contains("scene-paused");
+  new MutationObserver(() => {
+    const p = root.classList.contains("scene-paused");
+    if (wasPaused && !p) setTimeout(sync, 50);
+    wasPaused = p;
+  }).observe(root, { attributes: true, attributeFilter: ["class"] });
+})();
+
+// ==========================================================================
+// BÖLÜM 1b: DOĞAL HAREKET
+// Aynı türden bağımsız canlılar aynı anda "tik tak" oynamasın:
+// her kümeye biraz farklı hız ve başlangıç. CSS üzerinden yapılır
+// (WAAPI zamanlaması animasyonu ana iş parçacığına düşürüyordu).
+// Yol animasyonlarına (ördek ailesi rotası vb.) dokunulmaz.
+// (İkaz ışıkları sözde öğede yanıp söndüğü için kapsam dışı.)
+// ==========================================================================
+(function initDesync() {
+  const NAMES = new Set(["wakePulse", "koiFinFlutterT", "koiFinFlutterB", "koiBodyFlex", "koiTailPropel", "birchLeafSpin", "lilyBob"]);
+  const BOXES = ".koi-swimmer, .pond-swimmer, .birch-leaf, .water-lily-cluster";
+  document.querySelectorAll(BOXES).forEach((box) => {
+    const f = 0.85 + Math.random() * 0.3;
+    const shift = Math.random();
+    [box, ...box.querySelectorAll("*")].forEach((el) => {
+      const cs = getComputedStyle(el);
+      if (!cs.animationName || cs.animationName === "none") return;
+      const names = cs.animationName.split(",").map((n) => n.trim());
+      if (!names.some((n) => NAMES.has(n))) return;
+      const durs = cs.animationDuration.split(",");
+      const dels = cs.animationDelay.split(",");
+      const nd = [], nl = [];
+      names.forEach((n, i) => {
+        const d = parseFloat(durs[i % durs.length]) || 0;
+        const dl = parseFloat(dels[i % dels.length]) || 0;
+        if (NAMES.has(n)) {
+          nd.push((d * f).toFixed(3) + "s");
+          nl.push((dl * f - shift * d * f).toFixed(3) + "s");
+        } else {
+          nd.push(d + "s");
+          nl.push(dl + "s");
+        }
+      });
+      el.style.setProperty("animation-duration", nd.join(", "), "important");
+      el.style.setProperty("animation-delay", nl.join(", "), "important");
+    });
+  });
+})();
+
+// ==========================================================================
+// BÖLÜM 1b: PARALLAX DERİNLİK
+// Fare (masaüstü) ya da cihaz eğimi (mobil) ile üç büyük katman kayar:
+// uzak silüet az, binalar orta, ön plan ağaçlar çok. Yalnız "translate".
+// iOS gibi izin isteyen tarayıcılarda eğim sessizce atlanır.
+// ==========================================================================
+(function initParallax() {
+  // Geniş ekranda şehir katmanları kopyalanır (expandCity): her seferinde hepsi seçilir
+  const LAYERS = [[".skyline-distant", 4], [".city-backdrop .city-track", 9], [".tree-row", 16]];
+  if (!document.querySelector(".tree-row, .skyline-distant")) return;
+  const root = document.documentElement;
+  const reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  let target = 0, shown = 0, raf = 0;
+  const apply = () => {
+    raf = 0;
+    const v = reduce && reduce.matches ? 0 : target;
+    const q = Math.round(v * 50) / 50; // 0.02 adım: gereksiz stil hesabı yok
+    if (q === shown) return;
+    shown = q;
+    LAYERS.forEach(([sel, max]) => document.querySelectorAll(sel).forEach((el) => { el.style.translate = (-q * max).toFixed(1) + "px 0"; }));
+  };
+  const set = (v) => {
+    if (document.hidden || root.classList.contains("scene-paused")) return;
+    target = Math.max(-1, Math.min(1, v));
+    if (!raf) raf = requestAnimationFrame(apply);
+  };
+  if (reduce && reduce.addEventListener) reduce.addEventListener("change", () => set(0));
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "mouse") set((e.clientX / Math.max(1, window.innerWidth)) * 2 - 1);
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => set(0));
+  if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission !== "function") {
+    let base = null, lastT = 0;
+    window.addEventListener("deviceorientation", (e) => {
+      if (e.gamma == null) return;
+      const now = performance.now();
+      if (now - lastT < 100) return;
+      lastT = now;
+      if (base === null) base = e.gamma;
+      base += (e.gamma - base) * 0.02; // tutuş açısı değişirse yavaşça yeni ortaya uy
+      set((e.gamma - base) / 20);
+    }, { passive: true });
+  }
 })();

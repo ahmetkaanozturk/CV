@@ -1855,11 +1855,12 @@ body {
   background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.7) 25%, transparent) !important;
   border-radius: 2px !important;
   filter: drop-shadow(0 0 5px #ffffff) drop-shadow(0 0 8px rgba(140, 210, 255, 0.9)) !important;
-  transform: rotate(28deg) !important;
+  /* !important animasyonu eziyordu: yıldız hiç görünmüyor, ana iş parçacığı boşuna çalışıyordu */
+  transform: rotate(28deg);
   transform-origin: left center !important;
   pointer-events: none !important;
   z-index: 3 !important;
-  opacity: 0 !important;
+  opacity: 0;
   animation: meteorFlySmooth 2.2s cubic-bezier(0.2, 0.8, 0.35, 1) forwards !important;
 }
 .shooting-star:before {
@@ -8033,3 +8034,111 @@ html, body, button, input, textarea, select, a, span, p, h1, h2, h3 {
 
 /* Renk tonlaması okunurken geçişleri kapat (getComputedStyle eski değeri döndürmesin) */
 .tint-reading .tint-js, .tint-reading .tint-js * { transition: none !important; }
+
+
+/* ==========================================================================
+   BÖLÜM 1b — RÜZGÂR, DOĞAL HAREKET, PARALLAX, YUMUŞAK GEÇİŞ
+   ========================================================================== */
+/* Rüzgâr eğilmesi: windLean* keyframe'leri script.js (initWind) üretir.
+   "rotate" özelliği treeSway'in transform'una eklenir; ikisi de kompozitörde. */
+html .tree-row .tree {
+  animation: treeSway var(--sw, 4s) ease-in-out var(--sd, 0s) infinite alternate,
+    var(--wn, windLeanTree) 64s linear var(--wl, 0s) infinite backwards !important;
+}
+html .water-reeds i {
+  animation: reedSway 2.5s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite alternate,
+    windLeanReed 64s linear var(--wl, 0s) infinite backwards !important;
+}
+html .water-reeds i:nth-child(2) {
+  animation: reedSway 3.2s cubic-bezier(0.37, 0, 0.63, 1) -1s infinite alternate,
+    windLeanReed 64s linear var(--wl, 0s) infinite backwards !important;
+}
+html .water-reeds i:nth-child(3) {
+  animation: reedSway 2s cubic-bezier(0.37, 0, 0.63, 1) -0.5s infinite alternate,
+    windLeanReed 64s linear var(--wl, 0s) infinite backwards !important;
+}
+
+/* Doğal eğriler: düşen huş yaprağı ve meltem çizgileri sabit hızla değil */
+.birch-leaf { animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1) !important; }
+.wind { animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95) !important; }
+
+/* Parallax: yalnız üç büyük katman, yalnız translate */
+.skyline-distant,
+html .city-backdrop .city-track,
+.tree-row {
+  transition: translate 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) !important;
+}
+
+/* Faz değişiminde renkler 1.2 sn'de kaysın (yalnız geçiş anında açık) */
+html.phase-fade :is(.building, .facade, .dist-tower, .cloud, .road, .bridge, .scene-bottom, .bldg-cornice, .sun, .moon) {
+  transition: background-color 1.2s ease, border-color 1.2s ease, color 1.2s ease, box-shadow 1.2s ease, opacity 1.2s ease !important;
+}
+html.tint-fade .tint-js,
+html.tint-fade .tint-js * {
+  transition: fill 1.2s ease, stroke 1.2s ease, stop-color 1.2s ease, flood-color 1.2s ease,
+    background-color 1.2s ease, border-color 1.2s ease, box-shadow 1.2s ease, color 1.2s ease,
+    translate 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) !important;
+}
+
+/* Pencere ışıkları: yanarken/sönerken kısa geçiş; akşam teker teker yanma sırası */
+html .px-win { transition: background-color 0.35s ease, box-shadow 0.35s ease !important; }
+html.phase-night .px-win.win-off {
+  background: #111a29 !important;
+  border-color: #080f1a !important;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.08), inset -1px -1px 0 #000000 !important;
+}
+html.phase-dusk .px-win.win-off {
+  background: #2b3952 !important;
+  box-shadow: none !important;
+}
+html.phase-night .px-win.win-off::before,
+html.phase-dusk .px-win.win-off::before { opacity: 0.25 !important; }
+
+
+/* ==========================================================================
+   UZAK BİNALAR: öndekiler gibi cepheli ve pencereli (renk ve pencere
+   karoları script.js styleDistTower). Derinlik için hafif pus katmanı.
+   ========================================================================== */
+html .skyline-distant { opacity: 0.95 !important; }
+html .skyline-distant .dist-tower {
+  background-color: var(--dt-c, #5a6577) !important;
+  background-image:
+    linear-gradient(rgba(176, 208, 230, 0.12), rgba(176, 208, 230, 0.12)),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px calc(100% - 3px), rgba(0, 0, 0, 0.32) calc(100% - 3px)),
+    linear-gradient(180deg, var(--dt-d, #2e3542) 0 3px, rgba(0, 0, 0, 0.25) 3px 4px, transparent 4px),
+    var(--dt-day, none) !important;
+  background-size: auto, auto, auto, var(--dt-ts, 24px 48px) !important;
+  background-position: 0 0, 0 0, 0 9px, 2px 14px !important;
+  background-repeat: no-repeat, no-repeat, repeat-x, repeat !important;
+  border: 1px solid var(--dt-d, #2e3542) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  image-rendering: pixelated;
+}
+html.phase-dusk .skyline-distant .dist-tower {
+  background-image:
+    linear-gradient(rgba(60, 30, 50, 0.28), rgba(60, 30, 50, 0.28)),
+    linear-gradient(90deg, rgba(255, 200, 160, 0.18) 0 2px, transparent 2px calc(100% - 3px), rgba(0, 0, 0, 0.4) calc(100% - 3px)),
+    linear-gradient(180deg, var(--dt-d, #2e3542) 0 3px, rgba(0, 0, 0, 0.3) 3px 4px, transparent 4px),
+    var(--dt-dusk, none) !important;
+}
+html.phase-night .skyline-distant .dist-tower {
+  background-color: #1a2230 !important;
+  background-image:
+    linear-gradient(rgba(8, 12, 24, 0.18), rgba(8, 12, 24, 0.18)),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px calc(100% - 3px), rgba(0, 0, 0, 0.45) calc(100% - 3px)),
+    linear-gradient(180deg, #0d121a 0 3px, transparent 3px),
+    var(--dt-night, none) !important;
+  border-color: #0a0e15 !important;
+}
+html.phase-night .skyline-distant,
+html.phase-dusk .skyline-distant { opacity: 0.92 !important; }
+
+/* Okuma anında geçiş kesin kapalı (tint-fade'den sonra gelmeli) */
+html.tint-reading .tint-js,
+html.tint-reading .tint-js * { transition: none !important; }
+/* animation kısaltması !important ile play-state'i sıfırlıyordu: duraklatma yeniden */
+html.scene-paused .tree-row .tree,
+html.scene-paused .water-reeds i { animation-play-state: paused !important; }
+/* Kayan yıldız akşamda da görünsün (oluşturucu akşam ve gece üretir) */
+html.phase-dusk .shooting-star { display: block; }
