@@ -1,4 +1,4 @@
 Contact: mailto:mail@ahmetkaanozturk.com
 Preferred-Languages: tr, en
-Policy: https://ahmetkaanozturk.com/contact.html
+Policy: https://ahmetkaanozturk.com/contact
 Expires: 2027-12-31T23:59:59.000Z
