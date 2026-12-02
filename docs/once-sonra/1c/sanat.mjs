@@ -10,7 +10,7 @@ const rngOf = (seed) => () => {
 };
 
 // Piksel haritası: "x,y" -> sınıf. Sınıf başına tek path.
-class Izgara {
+export class Izgara {
   constructor() { this.m = new Map(); }
   set(x, y, c) { if (c == null) this.m.delete(x + ',' + y); else this.m.set(x + ',' + y, c); }
   get(x, y) { return this.m.get(x + ',' + y); }

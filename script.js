@@ -1,7 +1,7 @@
 const $ = (selector) => document.querySelector(selector);
 
 // ==========================================================================
-// BÖLÜM 1c: PİKSEL-ART ÇİZİCİ (ağaçlar ve araçlar)
+// BÖLÜM 1c: PİKSEL-ART ÇİZİCİ (ağaçlar, araçlar, kuşlar)
 // Çizimler sayfa açılırken bir kez üretilir (tür/varyant başına önbellek);
 // her renk tonu tek <path>. Her karede JS çalışmaz: ağaç tepesi ve tekerlek
 // yalnız CSS transform ile hareket eder, gövde/gövde altı sabit kalır.
@@ -256,7 +256,70 @@ const PXART = (() => {
     return carCache[kind];
   };
 
-  return { tree, car };
+  // ---------------- KUŞ (kırlangıç) ----------------
+  // 9 karelik şerit (30x18): 0-5 kanat çırpma, 6 süzülme, 7-8 tünemiş. Bir kez üretilir;
+  // kırpıcı span içinde CSS translateX ile kare atlanır (kompozitörde, JS yok).
+  let birdCache = null;
+  const bird = () => {
+    if (birdCache) return birdCache;
+    const g = grid(), FW = 30, FN = 9, FH = 18;
+    const disc = (ox, cx, cy, r, c) => {
+      for (let y = Math.floor(cy - r); y <= cy + r; y++) for (let x = Math.floor(cx - r); x <= cx + r; x++)
+        if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r) g.set(ox + x, y, c);
+    };
+    // Kanat: omuzdan uca geriye kıvrık bıçak; kökte kalın, uçta sivri; ön kenarı açık
+    const wing = (ox, sx, sy, tx, ty, th, c, edge) => {
+      const kx = (sx + tx) / 2 - 2.5, ky = (sy + ty) / 2 + (ty < sy ? 1 : -1);
+      const front = [];
+      for (let i = 0; i <= 60; i++) {
+        const t = i / 60, a = (1 - t) ** 2, b = 2 * (1 - t) * t, d = t * t;
+        const px = a * sx + b * kx + d * tx, py = a * sy + b * ky + d * ty;
+        const w = th * (1 - t * 0.85) + 0.35;
+        for (let y = Math.floor(py - w); y <= py + w; y++) for (let x = Math.floor(px - w); x <= px + w; x++)
+          if ((x + 0.5 - px) ** 2 + (y + 0.5 - py) ** 2 <= w * w) g.set(ox + x, y, c);
+        if (edge && t > 0.15 && t < 0.8) front.push([Math.round(px + w - 0.6), Math.round(py)]);
+      }
+      front.forEach(([x, y]) => { if (g.get(ox + x, y) === c) g.set(ox + x, y, edge); });
+    };
+    const body = (ox, dy) => {
+      const s = (y, a, z, c) => { for (let x = a; x <= z; x++) g.set(ox + x, y + dy, c); };
+      s(7, 13, 20, "bk"); s(8, 9, 22, "bk"); s(9, 7, 24, "bk"); s(10, 9, 22, "bk"); s(11, 12, 19, "bk");
+      s(10, 12, 20, "bb"); s(11, 13, 18, "bb");                                   // açık karın
+      disc(ox, 23.4, 8.2 + dy, 2.6, "bk");                                          // baş
+      g.set(ox + 22, 9 + dy, "bt"); g.set(ox + 23, 10 + dy, "bt"); g.set(ox + 22, 10 + dy, "bt"); // turuncu gerdan
+      [[22, 6], [23, 6], [21, 7], [15, 7], [18, 7]].forEach(([x, y]) => g.set(ox + x, y + dy, "bh")); // parlak tüy
+      g.set(ox + 24, 7 + dy, "be");                                                 // göz
+      g.set(ox + 26, 8 + dy, "bg"); g.set(ox + 27, 8 + dy, "bg"); g.set(ox + 26, 9 + dy, "bg"); // gaga
+      [[6, 8], [5, 7], [4, 7], [3, 6], [2, 6], [1, 5], [0, 5], [6, 10], [5, 10], [4, 11], [3, 11], [2, 12], [1, 12], [0, 13]]
+        .forEach(([x, y]) => g.set(ox + x, y + dy, "bk"));                         // çatal kuyruk
+    };
+    // Çırpma döngüsü: ön kanat ucu (x, y) ve gövde yaylanması
+    [[10, 0, 0], [7, 2, 0], [3, 6, 0], [7, 14, 1], [11, 17, 1], [5, 11, 0]].forEach(([tx, ty, dy], f) => {
+      const ox = f * FW, sy = 8 + dy;
+      wing(ox, 17, sy, tx + 4, ty < 8 ? ty + 1 : ty - 2, 1.8, "bw2");               // arka kanat
+      body(ox, dy);
+      wing(ox, 16, sy, tx, ty + dy, 2.3, "bw", "bw3");                              // ön kanat
+    });
+    { const ox = 6 * FW; wing(ox, 17, 8, 6, 3, 1.8, "bw2"); body(ox, 0); wing(ox, 16, 8, 1, 5, 2.4, "bw", "bw3"); } // süzülme
+    const perched = (f, tail) => {
+      const ox = f * FW;
+      disc(ox, 15, 10, 3.8, "bk");
+      for (let y = 8; y <= 13; y++) for (let x = 15; x <= 18; x++) if ((x + 0.5 - 15) ** 2 + (y + 0.5 - 10) ** 2 <= 3.8 ** 2) g.set(ox + x, y, "bb");
+      disc(ox, 16.8, 5.5, 2.5, "bk");
+      g.set(ox + 18, 7, "bt"); g.set(ox + 18, 8, "bt"); g.set(ox + 17, 7, "bt");
+      g.set(ox + 16, 3, "bh"); g.set(ox + 15, 4, "bh"); g.set(ox + 18, 4, "be"); g.set(ox + 20, 5, "bg"); g.set(ox + 20, 6, "bg");
+      wing(ox, 14, 7, 10, 15, 1.6, "bw", "bw3");                                    // sırtta kapalı kanat
+      (tail ? [[10, 15], [9, 16], [8, 17], [11, 16], [11, 17]] : [[10, 15], [10, 16], [9, 17], [12, 15], [12, 16], [12, 17]])
+        .forEach(([x, y]) => g.set(ox + x, y, "bk"));
+      g.set(ox + 14, 14, "bf"); g.set(ox + 17, 14, "bf");                           // ayaklar
+    };
+    perched(7, false); perched(8, true);
+    birdCache = '<svg viewBox="0 0 ' + FW * FN + " " + FH + '" width="' + FW * FN + '" height="' + FH + '" shape-rendering="crispEdges">' +
+      g.path(["bw2", "bk", "bb", "bt", "bh", "be", "bg", "bw", "bw3", "bf"]) + "</svg>";
+    return birdCache;
+  };
+
+  return { tree, car, bird };
 })();
 
 const scene = $(".scene");
@@ -727,73 +790,64 @@ setInterval(updateLiveClock, 1000);
   // Yaprak renk paleti (yapraklar initSceneFx içinde piksel sprite olarak çiziliyor)
   const leafColors = ["#e11d48", "#ea580c", "#f59e0b", "#84cc16", "#16a34a", "#b45309", "#d97706"];
 
-  // SVG Helper 2: Anatomically Authentic Swallow Bird (Kırlangıç: Doğal Yuvarlak Baş & İnce Gaga, Çatal Kuyruk)
-  const birdSvg = `<svg viewBox="0 0 30 18" width="30" height="18" class="bird-svg">
-    <!-- Far Wing (Derinlik Katan Arka Kanat) -->
-    <g class="b-wing-far">
-      <path d="M15 7 C14 3.5, 11 0.5, 6 0 C8.5 2, 11 4.5, 12.8 7 C11.5 6, 9.5 5.5, 7.8 5.2 C10 7, 13.5 8, 15 7 Z" fill="#334155"/>
-    </g>
-    <!-- Bird Torso, Head, Golden Beak & Forked Tail (Gövde, Doğal Baş, Gaga ve Çatal Kuyruk) -->
-    <g class="b-body-group">
-      <!-- Aerodynamic Swallow Torso with Rounded Avian Head Crown & Forked Tail -->
-      <path class="b-body" d="M25.5 6.7 C25 5.4, 23.5 5.2, 21.5 6.2 C19 7.0, 15 7.5, 10 8.2 C7 8.6, 4 8.2, 0.5 5.5 L4.5 8.8 L0.5 12.2 C4 9.8, 7 9.2, 10 9.6 C14 10.2, 18 10.8, 22 9.8 C24 9.2, 25.2 8.5, 25.5 7.8 Z" fill="#0f172a"/>
-      <!-- Soft Amber Throat / Upper Breast Accent -->
-      <path d="M25.2 7.8 C24 8.8, 22.5 9.4, 20.5 9.2 C21.5 8.2, 23.5 7.5, 25 7.4 Z" fill="#ea580c" opacity="0.85"/>
-      <!-- Sharp Golden Beak Protruding Naturally Forward from Face -->
-      <polygon points="28.8,7.25 25.4,6.7 25.4,7.8" fill="#f59e0b"/>
-      <line x1="25.4" y1="7.25" x2="28.4" y2="7.25" stroke="#d97706" stroke-width="0.35"/>
-      <!-- Naturally Placed Avian Eye with Highlight -->
-      <circle cx="23.8" cy="6.6" r="0.7" fill="#ffffff" opacity="0.95"/>
-      <circle cx="23.8" cy="6.6" r="0.45" fill="#000000"/>
-      <circle cx="24.0" cy="6.4" r="0.18" fill="#ffffff"/>
-    </g>
-    <!-- Near Wing in Foreground (Ön Kanat - Hilal Biçimli Aerodinamik Kanat) -->
-    <g class="b-wing-near">
-      <path d="M15 7.5 C14.5 3.2, 10 0.5, 4.5 0 C7.5 2.2, 10 5, 11.8 7.6 C10.2 6.4, 8 6, 5.8 5.8 C8.8 7.8, 12 8.8, 15 7.5 Z" fill="#1e293b"/>
-      <path d="M14 7 C12 4.5, 9 2.5, 5.5 1.2" stroke="#475569" stroke-width="0.7" fill="none" stroke-linecap="round"/>
-    </g>
-  </svg>`;
-
   // SVG Helper 3: Ghibli-Style Curved Breeze Swirl (Kıvrımlı Hafif Rüzgar Esintisi)
   const windSvg = (w) => `<svg viewBox="0 0 ${w} 14" width="${w}" height="14" class="wind-svg">
     <path d="M0 7 Q${w * 0.3} 1 ${w * 0.6} 7 T${w * 0.9} 7 Q${w} 7 ${w - 2} 4 Q${w - 5} 2 ${w - 3} 6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
   </svg>`;
 
-  // 1. Spawn Birds: Solitary Swallows & V-Formation Migrating Flock
-  for (let i = 0; i < 4; i++) {
-    const bird = document.createElement("span");
-    bird.className = "bird bird-solo";
-    bird.style.top = `${rnd(48, 155)}px`;
-    bird.style.setProperty("--dur", `${rnd(14, 21)}s`);
-    bird.style.setProperty("--delay", `${-rnd(0, 20)}s`);
-    bird.style.setProperty("--bob", `${rnd(-12, 18)}px`);
-    bird.style.setProperty("--flap-delay", `${rnd(0, 9) / 10}s`);
-    bird.innerHTML = birdSvg;
-    life.appendChild(bird);
-  }
-
-  // V-Formation Flock (Göç Eden Gerçekçi V-Sürüsü: Lider Önde, Takipçiler Arkada)
-  const flock = document.createElement("div");
-  flock.className = "bird-flock";
-  flock.style.top = `${rnd(45, 110)}px`;
-  flock.style.setProperty("--dur", "20s");
-  const offsets = [
-    { x: 0,   y: 0 },    // Lider kırlangıç (önde)
-    { x: -24, y: -13 },  // Üst kol 1. takipçi (arkada)
-    { x: -24, y: 13 },   // Alt kol 1. takipçi (arkada)
-    { x: -48, y: -26 },  // Üst kol 2. takipçi (daha arkada)
-    { x: -48, y: 26 }    // Alt kol 2. takipçi (daha arkada)
-  ];
-  offsets.forEach((off, idx) => {
+  // 1. Kuşlar (Bölüm 1c): PXART.bird şeridi; kuş = kırpıcı .nb + kayan .nb-s (yalnız CSS transform/opacity)
+  const birdStrip = PXART.bird();
+  const makeBird = (cls, flap) => {
     const b = document.createElement("span");
-    b.className = "bird flock-member";
-    b.style.left = `${off.x}px`;
-    b.style.top = `${off.y}px`;
-    b.style.setProperty("--flap-delay", `${idx * 0.12}s`);
-    b.innerHTML = birdSvg;
-    flock.appendChild(b);
-  });
-  life.appendChild(flock);
+    b.className = "nb " + cls;
+    b.innerHTML = '<span class="nb-s">' + birdStrip + "</span>";
+    b.style.setProperty("--d", (-flap).toFixed(2) + "s");
+    return b;
+  };
+  // Tek uçan kuşlar (çırpma + süzülme)
+  for (let i = 0; i < 4; i++) {
+    const b = makeBird("nb-ucus", rnd(0, 36) / 10);
+    b.style.top = `${rnd(48, 155)}px`;
+    b.style.setProperty("--dur", `${rnd(14, 21)}s`);
+    b.style.setProperty("--delay", `${-rnd(0, 20)}s`);
+    b.style.setProperty("--bob", `${rnd(-12, 18)}px`);
+    life.appendChild(b);
+  }
+  // Sürüler: V düzeni (lider önde) ve uzakta dağınık ikinci sürü (daha küçük, daha yavaş)
+  const addFlock = (cls, top, dur, delay, members) => {
+    const f = document.createElement("div");
+    f.className = "nb-suru " + cls;
+    f.style.top = `${top}px`;
+    f.style.setProperty("--dur", dur + "s");
+    f.style.setProperty("--delay", delay + "s");
+    members.forEach(([x, y], idx) => {
+      const b = makeBird("nb-uye", cls === "v" ? idx * 0.12 : rnd(0, 36) / 10);
+      b.style.left = `${x}px`;
+      b.style.top = `${y}px`;
+      f.appendChild(b);
+    });
+    life.appendChild(f);
+  };
+  addFlock("v", rnd(45, 110), 20, 0, [[0, 26], [-24, 13], [-24, 39], [-48, 0], [-48, 52]]);
+  addFlock("dag", rnd(30, 70), 34, -17, [[0, 8], [-30, 22], [-52, 2], [-70, 30], [-96, 14], [-118, 26]]);
+  // Konup kalkan kuşlar: gelir, tünemiş karelerle bekler, kalkar (uçuş/tünek şeritleri opacity ile değişir)
+  const perch = (host, cls, left, top, dur, delay) => {
+    if (!host) return;
+    const b = document.createElement("span");
+    b.className = "nb nb-konar " + cls;
+    b.setAttribute("aria-hidden", "true");
+    b.style.left = left;
+    b.style.top = top;
+    b.style.setProperty("--dur", dur + "s");
+    b.style.setProperty("--delay", delay + "s");
+    b.innerHTML = '<span class="nb-s nb-f">' + birdStrip + '</span><span class="nb-s nb-p">' + birdStrip + "</span>";
+    host.appendChild(b);
+  };
+  const wire = document.querySelector(".railway-catenary");
+  perch(wire, "tel", "calc(24% + 16px)", "-2px", 29, -6);
+  perch(wire, "tel k2", "calc(48% + 18px)", "-2px", 35, -21);
+  perch(document.querySelector(".city-backdrop .building.p1 .roof-water-tower"), "cati", "-7px", "-15px", 31, -12); // su deposu üstü
+  perch(document.querySelector(".city-backdrop .building.p8 .roof-hvac"), "cati k2", "0px", "-15px", 38, -2);      // klima kutusu (p8 mobilde de görünür)
 
   // 2. Savrulan yapraklar artık tek bir <canvas> üzerinde çiziliyor (initSceneFx).
   //    Renk paleti oradan da kullanılsın diye paylaşılıyor.

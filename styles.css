@@ -6522,121 +6522,71 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   will-change: transform !important;
 }
 
-/* 1. AUTHENTIC AERO-DYNAMIC SWALLOW BIRDS (GERÇEKÇİ KIRLANGIÇ KUŞLARI) */
-.bird {
-  position: absolute;
-  left: 0;
-  width: 30px;
-  height: 18px;
-  animation: birdFly var(--dur, 28s) linear var(--delay, 0s) infinite;
-  transition: opacity 1s;
-  pointer-events: none;
-  z-index: 4;
+/* 1. KIRLANGIÇLAR (Bölüm 1c): piksel-art şerit, kırpıcı içinde kare atlama.
+   Yalnız transform/opacity; steps() yok (linear + çift duraklı kareler -> kompozitörde); filter yok. */
+.nb { position: absolute; left: 0; top: 0; width: 30px; height: 18px; overflow: hidden; display: block; pointer-events: none; }
+.nb-s { position: absolute; left: 0; top: 0; display: block; width: 270px; height: 18px; animation: kusCirp 3.6s linear var(--d, 0s) infinite; }
+.nb-s svg { display: block; }
+.nb-ucus { z-index: 4; animation: kusUc var(--dur, 18s) linear var(--delay, 0s) infinite; }
+.nb-suru { position: absolute; left: 0; width: 140px; height: 70px; pointer-events: none; z-index: 4; animation: kusSuru var(--dur, 20s) linear var(--delay, 0s) infinite; }
+.nb-suru.dag .nb-uye { transform: scale(.72); transform-origin: 0 0; }
+.nb-suru.dag .nb-s { animation-duration: 4.4s; }
+.nb-konar { z-index: 8; animation: kusKonTel var(--dur, 30s) linear var(--delay, 0s) infinite; }
+.nb-konar.cati { animation-name: kusKonCati; }
+.nb-konar .nb-f { animation: kusCirp 3.6s linear infinite, kusGorF var(--dur, 30s) linear var(--delay, 0s) infinite; }
+.nb-konar .nb-p { opacity: 0; transform: translateX(-210px); animation: kusTunek 5s linear infinite, kusGorP var(--dur, 30s) linear var(--delay, 0s) infinite; }
+.nb-konar.k2 .nb-p { animation-delay: -2.3s, var(--delay, 0s); }
+/* İki çırpma döngüsü + süzülme; her kare çift durakla tutulur */
+@keyframes kusCirp {
+  0%, 5.59% { transform: translateX(0); } 5.6%, 11.19% { transform: translateX(-30px); } 11.2%, 16.69% { transform: translateX(-60px); }
+  16.7%, 22.29% { transform: translateX(-90px); } 22.3%, 27.79% { transform: translateX(-120px); } 27.8%, 33.39% { transform: translateX(-150px); }
+  33.4%, 38.89% { transform: translateX(0); } 38.9%, 44.49% { transform: translateX(-30px); } 44.5%, 50.09% { transform: translateX(-60px); }
+  50.1%, 55.59% { transform: translateX(-90px); } 55.6%, 61.19% { transform: translateX(-120px); } 61.2%, 66.69% { transform: translateX(-150px); }
+  66.7%, 100% { transform: translateX(-180px); }
 }
-.bird:before, .bird:after {
-  content: none !important;
-  display: none !important;
-}
-.bird-svg {
-  display: block;
-  overflow: visible;
-  width: 30px;
-  height: 18px;
-}
-
-/* Gövde ve Çatal Kuyruk: Kanat vuruşlarıyla senkronize mikroskobik gövde yaylanması */
-.b-body-group {
-  transform-origin: 15px 9px;
-  animation: birdBodyBob 0.95s ease-in-out infinite;
-  animation-delay: var(--flap-delay, 0s);
-}
-@keyframes birdBodyBob {
-  0%   { transform: translateY(-1px) rotate(1.2deg); }
-  14%  { transform: translateY(1.1px) rotate(-1.5deg); }
-  28%  { transform: translateY(-1px) rotate(1.2deg); }
-  42%  { transform: translateY(1.1px) rotate(-1.5deg); }
-  56%  { transform: translateY(-0.8px) rotate(0.8deg); }
-  70%  { transform: translateY(0px) rotate(0deg); }
-  85%  { transform: translateY(0.2px) rotate(-0.5deg); }
-  94%  { transform: translateY(-0.5px) rotate(0.6deg); }
-  100% { transform: translateY(-1px) rotate(1.2deg); }
-}
-
-/* Ön Kanat (Near Wing): Omuz eklemi etrafında doğal yukarı/aşağı kanat çırpışı ve zarif süzülüş */
-.b-wing-near {
-  transform-origin: 15px 7.5px;
-  animation: wingFlapNear 0.95s ease-in-out infinite;
-  animation-delay: var(--flap-delay, 0s);
-}
-@keyframes wingFlapNear {
-  0%   { transform: rotate(26deg) scaleY(0.92) translateY(1.5px); }
-  14%  { transform: rotate(-36deg) scaleY(1.05) translateY(-2px); }
-  28%  { transform: rotate(28deg) scaleY(0.92) translateY(1.5px); }
-  42%  { transform: rotate(-36deg) scaleY(1.05) translateY(-2px); }
-  56%  { transform: rotate(20deg) scaleY(0.95) translateY(1px); }
-  70%  { transform: rotate(-6deg) scaleY(1) translateY(0); }
-  85%  { transform: rotate(-4deg) scaleY(1) translateY(0); }
-  94%  { transform: rotate(8deg) scaleY(0.96) translateY(0.5px); }
-  100% { transform: rotate(26deg) scaleY(0.92) translateY(1.5px); }
-}
-
-/* Arka Kanat (Far Wing): Derinlik katan senkronize arka kanat hareketi */
-.b-wing-far {
-  transform-origin: 16px 7px;
-  animation: wingFlapFar 0.95s ease-in-out infinite;
-  animation-delay: var(--flap-delay, 0s);
-}
-@keyframes wingFlapFar {
-  0%   { transform: rotate(24deg) scaleY(0.9) translateY(1.2px); }
-  14%  { transform: rotate(-32deg) scaleY(1.02) translateY(-1.8px); }
-  28%  { transform: rotate(26deg) scaleY(0.9) translateY(1.2px); }
-  42%  { transform: rotate(-32deg) scaleY(1.02) translateY(-1.8px); }
-  56%  { transform: rotate(18deg) scaleY(0.93) translateY(0.8px); }
-  70%  { transform: rotate(-5deg) scaleY(1) translateY(0); }
-  85%  { transform: rotate(-3deg) scaleY(1) translateY(0); }
-  94%  { transform: rotate(7deg) scaleY(0.95) translateY(0.5px); }
-  100% { transform: rotate(24deg) scaleY(0.9) translateY(1.2px); }
-}
-
-@keyframes birdFly {
+@keyframes kusTunek { 0%, 84.99% { transform: translateX(-210px); } 85%, 92.09% { transform: translateX(-240px); } 92.1%, 100% { transform: translateX(-210px); } }
+@keyframes kusUc {
   from { transform: translate3d(-80px, 0, 0); }
   35%  { transform: translate3d(35vw, calc(var(--bob, 15px) * -1), 0); }
   70%  { transform: translate3d(70vw, calc(var(--bob, 15px) * 0.7), 0); }
   to   { transform: translate3d(calc(100vw + 80px), var(--bob, 15px), 0); }
 }
-
-.bird-svg {
-  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.22));
-}
-
-.phase-night .bird,
-.phase-dusk .bird {
-  opacity: 0.45;
-}
-.phase-night .bird path,
-.phase-night .bird polygon {
-  fill: #475569 !important;
-}
-
-/* V-Formation Migrating Flock */
-.bird-flock {
-  position: absolute;
-  left: 0;
-  width: 140px;
-  height: 70px;
-  pointer-events: none;
-  animation: flockFly var(--dur, 20s) linear infinite;
-  z-index: 4;
-}
-@keyframes flockFly {
-  from { transform: translate3d(-180px, 0, 0); }
+@keyframes kusSuru {
+  from { transform: translate3d(-200px, 0, 0); }
   50% { transform: translate3d(50vw, -20px, 0); }
-  to { transform: translate3d(calc(100vw + 180px), 10px, 0); }
+  to { transform: translate3d(calc(100vw + 200px), 10px, 0); }
 }
-.flock-member {
-  position: absolute !important;
-  animation: none !important;
+/* Konma: 0-22% gelir, 22-70% tüner, 70-95% kalkıp uzaklaşır */
+@keyframes kusKonTel {
+  0% { transform: translate3d(-620px, -260px, 0); opacity: 0; }
+  3% { opacity: 1; }
+  17% { transform: translate3d(-64px, -30px, 0); animation-timing-function: ease-out; }
+  22%, 70% { transform: translate3d(0, 0, 0); }
+  70.1% { transform: translate3d(0, 0, 0); animation-timing-function: ease-in; }
+  76% { transform: translate3d(60px, -50px, 0); }
+  92% { transform: translate3d(720px, -320px, 0); opacity: 1; }
+  95%, 100% { transform: translate3d(720px, -320px, 0); opacity: 0; }
 }
+@keyframes kusKonCati {
+  0% { transform: translate3d(-480px, -36px, 0); opacity: 0; }
+  4% { opacity: 1; }
+  17% { transform: translate3d(-60px, -14px, 0); animation-timing-function: ease-out; }
+  22%, 70% { transform: translate3d(0, 0, 0); }
+  70.1% { transform: translate3d(0, 0, 0); animation-timing-function: ease-in; }
+  76% { transform: translate3d(50px, -22px, 0); }
+  91% { transform: translate3d(520px, -44px, 0); opacity: 1; }
+  95%, 100% { transform: translate3d(520px, -44px, 0); opacity: 0; }
+}
+@keyframes kusGorF { 0%, 21.99% { opacity: 1; } 22%, 69.99% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes kusGorP { 0%, 21.99% { opacity: 0; } 22%, 69.99% { opacity: 1; } 70%, 100% { opacity: 0; } }
+.nb .bk { fill: #1e2a4a; } .nb .bh { fill: #3d5c9e; } .nb .bb { fill: #efe6cf; } .nb .bt { fill: #c2410c; }
+.nb .be { fill: #f8fafc; } .nb .bg { fill: #f59e0b; } .nb .bw { fill: #16213b; } .nb .bw2 { fill: #3a4a66; }
+.nb .bw3 { fill: #5b6f94; } .nb .bf { fill: #57534e; }
+/* Gece: renk sınıfla (filter yok) */
+.phase-night .nb .bk, .phase-night .nb .bw { fill: #0b1226; } .phase-night .nb .bw2 { fill: #1c2640; }
+.phase-night .nb .bh, .phase-night .nb .bw3 { fill: #2e3f63; } .phase-night .nb .bb { fill: #6b6a7a; }
+.phase-night .nb .bt { fill: #5b2a1a; } .phase-night .nb .be { fill: #94a3b8; } .phase-night .nb .bg { fill: #7c5a1a; }
+.phase-night .nb .bf { fill: #3f3c3a; }
 
 /* 2. 3D SWIRLING & TUMBLING AUTUMN LEAVES */
 .leaf {
@@ -7900,7 +7850,6 @@ html, body, button, input, textarea, select, a, span, p, h1, h2, h3 {
 
 /* 4. Küçük animasyonlu öğeler: drop-shadow yerine öğeyle birlikte hareket eden sabit gölge */
 .pond-fountain,
-.bird-svg,
 .pond-swimmer,
 .koi-swimmer,
 .hakkimda-cat,
@@ -7992,7 +7941,7 @@ html, body, button, input, textarea, select, a, span, p, h1, h2, h3 {
 }
 
 /* 6. Sürekli hareket eden büyük gruplar ayrı katmanda */
-.cloud, .veh, .rail-train, .bird-flock, .bird-solo, .plane { will-change: transform; }
+.cloud, .veh, .rail-train, .nb-suru, .nb-ucus, .plane { will-change: transform; }
 
 /* 7. Arka plan bulanıklığı: görünüm korunarak daha ucuz yarıçap */
 .time-slider-capsule, .lang-capsule-btn, .lang-dropdown-menu {

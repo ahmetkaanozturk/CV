@@ -1,0 +1,43 @@
+body { margin: 16px; background: #111827; color: #e5e7eb; font: 14px/1.4 system-ui, sans-serif; }
+h1 { font-size: 15px; margin: 10px 0 8px; }
+.kareler { display: flex; gap: 10px; flex-wrap: wrap; }
+.kare { width: 130px; height: 90px; background: #9bd3f2; position: relative; overflow: hidden; }
+.kare .nb, .kare .bird { position: absolute; left: 5px; top: 4px; transform: scale(4); transform-origin: 0 0; }
+.kare i { position: absolute; bottom: 2px; left: 4px; font-size: 11px; color: #0f172a; font-style: normal; }
+.izgara { display: grid; grid-template-columns: repeat(2, 660px); gap: 16px; }
+.pano b { display: block; font-size: 13px; }
+.gok { position: relative; width: 220px; height: 110px; overflow: hidden; transform: scale(3); transform-origin: 0 0; margin-bottom: 222px; }
+.gunduz .gok { background: linear-gradient(#7cc8f0, #cdeefd); }
+.gece .gok { background: linear-gradient(#070d24, #1b2550); }
+.tel { position: absolute; left: 0; right: 0; top: 101px; height: 1px; background: #1f2937; }
+.gece .tel { background: #475569; }
+
+/* eski (styles.css'ten, animasyonsuz) */
+.bird { position: absolute; width: 30px; height: 18px; }
+.bird svg { display: block; overflow: visible; }
+.gece .bird { opacity: .45; }
+.gece .bird path, .gece .bird polygon { fill: #475569 !important; }
+
+/* yeni: 9 karelik şerit, kırpıcı kutu içinde kayar (yalnız transform) */
+.nb { position: absolute; width: 30px; height: 18px; overflow: hidden; display: block; }
+.nb-s { display: block; width: 270px; height: 18px; }
+.nb-s svg { display: block; }
+.tek .nb-s { transform: translateX(var(--f)); }
+.ucus .nb-s { animation: kusCirp 3.6s linear var(--d, 0s) infinite; }
+.suzul .nb-s { transform: translateX(-180px); }
+.tunek .nb-s { transform: translateX(-210px); animation: kusTunek 5s linear infinite; }
+.tunek.k2 .nb-s { animation-delay: -2.3s; }
+/* İki çırpma döngüsü + süzülme; her kare çift durakla tutulur (steps yok -> kompozitörde) */
+@keyframes kusCirp {
+  0%, 5.5% { transform: translateX(0); } 5.6%, 11.1% { transform: translateX(-30px); } 11.2%, 16.6% { transform: translateX(-60px); }
+  16.7%, 22.2% { transform: translateX(-90px); } 22.3%, 27.7% { transform: translateX(-120px); } 27.8%, 33.3% { transform: translateX(-150px); }
+  33.4%, 38.8% { transform: translateX(0); } 38.9%, 44.4% { transform: translateX(-30px); } 44.5%, 50% { transform: translateX(-60px); }
+  50.1%, 55.5% { transform: translateX(-90px); } 55.6%, 61.1% { transform: translateX(-120px); } 61.2%, 66.6% { transform: translateX(-150px); }
+  66.7%, 100% { transform: translateX(-180px); }
+}
+@keyframes kusTunek { 0%, 84.9% { transform: translateX(-210px); } 85%, 92% { transform: translateX(-240px); } 92.1%, 100% { transform: translateX(-210px); } }
+.nb .bk { fill: #1e2a4a; } .nb .bh { fill: #3d5c9e; } .nb .bb { fill: #efe6cf; } .nb .bt { fill: #c2410c; }
+.nb .be { fill: #f8fafc; } .nb .bg { fill: #f59e0b; } .nb .bw { fill: #16213b; } .nb .bw2 { fill: #3a4a66; }
+.nb .bw3 { fill: #5b6f94; } .nb .bf { fill: #57534e; }
+.gece .nb .bk, .gece .nb .bw { fill: #0b1226; } .gece .nb .bw2 { fill: #1c2640; } .gece .nb .bh, .gece .nb .bw3 { fill: #2e3f63; }
+.gece .nb .bb { fill: #6b6a7a; } .gece .nb .bt { fill: #5b2a1a; } .gece .nb .be { fill: #94a3b8; } .gece .nb .bg { fill: #7c5a1a; }
