@@ -10,3 +10,9 @@ Node 22+, ek paket yok; başsız Chrome kullanır. Site `python -m http.server 8
 
 Önemli: başsız Chrome'da vsync yok; FPS sayısı göreli. Güvenilir ölçü ana iş parçacığı ms/sn.
 Sayfada rAF ile FPS saymak ana iş parçacığını uyandırıp ölçümü bozar.
+
+Ölçüm gürültüsü (2026-12-02): aynı kodda stil ms/sn turdan tura ±1-3 oynuyor, eski json ile kıyas yanıltır.
+Karşılaştırma: `git archive <önceki-commit> | tar -x -C <geçici>` → orada `python -m http.server 8001`;
+olc.mjs'i 8001 (önce) ve 8000 (sonra) için sırayla en az 2'şer tur çalıştır, ölçüm sırasında başka başsız Chrome açma.
+Örnek: `../bolum1c-kus/karsilastirma.md`. Kuş yakın çekimi: `../1c/kus-yakin.mjs` (animasyonu dondurur;
+negatif gecikmede currentTime eksiye düşer, araç süreyi ekleyerek sarar).
