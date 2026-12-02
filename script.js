@@ -530,27 +530,6 @@ setInterval(updateLiveClock, 1000);
   bottom.insertBefore(row, bottom.querySelector(".bridge"));
 })();
 
-/* Expand city skyline across the entire horizon on 2K, 4K and 8K displays */
-(() => {
-  const backdrop = $(".city-backdrop");
-  if (!backdrop) return;
-  const expandCity = () => {
-    const w = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0);
-    if (w > 2000 && backdrop.children.length <= 10) {
-      const originalBuildings = Array.from(backdrop.children);
-      const repeats = w > 5000 ? 3 : 1;
-      for (let r = 0; r < repeats; r++) {
-        originalBuildings.forEach(b => {
-          backdrop.appendChild(b.cloneNode(true));
-        });
-      }
-    }
-  };
-  expandCity();
-  window.addEventListener("resize", expandCity);
-  window.addEventListener("load", expandCity);
-})();
-
 /* Occasional planes crossing the sky, alternating direction */
 (() => {
   const sceneEl = $(".scene");
