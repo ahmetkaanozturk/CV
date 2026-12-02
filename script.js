@@ -1,18 +1,11 @@
 const $ = (selector) => document.querySelector(selector);
 
 // ==========================================================================
-// BÖLÜM 1c: PİKSEL-ART ÇİZİCİ (ağaçlar, araçlar, kuşlar)
-// Çizimler sayfa açılırken bir kez üretilir (tür/varyant başına önbellek);
-// her renk tonu tek <path>. Her karede JS çalışmaz: ağaç tepesi ve tekerlek
-// yalnız CSS transform ile hareket eder, gövde/gövde altı sabit kalır.
+// BÖLÜM 1c: PİKSEL-ART ÇİZİCİ (kuşlar; araçlar için yalnız ışık noktaları)
+// Kuş şeridi sayfa açılırken bir kez üretilir; her renk tonu tek <path>.
+// Kanat çırpma yalnız CSS transform ile (kompozitörde), her karede JS çalışmaz.
 // ==========================================================================
 const PXART = (() => {
-  const rngOf = (seed) => () => {
-    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
   // Piksel ızgarası: anahtar satır sıralı sayı -> sıralayınca yatay koşular birleşir
   const KEY = (x, y) => (y + 8) * 1024 + (x + 8);
   const grid = () => {
@@ -44,216 +37,15 @@ const PXART = (() => {
     };
     return g;
   };
-  const line = (g, x0, y0, x1, y1, k) => {
-    const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
-    for (let i = 0; i <= n; i++) {
-      const x = Math.round(x0 + (x1 - x0) * i / n), y = Math.round(y0 + (y1 - y0) * i / n);
-      for (let j = 0; j < k; j++) g.set(x + j, y, i < n * 0.4 ? "tk" : "tkd");
-    }
-  };
-
-  // ---------------- AĞAÇLAR ----------------
-  const blobs = (list) => (x, y) => list.some(([cx, cy, r]) => (x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r * r);
-  const PINE_TIERS = [[1, 19, 6], [9, 31, 10], [19, 45, 14], [31, 59, 17]];
-  const pineTier = (x, y) => {
-    let f = null;
-    PINE_TIERS.forEach(([t, b, hw]) => { if (y >= t && y <= b && Math.abs(x + 0.5 - 18) <= 1.2 + hw * (y - t) / (b - t)) f = (y - t) / (b - t); });
-    return f;
-  };
-  const TREES = {
-    oak: { W: 52, H: 70, CH: 48, tx: 23, tw: 6, ttop: 42, cut: 42, n: 46, r0: 3.2, r1: 5.8, lx: 25, ly: 20,
-      shape: blobs([[26, 20, 15], [13, 28, 10], [39, 27, 10], [19, 11, 9], [34, 10, 9], [26, 32, 11], [7, 33, 6], [45, 33, 6]]),
-      br: [[23, 47, 12, 31, 2], [28, 47, 39, 30, 2], [25, 47, 25, 24, 2], [26, 38, 33, 22, 1], [24, 36, 17, 21, 1]],
-      holes: [[15, 30, 2, 2], [33, 28, 2, 1], [22, 35, 1, 2], [29, 36, 2, 1], [10, 24, 1, 1], [40, 19, 1, 1]] },
-    autumn: { W: 46, H: 64, CH: 44, tx: 20, tw: 6, ttop: 38, cut: 38, n: 40, r0: 3, r1: 5.2, lx: 22, ly: 18,
-      shape: blobs([[23, 18, 13], [12, 25, 9], [34, 25, 9], [17, 10, 8], [30, 9, 8], [23, 29, 10], [6, 30, 5], [40, 30, 5]]),
-      br: [[20, 43, 11, 28, 2], [24, 43, 34, 27, 2], [22, 43, 22, 22, 2]],
-      holes: [[13, 27, 2, 1], [30, 26, 1, 2], [20, 32, 1, 1], [36, 18, 1, 1]] },
-    pine: { W: 36, H: 76, CH: 62, tx: 16, tw: 4, ttop: 56, cut: 59, n: 44, r0: 2.2, r1: 3.4, lx: 16, ly: 22,
-      shape: (x, y) => pineTier(x, y) != null,
-      tierF: (x, y) => { const f = pineTier(x, y); return f == null ? 0.5 : f; },
-      br: [[17, 61, 17, 12, 2]], holes: [] },
-    bush: { W: 44, H: 24, CH: 22, tw: 0, cut: 21, n: 26, r0: 2.8, r1: 4.6, lx: 20, ly: 8,
-      shape: blobs([[22, 14, 9], [11, 15, 8], [33, 15, 8], [16, 8, 6], [28, 8, 6], [5, 18, 4], [39, 18, 4]]),
-      br: [], holes: [] }
-  };
-
-  const crownOf = (P, seed) => {
-    const r = rngOf(seed), g = grid();
-    const cl = [];
-    for (let t = 0; cl.length < P.n && t < 4000; t++) {
-      const x = 1 + r() * (P.W - 2), y = 1 + r() * (P.cut - 3);
-      if (P.shape(Math.floor(x), Math.floor(y))) cl.push([x, y, P.r0 + r() * (P.r1 - P.r0)]);
-    }
-    cl.sort((a, b) => a[1] - b[1]); // alttaki kümeler önde
-    P.br.forEach((b) => line(g, ...b));
-    if (P.tw) {
-      const h = P.CH - P.ttop;
-      g.rect(P.tx, P.ttop, P.tw, h, "tk"); g.rect(P.tx, P.ttop, 1, h, "tkl"); g.rect(P.tx + P.tw - 2, P.ttop, 2, h, "tkd");
-    }
-    const leaf = new Map();
-    for (let y = 0; y <= P.cut; y++) for (let x = 0; x < P.W; x++) {
-      let o = null;
-      for (const k of cl) if ((x + 0.5 - k[0]) ** 2 + (y + 0.5 - k[1]) ** 2 <= k[2] * k[2]) o = k;
-      if (!o && !P.shape(x, y)) continue;
-      let v = 0.5 * (((P.lx - x) * 0.35 + (P.ly - y) * 0.6) / 16 - Math.max(0, y - P.cut * 0.7) / 14) + (r() - 0.5) * 0.22;
-      if (P.tierF) v -= 0.7 * P.tierF(x, y) - 0.25;
-      if (o) {
-        const dx = x + 0.5 - o[0], dy = y + 0.5 - o[1];
-        v += 0.65 * (-(dx * 0.55 + dy * 0.85) / o[2]);
-        if (Math.hypot(dx, dy) > o[2] - 1.1 && (dy > 0.3 || dx > 0.8)) v -= 0.75; // küme alt-sağ kenarı
-      } else v -= 0.35;
-      leaf.set(KEY(x, y), v > 0.58 ? "tc3" : v > 0.08 ? "tc2" : v > -0.42 ? "tc1" : "tc4");
-    }
-    P.holes.forEach(([x, y, w, h]) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) leaf.delete(KEY(x + i, y + j)); });
-    leaf.forEach((c, k) => g.set((k % 1024) - 8, Math.floor(k / 1024) - 8, c));
-    for (let i = 0; i < 14; i++) {
-      const x = Math.floor(P.W * 0.15 + r() * P.W * 0.6), y = 2 + Math.floor(r() * P.cut * 0.5);
-      if (g.get(x, y) === "tc2") g.set(x, y, "tc3");
-    }
-    return g.path(["tkd", "tk", "tkl", "tc4", "tc1", "tc2", "tc3"]);
-  };
-
-  const trunkOf = (P) => {
-    const g = grid(), H = P.H, cx = Math.floor(P.W / 2), sw = Math.round(P.W * 0.55), sx = cx - Math.floor(sw / 2);
-    g.rect(sx, H - 2, sw, 1, "gs"); g.rect(sx + 3, H - 3, sw - 6, 1, "gs"); g.rect(sx + 3, H - 1, sw - 6, 1, "gs");
-    g.rect(cx - Math.floor(sw / 4), H - 2, Math.floor(sw / 2), 1, "gs2");
-    if (P.tw) {
-      const x0 = P.tx, w = P.tw;
-      g.rect(x0, P.ttop + 2, w, H - P.ttop - 5, "tk");
-      g.rect(x0 - 1, H - 8, w + 2, 6, "tk"); g.rect(x0 - 3, H - 4, w + 6, 2, "tk");
-      g.set(x0 - 4, H - 3, "tkd"); g.set(x0 + w + 3, H - 3, "tkd");
-      for (let y = P.ttop + 2; y < H - 2; y++) {
-        g.set(x0, y, y > H - 9 ? "tk" : "tkl"); g.set(x0 + w - 1, y, "tkd");
-        if (w > 4 && y % 5 !== 2) g.set(x0 + w - 2, y, "tkd");
-      }
-      for (let y = P.ttop + 4; y < H - 4; y += 3) g.set(x0 + 1 + ((y * 7) % Math.max(1, w - 3)), y, "tkd"); // kabuk çizgileri
-      if (w >= 6) { const ky = P.ttop + 10; g.rect(x0 + 2, ky, 2, 2, "tkd"); g.set(x0 + 2, ky - 1, "tkl"); g.set(x0 + 1, ky + 1, "tkl"); } // budak
-      g.set(x0 - 1, H - 8, "tkl"); g.set(x0 - 2, H - 4, "tkl");
-    }
-    [[-8, 2], [-7, 1], [7, 2], [8, 1], [-5, 1]].forEach(([dx, h]) => g.rect(cx + dx, H - 2 - h, 1, h, "tc2"));
-    return g.path(["gs", "gs2", "tk", "tkl", "tkd", "tc2"]);
-  };
-
-  const treeCache = {};
-  const tree = (type, w, h, variant) => {
-    if (!TREES[type]) type = "oak";
-    const P = TREES[type];
-    const v = Math.abs(variant | 0) % 2;
-    const key = type + v;
-    if (!treeCache[key]) treeCache[key] = { crown: crownOf(P, 7 + v * 31 + type.length * 101), trunk: trunkOf(P) };
-    const c = treeCache[key];
-    return '<svg class="tr-trunk" viewBox="0 0 ' + P.W + " " + P.H + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" shape-rendering="crispEdges">' + c.trunk + "</svg>" +
-      // Tepe bir HTML kabında: <svg> öğesindeki transform animasyonu kompozitöre gidemiyor
-      '<span class="tr-crown" style="width:' + w.toFixed(1) + "px;height:" + (h * P.CH / P.H).toFixed(1) + 'px"><svg viewBox="0 0 ' + P.W + " " + P.CH + '" width="100%" height="100%" preserveAspectRatio="none" shape-rendering="crispEdges">' + c.crown + "</svg></span>";
-  };
-
-  // ---------------- ARAÇLAR ----------------
-  // Tekerlek: 3 karelik şerit; 5 kollu jant kare başına 24° döner -> 72° = dikişsiz döngü
-  let wheelSvg = null;
-  const wheel = (cx, cy) => {
-    if (!wheelSvg) {
-      const g = grid();
-      for (let f = 0; f < 3; f++) for (let j = 0; j < 12; j++) for (let i = 0; i < 12; i++) {
-        const dx = i + 0.5 - 6, dy = j + 0.5 - 6, d = Math.hypot(dx, dy);
-        if (d > 5.5) continue;
-        const a = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
-        let c;
-        if (d > 4.4) c = (Math.floor(((a - f * 24 + 720) % 360) / 36) % 2) ? "wt2" : "wt";
-        else if (d > 3.5) c = "wr2";
-        else if (d > 1.3) {
-          let best = 360;
-          for (let k = 0; k < 5; k++) { const e = Math.abs(a - (k * 72 + f * 24) % 360); best = Math.min(best, e, 360 - e); }
-          c = best < 16 ? "wr" : "wh2";
-        } else c = "wc";
-        g.set(f * 12 + i, j, c);
-      }
-      wheelSvg = '<svg viewBox="0 0 36 12" width="36" height="12" shape-rendering="crispEdges">' + g.path(["wt", "wt2", "wr2", "wr", "wh2", "wc"]) + "</svg>";
-    }
-    return '<span class="c-wheel" style="left:' + (cx - 6) + "px;top:" + (cy - 6) + 'px"><span class="c-strip">' + wheelSvg + "</span></span>";
-  };
-
-  const span = (y, a, b) => { const r = []; for (let x = a; x <= b; x++) r.push([x, y]); return r; };
-  const rowsOf = (list) => list.flatMap(([y, a, b]) => span(y, a, b));
-  const fill = (ys, f) => { const r = []; ys.forEach((y) => { const [a, b] = f(y); r.push([y, a, b]); }); return r; };
-  const R = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
-
-  const CARS = {
-    // 0: sedan
-    0: () => ({ W: 72, H: 28, wheels: [[17, 22], [56, 22]], hl: 14, tl: 14,
-      body: [...fill(R(6, 11), (y) => [23 - (y - 6), 44 + Math.round((y - 6) * 1.4)]), [12, 9, 60], [13, 5, 66], ...fill(R(14, 21), () => [3, 69]), [22, 5, 67], [10, 52, 53], [11, 52, 53]],
-      win: [...fill(R(7, 11), (y) => [23 - (y - 6) + 1, 31]), ...fill(R(7, 11), (y) => [34, 44 + Math.round((y - 6) * 1.4) - 1])],
-      glare: [[27, 7], [26, 8], [25, 9], [28, 7], [47, 8], [48, 9], [46, 8]],
-      hi: [6, 12], hi2: [16], sh: [19, 20], sh2: [21, 22], seams: [[33, 7, 20], [50, 13, 20]],
-      ex: [[39, 8, 2, 2, "kdr"], [38, 10, 4, 2, "kdr"], [29, 14, 2, 1, "khd"], [46, 14, 2, 1, "khd"], [66, 14, 3, 2, "khl"], [68, 16, 1, 1, "kind"], [3, 17, 1, 1, "kind"],
-        [3, 14, 2, 3, "ktl"], [65, 19, 5, 2, "kbp"], [3, 19, 4, 2, "kbp"], [65, 20, 5, 1, "kbpd"], [3, 20, 4, 1, "kbpd"], [0, 21, 3, 1, "kex"]] }),
-    // 1: spor kupe (alçak, rüzgârlık)
-    1: () => ({ W: 72, H: 28, wheels: [[17, 22], [56, 22]], hl: 14, tl: 15,
-      body: [[9, 31, 45], [10, 27, 48], [11, 23, 51], [12, 18, 55], [13, 6, 64], [14, 4, 68], ...fill(R(15, 21), () => [3, 69]), [22, 5, 67], [10, 2, 9], [11, 4, 4], [11, 8, 8], [12, 4, 4], [12, 8, 8]],
-      win: [[10, 28, 37], [11, 24, 37], [12, 19, 37], [10, 40, 47], [11, 40, 50], [12, 40, 54]],
-      glare: [[30, 10], [29, 11], [25, 12], [44, 10], [45, 11], [46, 12]],
-      hi: [9, 13, 10], hi2: [16], sh: [19, 20], sh2: [21, 22], seams: [[38, 10, 20]],
-      ex: [[42, 10, 2, 1, "kdr"], [41, 11, 4, 2, "kdr"], [33, 15, 2, 1, "khd"], [42, 18, 6, 1, "kln"], [64, 14, 4, 1, "khl"], [68, 16, 1, 1, "kind"], [3, 15, 3, 1, "ktl"],
-        [65, 20, 5, 1, "kbpd"], [3, 20, 4, 1, "kbpd"], [0, 21, 3, 1, "kex"]] }),
-    // 2: SUV (yüksek, tavan bagajı)
-    2: () => ({ W: 72, H: 28, wheels: [[16, 22], [57, 22]], hl: 13, tl: 12,
-      body: [[4, 17, 49], [5, 16, 50], ...fill(R(6, 10), (y) => [15, 50 + (y - 5)]), [11, 5, 64], [12, 4, 68], ...fill(R(13, 21), () => [3, 69]), [22, 4, 68], [9, 57, 58], [10, 57, 58]],
-      win: [...fill(R(6, 9), () => [17, 26]), ...fill(R(6, 9), () => [29, 38]), ...fill(R(6, 9), (y) => [41, 50 + (y - 5) - 1])],
-      glare: [[19, 6], [18, 7], [31, 6], [30, 7], [44, 6], [43, 7]],
-      hi: [4, 11], hi2: [15], sh: [19, 20], sh2: [21, 22], seams: [[27, 11, 20], [39, 11, 20]],
-      ex: [[18, 2, 28, 1, "kbpd"], [19, 3, 1, 1, "kbpd"], [44, 3, 1, 1, "kbpd"], [45, 7, 2, 2, "kdr"], [44, 9, 4, 1, "kdr"], [23, 13, 2, 1, "khd"], [35, 13, 2, 1, "khd"],
-        [65, 13, 4, 2, "khl"], [66, 16, 4, 2, "kbpd"], [68, 15, 1, 1, "kind"], [3, 12, 2, 4, "ktl"], [64, 19, 6, 2, "kbp"], [2, 19, 5, 2, "kbp"], [0, 21, 2, 1, "kex"]] }),
-    // 3: hiper araba (kama, koyu kanopi, neon alt ışık)
-    3: () => ({ W: 72, H: 28, wheels: [[17, 22], [56, 22]], hl: 15, tl: 15,
-      body: [[10, 33, 46], [11, 29, 50], [12, 25, 54], [13, 20, 59], [14, 6, 66], [15, 4, 69], ...fill(R(16, 21), () => [3, 69]), [22, 5, 67], [11, 2, 9], [12, 5, 5]],
-      win: [[11, 30, 49], [12, 26, 53], [13, 22, 57]], tint: true,
-      glare: [[34, 11], [33, 12], [46, 11]],
-      hi: [10, 14, 11], hi2: [17], sh: [19, 20], sh2: [21, 22], seams: [],
-      ex: [[40, 17, 10, 2, "kav"], [63, 15, 5, 1, "khl"], [68, 17, 1, 1, "kind"], [3, 15, 6, 1, "ktl"], [10, 23, 52, 1, "kneon"], [0, 21, 3, 1, "kex"]] }),
-    // 4: şehir otobüsü (108x34)
-    4: () => ({ W: 108, H: 34, wheels: [[22, 28], [88, 28]], hl: 21, tl: 20,
-      body: [[2, 4, 103], ...fill(R(3, 27), () => [2, 105]), [28, 3, 104]],
-      win: [...[6, 18, 30, 42, 54].flatMap((x) => fill(R(7, 14), () => [x, x + 9])), ...fill(R(7, 26), () => [70, 77]), ...fill(R(5, 18), () => [96, 104])],
-      glare: [[8, 7], [7, 8], [20, 7], [19, 8], [32, 7], [44, 7], [56, 7], [98, 6], [97, 7]],
-      hi: [2], hi2: [5], sh: [24, 25], sh2: [26, 27, 28], seams: [],
-      ex: [[2, 18, 104, 1, "kln"], [73, 7, 2, 20, "kln"], [80, 3, 14, 2, "ksign"], [9, 11, 2, 2, "kdr"], [8, 13, 4, 2, "kdr"], [33, 11, 2, 2, "kdr"], [32, 13, 4, 2, "kdr"],
-        [57, 10, 2, 2, "kdr"], [56, 12, 4, 3, "kdr"], [99, 10, 2, 2, "kdr"], [98, 12, 4, 2, "kdr"], [103, 21, 2, 3, "khl"], [104, 24, 1, 1, "kind"], [2, 20, 2, 4, "ktl"],
-        [101, 26, 5, 2, "kbp"], [2, 26, 4, 2, "kbp"], [106, 8, 1, 3, "ko"], [0, 27, 3, 1, "kex"]] })
-  };
-
-  const carCache = {};
+  // ---------------- ARAÇ IŞIKLARI ----------------
+  // Araç gövdesi img/sahne görseli (sahne-piksel.css); burada yalnız far/stop noktaları.
+  // [genişlik, far yüksekliği, stop yüksekliği]
+  const CAR_LIGHTS = { 0: [72, 14, 14], 1: [72, 14, 15], 2: [72, 13, 12], 3: [72, 15, 15], 4: [108, 21, 20] };
   const car = (kind) => {
-    if (carCache[kind]) return carCache[kind];
-    const S = CARS[kind] ? CARS[kind]() : CARS[0]();
-    const g = grid(), body = new Set();
-    rowsOf(S.body).forEach(([x, y]) => body.add(KEY(x, y)));
-    // Tekerlek yuvaları
-    S.wheels.forEach(([cx, cy]) => {
-      for (let y = cy - 7; y <= cy + 1; y++) for (let x = cx - 8; x <= cx + 8; x++) if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= 6.1 * 6.1) body.delete(KEY(x, y));
-    });
-    const has = (x, y) => body.has(KEY(x, y));
-    body.forEach((k) => {
-      const x = (k % 1024) - 8, y = Math.floor(k / 1024) - 8;
-      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { if (!has(x + dx, y + dy)) g.set(x + dx, y + dy, "ko"); });
-    });
-    body.forEach((k) => g.set((k % 1024) - 8, Math.floor(k / 1024) - 8, "kb"));
-    S.wheels.forEach(([cx, cy]) => {
-      for (let y = cy - 6; y <= cy; y++) for (let x = cx - 6; x <= cx + 6; x++) if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= 5.6 * 5.6 && !has(x, y)) g.set(x, y, "kav");
-    });
-    const onBody = (x, y) => { const c = g.get(x, y); return c === "kb" || c === "khi" || c === "khi2" || c === "ksh" || c === "ksh2"; };
-    const band = (ys, c) => ys.forEach((y) => { for (let x = 0; x < S.W; x++) if (g.get(x, y) === "kb") g.set(x, y, c); });
-    band(S.hi, "khi"); band(S.hi2, "khi2"); band(S.sh, "ksh"); band(S.sh2, "ksh2");
-    rowsOf(S.win).forEach(([x, y]) => g.set(x, y, S.tint ? "kwt" : "kw"));
-    S.glare.forEach(([x, y]) => { const c = g.get(x, y); if (c === "kw" || c === "kwt") g.set(x, y, "kg"); });
-    S.seams.forEach(([x, a, b]) => { for (let y = a; y <= b; y++) if (onBody(x, y)) g.set(x, y, "kln"); });
-    S.ex.forEach(([x, y, w, h, c]) => g.rect(x, y, w, h, c));
-    const svg = '<svg class="car-body" viewBox="0 0 ' + S.W + " " + S.H + '" width="' + S.W + '" height="' + S.H + '" shape-rendering="crispEdges">' +
-      g.path(["kav", "ko", "kb", "khi", "khi2", "ksh", "ksh2", "kln", "khd", "kw", "kwt", "kg", "kdr", "khl", "kind", "ktl", "kbp", "kbpd", "kex", "kneon", "ksign"]) + "</svg>";
-    carCache[kind] = svg + S.wheels.map(([cx, cy]) => wheel(cx, cy)).join("") +
-      '<span class="c-beam" style="left:' + (S.W - 3) + "px;top:" + (S.hl - 2) + 'px" aria-hidden="true"></span>' +
-      '<span class="c-pool" style="left:' + (S.W + 4) + 'px" aria-hidden="true"></span>' +
-      '<span class="c-tail" style="top:' + (S.tl - 3) + 'px" aria-hidden="true"></span>';
-    return carCache[kind];
+    const [W, hl, tl] = CAR_LIGHTS[kind] || CAR_LIGHTS[0];
+    return '<span class="c-beam" style="left:' + (W - 3) + "px;top:" + (hl - 2) + 'px" aria-hidden="true"></span>' +
+      '<span class="c-pool" style="left:' + (W + 4) + 'px" aria-hidden="true"></span>' +
+      '<span class="c-tail" style="top:' + (tl - 3) + 'px" aria-hidden="true"></span>';
   };
 
   // ---------------- KUŞ (kırlangıç) ----------------
@@ -319,7 +111,7 @@ const PXART = (() => {
     return birdCache;
   };
 
-  return { tree, car, bird };
+  return { car, bird };
 })();
 
 const scene = $(".scene");
@@ -431,19 +223,13 @@ const getPhase = (minutes) => {
 };
 
 let currentPhase = null;
-let phaseFadeTimer = null;
-// Faz değişince renkler bir anda değil, kısa bir geçişle değişsin;
+// Faz değişince renkler bir anda değil, kısa bir geçişle değişsin.
 // akşam pencere ışıkları teker teker yansın.
 const onPhaseChange = (prev, next, source) => {
   const root = document.documentElement;
   root.classList.add("phase-fade");
   clearTimeout(phaseFadeTimer);
   phaseFadeTimer = setTimeout(() => root.classList.remove("phase-fade"), 1700);
-  const dark = (p) => p === "night" || p === "dusk";
-  if (window.__winRollout) {
-    if (dark(next) && !dark(prev)) window.__winRollout(true, source === "live" ? 9000 : 3500);
-    else if (!dark(next)) window.__winRollout(false);
-  }
 };
 let lastTop = "", lastBottom = "", lastGround = "", lastStarsOpacity = "";
 
@@ -576,121 +362,13 @@ setInterval(updateLiveClock, 1000);
   // Skyline: 2.5D Multi-layer Depth (Distant Skyline + Foreground Modern Plazas)
   const backdrop = $(".city-backdrop");
 
-  // Uzak binalar da öndekiler gibi: cephe rengi + gerçek piksel pencere ızgarası.
-  // Pencere dokusu her bina için bir kez küçük bir SVG karosu olarak üretilir
-  // (gündüz / akşam / gece); DOM ve animasyon eklemez.
-  const DIST_PAL = [
-    ["#8a4838", "#4a2219"], ["#8a7e6e", "#4a4033"], ["#3c5678", "#1c2c40"],
-    ["#2f6f6a", "#18403d"], ["#5a6577", "#2e3542"], ["#9a6a4a", "#553823"],
-    ["#4f6b5a", "#28392e"], ["#6b5a7a", "#382e42"]
-  ];
-  const svgUrl = (s) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
-  const distTile = (cols, rows, cw, ch, frame, paint) => {
-    let r = "";
-    for (let y = 0; y < rows; y++) {
-      for (let x = 0; x < cols; x++) {
-        const px = x * cw + 2, py = y * ch + 2;
-        r += `<rect x="${px}" y="${py}" width="${cw - 4}" height="${ch - 5}" fill="${frame}"/>`;
-        r += paint(px + 1, py + 1, cw - 6, ch - 7);
-        if (x === 0) r += `<rect x="0" y="${y * ch + ch - 2}" width="${cols * cw}" height="1" fill="rgba(0,0,0,0.22)"/>`;
-      }
-    }
-    return svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" width="${cols * cw}" height="${rows * ch}" shape-rendering="crispEdges">${r}</svg>`);
-  };
-  const rect = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
-  const styleDistTower = (tower, idx) => {
-    const [face, dark] = DIST_PAL[(idx * 5 + 3) % DIST_PAL.length];
-    const cw = 10 + (idx % 2), ch = 13 + (idx % 3 === 0 ? 1 : 0);
-    const cols = 4, rows = 5;
-    const day = distTile(cols, rows, cw, ch, "#16202b", (x, y, w, h) => {
-      const blind = Math.random() < 0.15;
-      return rect(x, y, w, h, "#8fc7dd") + rect(x, y, 2, 2, "#e6f7fd") + (blind ? rect(x, y, w, Math.ceil(h / 2), "#dfe6ee") : "");
-    });
-    const lit = (chance, dimC) => (x, y, w, h) => {
-      if (Math.random() < chance) {
-        const c = ["#ffd35a", "#ffd35a", "#8ce0f1", "#f59e0b"][Math.floor(Math.random() * 4)];
-        return rect(x, y, w, h, c) + rect(x, y, 2, 1, "#fff8e1");
-      }
-      return rect(x, y, w, h, dimC);
-    };
-    const dusk = distTile(cols, rows, cw, ch, "#121a26", lit(0.3, "#2b3952"));
-    const night = distTile(cols, rows, cw, ch, "#0a0f17", lit(0.42, "#141c28"));
-    tower.style.setProperty("--dt-c", face);
-    tower.style.setProperty("--dt-d", dark);
-    tower.style.setProperty("--dt-ts", `${cols * cw}px ${rows * ch}px`);
-    tower.style.setProperty("--dt-day", day);
-    tower.style.setProperty("--dt-dusk", dusk);
-    tower.style.setProperty("--dt-night", night);
-  };
-
   // 1. Distant Metropolitan Skyline (Arka plan derinlik katan atmosferik silüet)
   const distantSkyline = document.createElement("div");
   distantSkyline.className = "skyline-distant";
   distantSkyline.setAttribute("aria-hidden", "true");
-  const distantHeights = [68, 86, 62, 92, 75, 98, 65, 88, 80, 95, 72, 90, 64, 82, 74, 87];
-  distantHeights.forEach((h, idx) => {
-    const tower = document.createElement("div");
-    tower.className = "dist-tower dt-" + ((idx % 4) + 1);
-    tower.style.height = h + "%";
-    styleDistTower(tower, idx);
-    if (h > 78) {
-      const beacon = document.createElement("span");
-      beacon.className = "dist-beacon";
-      tower.appendChild(beacon);
-    }
-    distantSkyline.appendChild(tower);
-  });
   backdrop.prepend(distantSkyline);
 
-  // 2. Option 2: Retro 16-Bit Pixel Art Windows (Belirgin & Sıcak Kare Piksel Pencereler)
   const buildings = backdrop.querySelectorAll(".building");
-  const winCounts = {
-    p1: 28, p2: 36, p3: 45, p4: 32, p5: 24,
-    p6: 42, p7: 35, p8: 28, p9: 30, p10: 36
-  };
-
-  buildings.forEach((b, bIdx) => {
-    const facade = b.querySelector(".facade");
-    if (!facade) return;
-    facade.innerHTML = "";
-
-    const key = [...b.classList].find(c => winCounts[c]) || "p1";
-    const count = winCounts[key] || 30;
-
-    for (let i = 0; i < count; i++) {
-      const win = document.createElement("span");
-      win.className = "px-win";
-
-      // 16-bit curtains/blinds on ~25% of windows
-      if ((i * 7 + bIdx) % 7 === 0) {
-        win.classList.add("blind-l");
-      } else if ((i * 5 + bIdx) % 8 === 0) {
-        win.classList.add("blind-top");
-      }
-
-      // Protruding Window AC units on ~15% of windows in brick & classic towers
-      if ((b.classList.contains("p1") || b.classList.contains("p4") || b.classList.contains("p8") || b.classList.contains("p9")) && (i % 6 === 2)) {
-        const ac = document.createElement("span");
-        ac.className = "window-ac";
-        win.appendChild(ac);
-      }
-
-      // Cozy 16-bit night lighting palette:
-      // ~45% cozy golden, ~20% cool cyan, ~10% amber, ~25% dark/sleeping room
-      const rand = (i * 11 + bIdx * 3) % 10;
-      if (rand === 0 || rand === 2 || rand === 5 || rand === 7) {
-        win.classList.add("lit-gold");
-      } else if (rand === 1 || rand === 6) {
-        win.classList.add("lit-cyan");
-      } else if (rand === 8) {
-        win.classList.add("lit-amber");
-      } else {
-        win.classList.add("is-dark");
-      }
-
-      facade.appendChild(win);
-    }
-  });
 
   const track = document.createElement("div");
   track.className = "city-track";
@@ -701,55 +379,6 @@ setInterval(updateLiveClock, 1000);
   [...buildings].forEach((b) => set.appendChild(b));
   track.append(set);
   backdrop.appendChild(track);
-
-  // 3. Living City Pixel Window Toggle (Gece ve alacakaranlıkta yaşayan oda ışığı hissi)
-  let cachedWins = null;
-  setInterval(() => {
-    if (document.hidden) return; // Tab in background optimization
-    const isDark = document.documentElement.classList.contains("phase-night") ||
-                   document.documentElement.classList.contains("phase-dusk");
-    if (!isDark) return;
-    if (!cachedWins || !cachedWins.length) {
-      cachedWins = backdrop.querySelectorAll(".px-win");
-    }
-    if (!cachedWins.length) return;
-    const target = cachedWins[Math.floor(Math.random() * cachedWins.length)];
-    if (target.classList.contains("is-dark")) {
-      target.classList.remove("is-dark");
-      target.classList.add(Math.random() > 0.35 ? "lit-gold" : "lit-cyan");
-    } else {
-      target.classList.remove("lit-gold", "lit-cyan", "lit-amber");
-      target.classList.add("is-dark");
-    }
-  }, 5500);
-
-  // Akşam olunca pencereler rastgele sırayla teker teker yansın.
-  // Yanık pencereler önce "win-off" ile sönük başlar, sonra küçük gruplar halinde açılır.
-  let rolloutTimer = null;
-  const stopRollout = () => {
-    if (rolloutTimer) clearInterval(rolloutTimer);
-    rolloutTimer = null;
-    backdrop.querySelectorAll(".px-win.win-off").forEach((w) => w.classList.remove("win-off"));
-  };
-  window.__winRollout = (on, totalMs) => {
-    stopRollout();
-    if (!on) return;
-    const lit = [...backdrop.querySelectorAll(".px-win:not(.is-dark)")];
-    for (let i = lit.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [lit[i], lit[j]] = [lit[j], lit[i]];
-    }
-    lit.forEach((w) => w.classList.add("win-off"));
-    const tick = 90;
-    const perTick = Math.max(1, Math.ceil(lit.length / (totalMs / tick)));
-    let k = 0;
-    rolloutTimer = setInterval(() => {
-      // Düzensiz aralık: her adımda 0..2*perTick pencere
-      const n = Math.round(Math.random() * 2 * perTick);
-      for (let m = 0; m < n && k < lit.length; m++) lit[k++].classList.remove("win-off");
-      if (k >= lit.length) { clearInterval(rolloutTimer); rolloutTimer = null; }
-    }, tick);
-  };
 
   // Traffic: top lane drives right, bottom lane drives left
   const bottom = $(".scene-bottom");
@@ -846,8 +475,6 @@ setInterval(updateLiveClock, 1000);
   const wire = document.querySelector(".railway-catenary");
   perch(wire, "tel", "calc(24% + 16px)", "-2px", 29, -6);
   perch(wire, "tel k2", "calc(48% + 18px)", "-2px", 35, -21);
-  perch(document.querySelector(".city-backdrop .building.p1 .roof-water-tower"), "cati", "-7px", "-15px", 31, -12); // su deposu üstü
-  perch(document.querySelector(".city-backdrop .building.p8 .roof-hvac"), "cati k2", "0px", "-15px", 38, -2);      // klima kutusu (p8 mobilde de görünür)
 
   // 2. Savrulan yapraklar artık tek bir <canvas> üzerinde çiziliyor (initSceneFx).
   //    Renk paleti oradan da kullanılsın diye paylaşılıyor.
@@ -872,9 +499,8 @@ setInterval(updateLiveClock, 1000);
   const row = document.createElement("div");
   row.className = "tree-row";
 
-  // Bölüm 1c: ağaçlar PXART.tree ile çizilir (tepe sallanır, gövde ve gölge sabit)
+  // Bölüm 1c: ağaç görselleri sahne-piksel.css'te (img/sahne); burada yalnız yerleşim ve rüzgâr
   let x = -30, n = 0;
-  const kindCount = { bush: 0, pine: 0, autumn: 0, oak: 0 }; // varyantlar tür içinde sırayla
   const maxTreeX = Math.min(Math.max((window.innerWidth || 1920) + 350, 2400), 8200);
 
   while (x < maxTreeX) {
@@ -894,23 +520,6 @@ setInterval(updateLiveClock, 1000);
     // Ortak rüzgâr (initWind): çam sert, çalı alçak ve az eğilir; esinti soldan sağa dalga gibi geçer
     el.style.setProperty("--wn", isBush ? "windLeanBush" : isPine ? "windLeanPine" : "windLeanTree");
     el.style.setProperty("--wl", `${(Math.max(0, x) / 900).toFixed(2)}s`);
-
-    let treeW;
-    if (isBush) {
-      treeW = 44 * s;
-      el.innerHTML = PXART.tree("bush", treeW, 24 * s, kindCount.bush++);
-    } else if (isPine) {
-      treeW = 36 * s;
-      el.innerHTML = PXART.tree("pine", treeW, 76 * s, kindCount.pine++);
-    } else if (isAutumn) {
-      treeW = 46 * s;
-      el.innerHTML = PXART.tree("autumn", treeW, 64 * s, kindCount.autumn++);
-    } else {
-      treeW = 52 * s;
-      el.innerHTML = PXART.tree("oak", treeW, 70 * s, kindCount.oak++);
-    }
-
-    // Yerdeki gölge artık gövde SVG'sinde (sabit, piksel)
 
     x += isBush ? 28 + Math.random() * 22 : isPine ? 32 + Math.random() * 26 : isAutumn ? 36 + Math.random() * 26 : 38 + Math.random() * 28;
 
@@ -945,94 +554,12 @@ setInterval(updateLiveClock, 1000);
 /* Occasional planes crossing the sky, alternating direction */
 (() => {
   const sceneEl = $(".scene");
-  const svg = `<svg viewBox="0 0 92 32" width="92" height="32" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-  <!-- 1. FAR / UPPER SWEPT WING -->
-  <polygon class="pw" points="40,12 32,2 40,2 50,12" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
-  <!-- Winglet Far -->
-  <line x1="32" y1="2" x2="31" y2="0.5" stroke="#ef4444" stroke-width="1.2"/>
-  <!-- Far Wingtip Red Nav Light & Strobe -->
-  <circle cx="31.5" cy="1" r="1.4" class="nav-red" fill="#ef4444"/>
-  <circle cx="31.5" cy="1" r="1.6" class="strobe-white" fill="#ffffff"/>
-
-  <!-- 2. FAR TURBOFAN JET ENGINE (Üst / Arka Motor) -->
-  <g class="engine-far">
-    <rect x="43" y="6.5" width="12" height="5" rx="1.8" fill="#94a3b8" stroke="#334155" stroke-width="0.9"/>
-    <!-- Cowl Chrome Intake Lip & Turbine Core -->
-    <ellipse cx="54.5" cy="9" rx="1.2" ry="2.3" fill="#cbd5e1" stroke="#334155" stroke-width="0.6"/>
-    <circle cx="53.8" cy="9" r="1" fill="#0f172a"/>
-    <rect x="41.5" y="7.5" width="2" height="3" fill="#334155"/> <!-- Exhaust Nozzle -->
-  </g>
-
-  <!-- 3. MAIN FUSELAGE (3D Şekillendirilmiş Gövde) -->
-  <!-- Aerodynamic Fuselage Base Shell -->
-  <path class="pb" d="M8 12q0-2 4-2h60q12 0 18 5-4 5-18 5H12q-4 0-4-2z" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
-  <!-- 3D Roofline Highlight (Silindirik Işık Vurgusu) -->
-  <path d="M12 11h58q10 0 16 4" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.9"/>
-  <!-- Lower Belly Shadow (Alt Gövde Gölgesi) -->
-  <path d="M12 19h58q10 0 16-4" fill="none" stroke="#64748b" stroke-width="1" opacity="0.6"/>
-
-  <!-- Radar Dome Seam (Burun Konisi Radom Çizgisi) -->
-  <path d="M85 13.5q2 1.5 0 3" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
-
-  <!-- 4. AIRLINE TAIL FIN & LIVERY GRAPHIC (Kuyruk Dikmesi & Havayolu Logosu) -->
-  <polygon class="pw" points="8,11 3,2 12,2 21,11" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
-  <!-- Tail Livery Stripe (Kırmızı / Lacivert Havayolu Çizgisi) -->
-  <polygon points="6,3.5 11,3.5 17,10 12,10" fill="#e11d48"/>
-  <!-- Tail Top White Beacon / Strobe -->
-  <circle cx="4" cy="2" r="1.3" class="strobe-white" fill="#ffffff"/>
-
-  <!-- 5. MULTI-PANEL COCKPIT WINDSHIELD (Açılı Pilot Kokpit Camı) -->
-  <polygon points="78,12 84,14 82,16 76,14" fill="#0f172a"/>
-  <polygon points="79,12.6 83.2,14 81.5,15.4 77.2,14" fill="#38bdf8" class="cockpit-glass"/>
-  <line x1="80.2" y1="13" x2="79.2" y2="15" stroke="#0f172a" stroke-width="0.8"/> <!-- Cam Direği -->
-
-  <!-- 6. CABIN WINDOWS (Yolcu Pencereleri) -->
-  <g class="pk">
-    <rect x="18" y="13" width="2.5" height="3" rx="0.8"/>
-    <rect x="24" y="13" width="2.5" height="3" rx="0.8"/>
-    <rect x="30" y="13" width="2.5" height="3" rx="0.8"/>
-    <rect x="36" y="13" width="2.5" height="3" rx="0.8"/>
-    <rect x="42" y="13" width="2.5" height="3" rx="0.8"/>
-    <rect x="48" y="13" width="2.5" height="3" rx="0.8"/>
-    <rect x="54" y="13" width="2.5" height="3" rx="0.8"/>
-    <rect x="60" y="13" width="2.5" height="3" rx="0.8"/>
-    <rect x="66" y="13" width="2.5" height="3" rx="0.8"/>
-  </g>
-
-  <!-- 7. MAIN SWEPT WING (Ön / Ana Kanat) -->
-  <polygon class="pw" points="40,16 56,16 44,30 28,30" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>
-  <!-- Wing Upper Highlight Line -->
-  <line x1="41" y1="16.8" x2="55" y2="16.8" stroke="#ffffff" stroke-width="0.8" opacity="0.8"/>
-  <!-- Winglet Main -->
-  <line x1="28" y1="30" x2="27" y2="28" stroke="#e11d48" stroke-width="1.4"/>
-  <!-- Green Nav Light & Strobe (Sağ Kanat Ucu Havacılık Işığı) -->
-  <circle cx="27" cy="29" r="1.5" class="nav-green" fill="#22c55e"/>
-  <circle cx="27" cy="29" r="1.6" class="strobe-white" fill="#ffffff"/>
-
-  <!-- 8. NEAR TURBOFAN JET ENGINE (Ön / Ana Jet Motoru) -->
-  <g class="engine-near">
-    <!-- Engine Pylon Connection -->
-    <rect x="42" y="19" width="4" height="3" fill="#64748b"/>
-    <!-- Nacelle Cowling -->
-    <rect x="38" y="21" width="15" height="6.5" rx="2.5" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
-    <line x1="40" y1="22" x2="50" y2="22" stroke="#ffffff" stroke-width="0.8" opacity="0.8"/>
-    <!-- Intake Cowl Lip (Gümüş Krom Halka) & Spinner -->
-    <ellipse cx="52.5" cy="24.2" rx="1.5" ry="3" fill="#94a3b8" stroke="#334155" stroke-width="0.7"/>
-    <circle cx="51.5" cy="24.2" r="1.2" fill="#0f172a"/>
-    <rect x="36.5" y="22" width="2.5" height="4.5" fill="#334155"/> <!-- Exhaust Nozzle -->
-  </g>
-
-  <!-- 9. ANTI-COLLISION RED BEACON LIGHTS (Gövde Üstü & Altı Kırmızı Flaşör) -->
-  <circle cx="48" cy="10" r="1.6" class="beacon-red" fill="#ef4444"/>
-  <circle cx="48" cy="20" r="1.6" class="beacon-red" fill="#ef4444"/>
-</svg>`;
-
   let dirRight = true;
   const fly = () => {
     if (!sceneEl) return;
     const plane = document.createElement("div");
     plane.className = "plane";
-    plane.innerHTML = `<div class="pf"><span class="trail trail-top"></span><span class="trail trail-bottom"></span>${svg}</div>`;
+    plane.innerHTML = `<div class="pf"><span class="trail trail-top"></span><span class="trail trail-bottom"></span></div>`;
     const top = 65 + Math.random() * 155; // Altitude range: high clear sky above buildings
     plane.style.top = `${top}px`;
     const frame = plane.querySelector(".pf");
@@ -1241,63 +768,6 @@ setInterval(updateLiveClock, 1000);
 
 
 // ==========================================================================
-// TRENİN GÖLDEKİ YANSIMASI (CSS ile senkron)
-// Eskiden her karede çalışan bir JS döngüsü trenin konumunu hesaplıyordu.
-// Artık yansıma trenle AYNI CSS animasyonunu (railRun) kullanıyor: gölün sol
-// kenarı kadar geri kaydırılıyor ve göl kenarında kırpılıyor. JS yalnızca
-// evre değişince / yeniden boyutlanınca iki animasyonun başlangıcını eşitler.
-// ==========================================================================
-(function initTrainPondReflectionSync() {
-  const train = document.querySelector(".rail-train");
-  const follower = document.querySelector(".pond-train-reflection-follower");
-  if (!train || !follower) return;
-
-  const setPondOffset = () => {
-    const trainBox = train.offsetParent;
-    const pondBox = follower.offsetParent;
-    if (!trainBox || !pondBox) return; // yansıma gizliyken (gündüz) ölçülemez
-    const dx = pondBox.getBoundingClientRect().left - trainBox.getBoundingClientRect().left;
-    follower.style.setProperty("--pond-x", dx.toFixed(1) + "px");
-  };
-  const railAnim = (el) => (el.getAnimations ? el.getAnimations().find((a) => a.animationName === "railRun") : null);
-  // Not: startTime/updateTiming ile WAAPI üzerinden eşitlemek animasyonu ana iş
-  // parçacığına düşürüyordu (ölçüldü). Bunun yerine trenin o anki ilerlemesi
-  // negatif animation-delay olarak verilip animasyon bir kez yeniden başlatılır;
-  // böylece yansıma kompozitörde kalır.
-  const sync = () => {
-    const ta = railAnim(train);
-    if (!ta || !railAnim(follower)) return;
-    const dur = ta.effect.getComputedTiming().duration;
-    // +16 ms: yeni animasyon bir sonraki karede başladığı için bir karelik payı telafi eder
-    const elapsed = (((ta.currentTime || 0) + 16) % dur + dur) % dur;
-    follower.style.animationDuration = dur + "ms";
-    follower.style.animationDelay = -elapsed.toFixed(0) + "ms";
-    follower.style.animationName = "none";
-    void follower.offsetWidth;
-    follower.style.animationName = "";
-    // Azaltılmış harekette tren yavaşlatılmışsa yansıma da aynı hızda koşsun
-    const fa = railAnim(follower);
-    if (fa && fa.playbackRate !== ta.playbackRate) fa.playbackRate = ta.playbackRate;
-  };
-  let refreshTimer = null;
-  const refresh = () => {
-    clearTimeout(refreshTimer);
-    refreshTimer = setTimeout(() => requestAnimationFrame(() => { setPondOffset(); sync(); }), 120);
-  };
-
-  let lastPhase = "";
-  const phaseOf = () => (document.documentElement.className.match(/phase-\w+/) || [""])[0];
-  new MutationObserver(() => {
-    const p = phaseOf();
-    if (p !== lastPhase) { lastPhase = p; refresh(); }
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  window.addEventListener("resize", refresh, { passive: true });
-  lastPhase = phaseOf();
-  refresh();
-})();
-
-
-// ==========================================================================
 // GECE / GÜNDÜZ RENK TONLAMASI (kapsayıcı `filter` yerine)
 // Eskiden .tree-row, kuğular, fıskiye, sincap alanı ve kediler gece/akşam
 // `filter: brightness() saturate() sepia()` ile karartılıyordu. Filtreli bir
@@ -1326,10 +796,8 @@ setInterval(updateLiveClock, 1000);
   // styles.css'teki eski filtrelerin birebir karşılığı
   const RULES = [
     { sel: ".tree-row", ph: { night: [["brightness", 0.55], ["saturate", 0.85]], dusk: [["brightness", 0.82], ["sepia", 0.2]], dawn: [["brightness", 0.92]] } },
-    { sel: ".pond-swimmer svg, .grass-squirrel svg", ph: { night: [["brightness", 0.72]], dusk: [["brightness", 0.88], ["sepia", 0.15]] } },
     { sel: ".hakkimda-cat svg", ph: { night: [["brightness", 0.78]], dusk: [["brightness", 0.9], ["sepia", 0.12]] } },
-    { sel: ".squirrel-habitat", ph: { night: [["brightness", 0.72], ["saturate", 0.85]], dusk: [["brightness", 0.88], ["sepia", 0.18]] } },
-    { sel: ".pond-fountain svg", ph: { night: [["brightness", 0.72], ["saturate", 0.9]], dusk: [["brightness", 0.88], ["sepia", 0.12]] } }
+    { sel: ".squirrel-habitat", ph: { night: [["brightness", 0.72], ["saturate", 0.85]], dusk: [["brightness", 0.88], ["sepia", 0.18]] } }
   ];
   const SVG_PROPS = ["fill", "stroke", "stop-color", "flood-color"];
   const HTML_PROPS = ["background-color", "background-image", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "box-shadow", "color"];
@@ -1716,19 +1184,14 @@ setInterval(updateLiveClock, 1000);
     return s + "100%{rotate:" + deg(curve[0]) + "}}";
   };
   const style = document.createElement("style");
-  style.textContent = kf("windLeanBush", 1.6) + kf("windLeanPine", 2.6) + kf("windLeanTree", 3.2) + kf("windLeanReed", 14);
+  style.textContent = kf("windLeanBush", 1.6) + kf("windLeanPine", 2.6) + kf("windLeanTree", 3.2);
   document.head.appendChild(style);
-
-  // Sazların gecikmesi de konumlarına göre (ağaçlarınki ağaç satırı kurulurken verildi)
-  document.querySelectorAll(".water-reeds").forEach((r) => {
-    r.style.setProperty("--wl", (Math.max(0, r.getBoundingClientRect().left) / 900).toFixed(2) + "s");
-  });
 
   // Yaprak motoruna eğri + saat eşlemesi: CSS animasyonunun o anki zamanı okunur (yazılmaz)
   let probe = null;
   const sync = () => {
     if (!probe || !probe.effect) {
-      const tree = document.querySelector(".tree-row .tr-crown") || document.querySelector(".tree-row .tree");
+      const tree = document.querySelector(".tree-row .tree");
       probe = tree && tree.getAnimations ? tree.getAnimations().find((a) => /^windLean/.test(a.animationName || "")) : null;
     }
     if (!probe || probe.currentTime == null) return;
