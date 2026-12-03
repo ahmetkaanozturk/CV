@@ -8,33 +8,24 @@
 }
 :root{--ink:#111827;--cream:#fff9e9;--blue:#8ed8ef;--purple:#7658d7;--yellow:#ffd35a;--orange:#f27d4b;--green:#7ebc89;--line:#d7cdaa;--pixel:4px;color-scheme:light dark}
 html.phase-night, body.phase-night { color-scheme: dark; }
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Space Mono",monospace}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.scene{min-height:780px;position:relative;overflow:hidden;background:linear-gradient(var(--sky-top,#7ccce5),var(--sky-bottom,#b9eced) 65%,var(--sky-ground,#f8d997));transition:background .6s}.sky{height:100%;position:absolute;inset:0;pointer-events:none}.sun-moon{position:absolute;top:94px;right:14%;width:82px;height:82px;border-radius:50%;background:#fff2ac;box-shadow:0 0 0 10px #fff2ac44}.cloud{position:absolute;width:100px;height:22px;background:#f7ffff;border-radius:20px;opacity:.8}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:44px;height:44px;left:17px;bottom:0}.cloud:after{width:58px;height:58px;right:10px;bottom:0}.cloud-one{top:150px;left:10%;transform:scale(.75)}.cloud-two{top:245px;right:28%;transform:scale(.55);opacity:.5}.stars{display:none}.birds{position:absolute;top:185px;left:43%;font-weight:bold;color:#4a8ca2}.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:27px 28px;border-bottom:2px solid #ffffff55}.logo{font-family:"Press Start 2P";font-size:15px;color:#fff;text-shadow:3px 3px #456e86}.logo span:first-child{display:inline-grid;place-items:center;background:var(--ink);color:var(--yellow);padding:8px 5px;margin-right:8px;text-shadow:none}.accent{color:var(--yellow)}nav{display:flex;gap:29px;font-size:11px;font-weight:bold;color:#1e536b}nav a:hover{color:#fff}.top-actions{display:flex;gap:10px;align-items:center}.icon-button,.edit-button{border:2px solid var(--ink);background:#ffffff99;padding:10px 12px;font-size:11px;font-weight:bold}.icon-button{width:38px;height:38px;padding:0}.edit-button{background:var(--ink);color:var(--yellow)}.hero{position:relative;z-index:2;max-width:1180px;margin:0 auto;min-height:470px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:58px 28px 40px}.status{display:inline-flex;align-items:center;gap:9px;border:2px solid #4b8d9f;background:#dff8ed99;padding:8px 11px;font-size:9px;font-weight:bold;margin-bottom:24px}.status span{width:8px;height:8px;background:#47a75b;border-radius:50%;box-shadow:0 0 0 3px #47a75b44}.kicker,.section-label{font-size:10px;letter-spacing:1px;font-weight:bold;color:#3c7687}.hero h1{font:26px/1.35 "Press Start 2P";margin:0;text-shadow:4px 4px #ffffff99}.hero h1 em,h2 em{font-style:normal;color:var(--purple)}.hero-role{font-weight:bold;font-size:15px;margin:25px 0 12px}.hero-intro{max-width:490px;line-height:1.7;font-size:12px}.hero-actions{display:flex;align-items:center;gap:21px;margin-top:28px}.pixel-button{border:0;padding:15px 17px;font-size:10px;font-weight:bold;box-shadow:4px 4px var(--ink)}.pixel-button:active{box-shadow:1px 1px var(--ink);transform:translate(3px,3px)}.primary{background:var(--yellow);color:var(--ink)}.pixel-button b{font-size:16px;margin-left:10px}.text-button{border:0;background:none;font-size:11px;font-weight:bold;padding:9px}.text-button:hover{color:var(--purple)}.hero-character{height:370px;position:relative}.avatar{position:absolute;left:43%;bottom:53px;width:78px;height:146px}.hair{position:absolute;z-index:2;width:75px;height:54px;background:var(--ink);top:0;left:2px;clip-path:polygon(0 15%,12% 15%,12% 0,28% 0,28% 13%,45% 13%,45% 0,62% 0,62% 14%,79% 14%,79% 3%,100% 3%,100% 77%,0 77%)}.face{position:absolute;top:36px;left:10px;width:59px;height:55px;background:#f5b67f;border:4px solid var(--ink)}.face i{position:absolute;width:6px;height:8px;background:var(--ink);top:19px}.face i:first-child{left:12px}.face i:nth-child(2){right:12px}.face b{position:absolute;height:4px;width:16px;background:var(--ink);left:18px;bottom:10px}.body{position:absolute;top:87px;left:1px;width:76px;height:67px;background:var(--purple);border:4px solid var(--ink)}.leg{position:absolute;top:150px;width:20px;height:35px;background:var(--ink)}.leg.left{left:12px}.leg.right{right:12px}.platform{position:absolute;bottom:40px;left:31%;width:190px;height:16px;background:var(--ink);box-shadow:12px 12px 0 -4px #6f9a9e}.speech{position:absolute;top:18px;right:2%;padding:13px 15px;background:#fff;border:3px solid var(--ink);font:13px "Press Start 2P";line-height:1.5;box-shadow:5px 5px #3c7687}.speech:after{content:"";position:absolute;bottom:-13px;left:20px;border-width:12px 10px 0 0;border-style:solid;border-color:var(--ink) transparent transparent transparent}.speech small{font:8px "Space Mono"}.hero-sign{position:absolute;left:5%;bottom:83px;background:var(--orange);padding:12px 14px;border:3px solid var(--ink);font-size:9px;line-height:1.7;transform:rotate(-4deg)}.hero-sign strong{color:#fff}.city-backdrop{position:absolute;bottom:135px;left:0;right:0;height:235px;display:flex;align-items:end;justify-content:center;gap:8px;opacity:.9}.building{position:relative;background:#637e9b;width:90px;border:3px solid #31536e;display:flex;flex-wrap:wrap;align-content:flex-start;gap:9px;padding:12px}.building i{width:13px;height:18px;background:#d7ecce}.b1{height:150px}.b2{height:205px;background:#556b8e}.b3{height:178px;background:#9d6e85}.b4{height:120px}.b1 i:nth-child(3n),.b2 i:nth-child(2n){background:#f6c85c}.water-tower{width:80px;height:70px;border:4px solid #496a7e;border-radius:50%;position:absolute;right:11%;bottom:165px}.water-tower:after{content:"";position:absolute;left:15px;right:15px;bottom:-75px;height:75px;border-left:5px solid #496a7e;border-right:5px solid #496a7e}.scene-bottom{position:absolute;z-index:3;bottom:0;left:0;right:0;height:165px;background:#efca84;border-top:4px solid var(--ink)}.road{position:absolute;left:0;right:0;bottom:0;height:78px;background:#4c5765;border-top:4px solid var(--ink)}.road:after{content:"";position:absolute;left:0;right:0;top:36px;border-top:4px dashed #f8e5a4}.train{position:absolute;z-index:2;left:-250px;bottom:84px;width:245px;height:54px;background:var(--orange);border:4px solid var(--ink);animation:train 17s linear infinite}.train:after{content:"";position:absolute;bottom:-20px;left:20px;width:196px;border-top:12px double var(--ink)}.train-window{display:inline-block;width:33px;height:25px;background:#9be4ee;border:3px solid var(--ink);margin:10px 0 0 11px}.train b{float:right;margin:16px 10px 0 0;font-size:11px}.car{position:absolute;z-index:4;bottom:28px;width:72px;height:25px;background:var(--purple);border:3px solid var(--ink);animation:drive 11s linear infinite}.car:before{content:"";position:absolute;width:33px;height:16px;top:-15px;left:13px;background:inherit;border:3px solid var(--ink)}.car i{position:absolute;bottom:-10px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:3px solid #f8e5a4}.car i:first-child{left:7px}.car i:last-child{right:7px}.car-one{left:-100px}.car-two{right:-100px;background:var(--green);animation-delay:5s;animation-direction:reverse}.road-sign{position:absolute;z-index:2;left:10%;bottom:30px;background:var(--yellow);border:3px solid var(--ink);padding:11px 13px;font-size:8px;text-align:center;transform:rotate(-3deg)}.road-sign:after{content:"";position:absolute;height:30px;border-left:3px solid var(--ink);left:45%;bottom:-32px}.leaf-layer{position:absolute;inset:0;z-index:4;pointer-events:none;color:#d57452}.leaf-layer span{position:absolute;animation:leaf 9s linear infinite}.leaf-layer span:nth-child(1){left:12%;top:30%;animation-delay:-2s}.leaf-layer span:nth-child(2){left:29%;top:48%;animation-delay:-6s}.leaf-layer span:nth-child(3){left:71%;top:27%;animation-delay:-4s}.leaf-layer span:nth-child(4){left:82%;top:44%;animation-delay:-1s}.leaf-layer span:nth-child(5){left:52%;top:20%;animation-delay:-7s}.leaf-layer span:nth-child(6){left:91%;top:62%;animation-delay:-3s}@keyframes train{to{transform:translate3d(calc(100vw + 500px),0,0)}}@keyframes drive{to{transform:translate3d(calc(100vw + 220px),0,0)}}@keyframes leaf{0%{transform:translate3d(-40px,-20px,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(260px,430px,0) rotate(660deg);opacity:0}}
-.content-shell{max-width:1180px;margin:auto;padding:92px 28px 0}.section-title-row{display:flex;align-items:baseline;justify-content:space-between;margin:17px 0 34px}h2{font:20px "Press Start 2P";line-height:1.5;margin:0}.mini-note{font-size:9px;color:#8c7d65}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}.about-grid h2{font-size:25px}.about-grid p{max-width:450px;line-height:1.8;font-size:12px}.stats-card{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:20px 0}.stats-card div{display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line);padding-left:17px}.stats-card div:last-child{border:0}.stats-card strong{font:19px "Press Start 2P"}.stats-card span{font-size:8px;color:#826f53}.skill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:42px}.tag{padding:10px 12px;border:2px solid var(--ink);font-size:9px;font-weight:bold;background:#fffdf4}.timeline{border-top:3px solid var(--ink)}.timeline article{display:grid;grid-template-columns:210px 1fr;gap:25px;padding:25px 0;border-bottom:1px solid var(--line)}.year{font-size:11px;color:#806c4f}.year b{color:var(--purple)}h3{font-size:16px;margin:0 0 6px}.timeline h3 span{color:var(--orange)}.timeline p{font-size:10px;margin:0 0 16px;color:#806c4f}.timeline small{font-size:11px;line-height:1.7}.projects{padding-bottom:100px}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.project{min-height:255px;padding:22px;display:flex;flex-direction:column;border:3px solid var(--ink);box-shadow:6px 6px var(--ink)}.project>span{font-size:9px}.project h3{font:19px/1.4 "Press Start 2P";margin:45px 0 12px}.project p{font-size:10px;line-height:1.6}.project a{font-size:9px;font-weight:bold;margin-top:auto}.project-purple{background:#9077e8;color:#fff}.project-orange{background:var(--orange)}.project-green{background:var(--green)}.footer{background:var(--ink);color:#fff;padding:70px max(28px,calc((100% - 1124px)/2));display:grid;grid-template-columns:1fr 1fr;position:relative}.footer h2{margin-top:17px}.footer h2 em{color:var(--yellow)}.contact-links{display:flex;flex-direction:column;gap:18px;align-self:end;text-align:right;font-size:12px}.contact-links a:hover{color:var(--yellow)}.copyright{grid-column:1/-1;color:#9aa3b5;font-size:8px;margin:70px 0 0}.footer .section-label{color:#9aa3b5}dialog{border:3px solid var(--ink);padding:0;background:var(--cream);color:var(--ink);width:min(500px,calc(100% - 30px));box-shadow:10px 10px var(--purple)}dialog::backdrop{background:#183044aa;backdrop-filter:blur(3px)}#editorForm{padding:27px}.dialog-head{display:flex;justify-content:space-between;align-items:start;margin-bottom:25px}.dialog-head h2{font:16px "Press Start 2P";margin-top:12px}.close{border:0;background:none;font-size:26px}.editor label{font-size:10px}label{display:block;font-size:10px;font-weight:bold;margin:15px 0}input,textarea{display:block;width:100%;margin-top:7px;border:2px solid var(--ink);background:#fffdf4;padding:10px;font-size:11px;resize:vertical;outline:0}input:focus,textarea:focus{border-color:var(--purple)}.dialog-actions{display:flex;justify-content:flex-end;gap:15px;margin-top:25px}.save-note{font-size:9px;color:#8c7d65;text-align:right}@media(max-width:760px){.topbar{padding:18px 17px}.logo{font-size:10px}.logo span:first-child{padding:6px 4px}nav{display:none}.edit-button{font-size:9px;padding:8px}.hero{display:block;padding:48px 20px 0}.hero h1{font-size:20px}.hero-character{height:300px;margin-top:25px}.avatar{left:38%;bottom:42px}.platform{left:23%;bottom:28px}.hero-sign{left:0;bottom:65px}.speech{right:0}.city-backdrop{bottom:132px;transform:scale(.8);transform-origin:bottom}.building{width:70px}.about-grid,.footer{grid-template-columns:1fr;gap:30px}.about-grid h2{font-size:19px}.stats-card{margin-top:20px}.content-shell{padding:65px 20px 0}.timeline article{grid-template-columns:1fr;gap:10px}.project-grid{grid-template-columns:1fr}.contact-links{text-align:left;margin-top:20px}.copyright{margin-top:45px}.footer{padding:55px 20px}.footer h2{font-size:16px}.road-sign{left:3%;transform:scale(.8) rotate(-3deg)}}body.night .scene{background:linear-gradient(180deg,#030611 0%,#070c20 65%,#0c132c 100%)}body.night .sun-moon{background:#fff;box-shadow:0 0 0 8px #ffffff22}.night .cloud,.night .birds{display:none}.night .stars{display:block;position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:73px 67px;opacity:.7}.night .city-backdrop{opacity:.72}.night .building i{background:#ffd35a}.night .building i:nth-child(3n){background:#8ce0f1}.night .scene-bottom{background:#2d3d5a}.night .road{background:#202737}.night .road:after{border-color:#d8b865}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Space Mono",monospace}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.scene{min-height:780px;position:relative;overflow:hidden;background:linear-gradient(var(--sky-top,#7ccce5),var(--sky-bottom,#b9eced) 65%,var(--sky-ground,#f8d997));transition:background .6s}.sky{height:100%;position:absolute;inset:0;pointer-events:none}.cloud{position:absolute;width:100px;height:22px;background:#f7ffff;border-radius:20px;opacity:.8}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:44px;height:44px;left:17px;bottom:0}.cloud:after{width:58px;height:58px;right:10px;bottom:0}.cloud-one{top:150px;left:10%;transform:scale(.75)}.cloud-two{top:245px;right:28%;transform:scale(.55);opacity:.5}.stars{display:none}.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:27px 28px;border-bottom:2px solid #ffffff55}nav{display:flex;gap:29px;font-size:11px;font-weight:bold;color:#1e536b}nav a:hover{color:#fff}.top-actions{display:flex;gap:10px;align-items:center}.hero{position:relative;z-index:2;max-width:1180px;margin:0 auto;min-height:470px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:58px 28px 40px}.status{display:inline-flex;align-items:center;gap:9px;border:2px solid #4b8d9f;background:#dff8ed99;padding:8px 11px;font-size:9px;font-weight:bold;margin-bottom:24px}.status span{width:8px;height:8px;background:#47a75b;border-radius:50%;box-shadow:0 0 0 3px #47a75b44}.kicker{font-size:10px;letter-spacing:1px;font-weight:bold;color:#3c7687}.hero h1{font:26px/1.35 "Press Start 2P";margin:0;text-shadow:4px 4px #ffffff99}.hero h1 em,h2 em{font-style:normal;color:var(--purple)}.primary{background:var(--yellow);color:var(--ink)}.body{position:absolute;top:87px;left:1px;width:76px;height:67px;background:var(--purple);border:4px solid var(--ink)}.city-backdrop{position:absolute;bottom:135px;left:0;right:0;height:235px;display:flex;align-items:end;justify-content:center;gap:8px;opacity:.9}.building{position:relative;background:#637e9b;width:90px;border:3px solid #31536e;display:flex;flex-wrap:wrap;align-content:flex-start;gap:9px;padding:12px}.building i{width:13px;height:18px;background:#d7ecce}.b1{height:150px}.b2{height:205px;background:#556b8e}.b3{height:178px;background:#9d6e85}.b4{height:120px}.b1 i:nth-child(3n),.b2 i:nth-child(2n){background:#f6c85c}.scene-bottom{position:absolute;z-index:3;bottom:0;left:0;right:0;height:165px;background:#efca84;border-top:4px solid var(--ink)}.road{position:absolute;left:0;right:0;bottom:0;height:78px;background:#4c5765;border-top:4px solid var(--ink)}.road:after{content:"";position:absolute;left:0;right:0;top:36px;border-top:4px dashed #f8e5a4}.train{position:absolute;z-index:2;left:-250px;bottom:84px;width:245px;height:54px;background:var(--orange);border:4px solid var(--ink);animation:train 17s linear infinite}.train:after{content:"";position:absolute;bottom:-20px;left:20px;width:196px;border-top:12px double var(--ink)}.train b{float:right;margin:16px 10px 0 0;font-size:11px}.car{position:absolute;z-index:4;bottom:28px;width:72px;height:25px;background:var(--purple);border:3px solid var(--ink);animation:drive 11s linear infinite}.car:before{content:"";position:absolute;width:33px;height:16px;top:-15px;left:13px;background:inherit;border:3px solid var(--ink)}.car i{position:absolute;bottom:-10px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:3px solid #f8e5a4}.car i:first-child{left:7px}.car i:last-child{right:7px}@keyframes train{to{transform:translate3d(calc(100vw + 500px),0,0)}}@keyframes drive{to{transform:translate3d(calc(100vw + 220px),0,0)}}@keyframes leaf{0%{transform:translate3d(-40px,-20px,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(260px,430px,0) rotate(660deg);opacity:0}}h2{font:20px "Press Start 2P";line-height:1.5;margin:0}h3{font-size:16px;margin:0 0 6px}.projects{padding-bottom:100px}dialog{border:3px solid var(--ink);padding:0;background:var(--cream);color:var(--ink);width:min(500px,calc(100% - 30px));box-shadow:10px 10px var(--purple)}dialog::backdrop{background:#183044aa;backdrop-filter:blur(3px)}label{display:block;font-size:10px;font-weight:bold;margin:15px 0}input,textarea{display:block;width:100%;margin-top:7px;border:2px solid var(--ink);background:#fffdf4;padding:10px;font-size:11px;resize:vertical;outline:0}input:focus,textarea:focus{border-color:var(--purple)}@media(max-width:760px){.topbar{padding:18px 17px}nav{display:none}.hero{display:block;padding:48px 20px 0}.hero h1{font-size:20px}.city-backdrop{bottom:132px;transform:scale(.8);transform-origin:bottom}.building{width:70px}}body.night .scene{background:linear-gradient(180deg,#030611 0%,#070c20 65%,#0c132c 100%)}.night .cloud {display:none}.night .stars{display:block;position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:73px 67px;opacity:.7}.night .city-backdrop{opacity:.72}.night .building i{background:#ffd35a}.night .building i:nth-child(3n){background:#8ce0f1}.night .scene-bottom{background:#2d3d5a}.night .road{background:#202737}.night .road:after{border-color:#d8b865}
 /* Block-world clock and day-cycle controls */
 .scene{background:linear-gradient(var(--sky-top,#7ccce5),var(--sky-bottom,#b9eced) 65%,var(--sky-ground,#f8d997));transition:none!important}
 .phase-night .scene{background:linear-gradient(180deg,var(--sky-top,#030611) 0%,var(--sky-bottom,#070c20) 65%,var(--sky-ground,#0c132c) 100%)!important}
-.sun-moon{left:var(--sun-x,72%);right:auto;top:var(--sun-y,94px);background:var(--celestial,#fff2ac);box-shadow:0 0 0 10px color-mix(in srgb,var(--celestial,#fff2ac) 27%,transparent);transition:none!important}
 .stars{opacity:var(--stars-opacity,0);transition:opacity 1s}
-.top-actions{gap:14px}.live-clock{display:grid;grid-template-columns:auto auto;column-gap:7px;align-items:center;text-align:right;font-size:11px;color:#173d55}.live-clock strong{font-size:13px;letter-spacing:1px}.live-clock small{grid-column:2;font-size:7px;color:#376c7c}.clock-dot{width:7px;height:7px;background:#48b96a;border-radius:50%;box-shadow:0 0 0 3px #48b96a44}
-.world-console{position:absolute;right:5%;top:50px;width:260px;padding:14px;background:#27364e;color:#fff;border:4px solid #111827;box-shadow:7px 7px #111827;z-index:4}.console-top{display:flex;justify-content:space-between;font-size:9px;border-bottom:2px solid #637691;padding-bottom:10px;margin-bottom:13px}.console-top b{color:#ffd35a}.world-orbit{height:44px;position:relative;border-bottom:2px dashed #637691;margin-bottom:12px}.world-orbit:before{content:"";position:absolute;left:10px;right:10px;bottom:-1px;border-top:2px solid #85c6d4;border-radius:50% 50% 0 0}.world-orbit i,.world-orbit b{position:absolute;width:15px;height:15px;border-radius:50%;background:#ffd35a;left:calc(var(--orbit-progress,50%));bottom:13px;transform:translateX(-50%);box-shadow:0 0 0 4px #ffd35a33}.world-orbit b{width:9px;height:9px;background:#e8f3ff;box-shadow:none;left:calc(var(--orbit-progress,50%) + 18px);bottom:22px}.world-orbit span{position:absolute;left:50%;bottom:0;width:5px;height:5px;background:#8ed8ef}.world-console label{display:flex;justify-content:space-between;font-size:8px;color:#bed0df}.world-console output{color:#ffd35a;font-weight:bold}.world-console input{width:100%;margin:10px 0 8px;padding:0;border:0;accent-color:#ffd35a}.live-mode{border:1px solid #91b0c6;background:transparent;color:#fff;font-size:8px;padding:7px 9px}.live-mode:hover{background:#3e5777}.manual-mode .clock-dot{background:#ffd35a;box-shadow:0 0 0 3px #ffd35a44}.manual-mode .live-clock small{color:#ffd35a}
-.phase-night .cloud,.phase-night .birds{opacity:.15}.phase-night .city-backdrop{opacity:.78}.phase-night .building i{background:#ffd35a}.phase-night .building i:nth-child(3n){background:#8ce0f1}
+.top-actions{gap:14px}
+.phase-night .cloud {opacity:.15}.phase-night .city-backdrop{opacity:.78}.phase-night .building i{background:#ffd35a}.phase-night .building i:nth-child(3n){background:#8ce0f1}
 /* Wider pixel city: layered skyline, elevated railway and road traffic */
 .city-backdrop{justify-content:space-around;gap:0;padding:0 2%;align-items:end}
 .building{flex:0 0 8%;min-width:58px}
-.b5{height:105px;background:#7a6b91}.b6{height:137px;background:#4f718b}.b7{height:92px;background:#a47278}.b8{height:125px;background:#5b7892}
-.b5 i:nth-child(2n),.b7 i:nth-child(2n){background:#f6c85c}
 .bridge{position:absolute;z-index:1;left:0;right:0;bottom:72px;height:82px}
-.bridge-deck{position:absolute;left:-2%;right:-2%;bottom:34px;height:15px;background:#697789;border:4px solid var(--ink);box-shadow:0 8px 0 #3b4657}
-.bridge-deck:after{content:"";position:absolute;left:0;right:0;top:5px;border-top:3px dashed #d8c37b}
+
 .bridge i{position:absolute;bottom:0;width:20px;height:53px;background:#59697a;border:2px solid #0f172a}
 .bridge i:nth-of-type(1){left:18%}.bridge i:nth-of-type(2){left:38%}.bridge i:nth-of-type(3){right:38%}.bridge i:nth-of-type(4){right:14%}
 .train{bottom:87px;z-index:3}
 .road{z-index:2;height:78px;background:repeating-linear-gradient(0deg,#4c5765 0 20px,#566273 20px 22px);box-shadow:inset 0 4px #27313f}
 .road:after{top:36px}
-.car{z-index:5}.car-three{left:-130px;background:var(--yellow);animation:drive 14s linear infinite;animation-delay:-3s}
-.car-three:before{background:var(--yellow)}
-.car-two{animation-duration:13s}
-.road-sign{z-index:6}
+.car{z-index:5}
 
 /* Clean skyline rhythm and a livelier city loop */
 .topbar nav{margin-left:auto}
@@ -44,28 +35,14 @@ html.phase-night, body.phase-night { color-scheme: dark; }
 .building:after{content:"";position:absolute;top:-22px;left:18%;width:64%;height:10px;background:#31536e;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .building i{flex:0 0 13px;margin:0;width:13px;height:17px;animation:windowFlicker 5s steps(1,end) infinite}
 .building i:nth-child(2n){animation-delay:-2s}.building i:nth-child(3n){animation-delay:-4s}
-.b1{height:150px}.b2{height:205px}.b3{height:178px}.b4{height:120px}.b5{height:105px}.b6{height:137px}.b7{height:92px}.b8{height:125px}
-.b3:before{background:#754f6d}.b4:before,.b8:before{background:#456c87}.b5:before{background:#66577e}.b6:before{background:#3c607b}.b7:before{background:#875b64}
+.b1{height:150px}.b2{height:205px}.b3{height:178px}.b4{height:120px}
+.b3:before{background:#754f6d}.b4:before{background:#456c87}
 .scene-bottom:before{content:"";position:absolute;left:0;right:0;top:-19px;height:15px;background:repeating-linear-gradient(90deg,#668b7b 0 22px,transparent 22px 44px);opacity:.8}
 .road:before{content:"";position:absolute;left:-100%;right:0;top:13px;border-top:3px dotted #8793a2;animation:roadFlow 4s linear infinite}
-.road-sign{font-size:7px;min-width:104px;padding:10px 8px}
-.car-one{animation-duration:9s}.car-two{animation-duration:12s}.car-three{animation-duration:14s}
 .train{animation-duration:14s}
 @keyframes windowFlicker{0%,35%,100%{background:#d7ecce}38%,58%{background:#f6c85c}60%,82%{background:#d7ecce}85%{background:#8ce0f1}}
 @keyframes roadFlow{to{transform:translateX(100vw)}}
 /* Two-way road lanes and a second train arriving at the bridge. */
-.car-one,.car-three{bottom:47px}
-.car-two{bottom:14px;animation-direction:reverse}
-.car-one:after,.car-three:after{content:"";position:absolute;right:3px;top:5px;width:5px;height:5px;background:#fff2a8;box-shadow:0 0 5px #fff2a8}
-.car-two:after{content:"";position:absolute;left:3px;top:5px;width:5px;height:5px;background:#e97868;box-shadow:0 0 5px #e97868}
-.approach-track{position:absolute;z-index:1;left:0;bottom:126px;width:48%;height:12px;background:#697789;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewX(-18deg);transform-origin:left center}
-.approach-track:after{content:"";position:absolute;left:0;right:-8%;top:2px;border-top:3px dashed #d8c37b}
-.approach-train{position:absolute;z-index:4;left:-190px;bottom:121px;width:170px;height:38px;background:#e25d4e;border:4px solid var(--ink);animation:approachTrain 13s linear infinite;box-shadow:8px 8px 0 #33465e}
-.approach-train:before{content:"";position:absolute;right:-19px;top:9px;border-width:8px 0 8px 19px;border-style:solid;border-color:transparent transparent transparent var(--ink)}
-.approach-train:after{content:"";position:absolute;left:10px;bottom:-14px;width:145px;border-top:9px double var(--ink)}
-.approach-train span{display:inline-block;width:26px;height:18px;margin:7px 0 0 10px;background:#9be4ee;border:3px solid var(--ink)}
-.approach-train b{font-size:7px;margin-left:8px;color:#fff}
-@keyframes approachTrain{0%{transform:translateX(0)}65%{transform:translateX(62vw)}80%,100%{transform:translateX(95vw)}}
 /* Separate celestial bodies follow opposite, complete arcs. */
 .sun,.moon{position:absolute;z-index:1;left:4%;top:190px;width:82px;height:82px;border-radius:50%;transition:opacity 0.5s ease}
 .sun{
@@ -85,7 +62,6 @@ html.phase-night, body.phase-night { color-scheme: dark; }
 }
 .moon:before{width:13px;height:13px;left:18px;top:20px}
 .moon:after{width:8px;height:8px;right:18px;bottom:18px}
-.water-tower{display:none}
 
 /* ===== Living city: scrolling skyline, two-way traffic, birds, leaves, wind ===== */
 .city-backdrop{overflow:hidden;padding:0;display:block;gap:0}
@@ -110,11 +86,10 @@ html.phase-night, body.phase-night { color-scheme: dark; }
 /* Train on the bridge: warm windows at night, steady headlight */
 .train{animation-duration:15s}
 .train:before{content:"";position:absolute;right:-4px;top:16px;width:7px;height:9px;background:#fff2a8;box-shadow:0 0 6px #fff2a8}
-.phase-night .train-window,.phase-night .approach-train span,.phase-dusk .train-window{background:#ffd35a;box-shadow:0 0 6px #ffd35a}
 .phase-night .train:before{box-shadow:0 0 8px 2px #fff2a8,18px 0 18px rgba(255, 242, 168, 0.3)}
 
 /* Ambient life */
-.birds{display:none}
+
 .life-layer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .leaf{position:absolute;left:0;top:var(--y,200px);animation:leafBlow var(--dur,12s) linear var(--delay,0s) infinite}
 .leaf i{display:block;width:var(--s,9px);height:var(--s,9px);background:var(--c,#d57452);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:leafSway var(--sway,2.4s) ease-in-out infinite alternate,leafSpin var(--spin,3s) linear infinite}
@@ -144,38 +119,24 @@ html.phase-night, body.phase-night { color-scheme: dark; }
   from { transform: translate3d(-25vw, 0, 0) scale(var(--cs, 1)); }
   to   { transform: translate3d(115vw, 0, 0) scale(var(--cs, 1)); }
 }
-.leaf-layer{display:none}
-
 
 /* ===== Site-wide day / night theme ===== */
 body{transition:background .5s ease,color .5s ease}
-.content-shell,.footer{transition:background .5s ease,color .5s ease,border-color .5s ease}
 .phase-night{--cream:#0a0f1d;--ink:#e8ecf8;--line:#232e48}
 .phase-night{background:#0a0f1d;color:#e8ecf8}
-.phase-night .tag{background:#1d2740;color:#e8ecf8;border-color:#5b6b95}
-.phase-night .stats-card{border-color:#5b6b95}.phase-night .stats-card span,.phase-night .year,.phase-night .timeline p,.phase-night .mini-note{color:#9aa8cc}
-.phase-night .section-label{color:#8fb4d6}
 .phase-night h2 em,.phase-night .hero h1 em{color:#a28cff}
-.phase-night .timeline,.phase-night .project{border-color:#5b6b95}
-.phase-night .footer{background:#0b1020}
 .phase-night .hero h1{text-shadow:4px 4px #00000066;color:#fff}
-.phase-night .hero-intro,.phase-night .hero-role,.phase-night .kicker{color:#e8ecf8}
+.phase-night .kicker{color:#e8ecf8}
 .phase-night nav{color:#b9cbea}.phase-night nav a:hover{color:#ffd35a}
 .phase-night .status{background:#1d274066;border-color:#5b6b95;color:#e8ecf8}
-.phase-night .edit-button{background:#ffd35a;color:#111827}
-.phase-night .live-clock,.phase-night .live-clock small{color:#cfe0f5}
 .phase-night .topbar{border-color:#ffffff22}
 .phase-night dialog{background:#1a2338;color:#e8ecf8}.phase-night input,.phase-night textarea{background:#101728;color:#e8ecf8;border-color:#5b6b95}
 .phase-dusk{--cream:#2a2540;background:#2a2540;color:#f5ecf0}
-.phase-dusk .tag{background:#3a3356;color:#f5ecf0;border-color:#8d7fb0}
-.phase-dusk .footer{background:#1a1730}
-.phase-dusk .hero-intro,.phase-dusk .hero-role,.phase-dusk .kicker{color:#fff}
-.phase-dusk .stats-card span,.phase-dusk .year,.phase-dusk .timeline p,.phase-dusk .mini-note{color:#c9bcd9}
+.phase-dusk .kicker{color:#fff}
 .phase-dusk nav{color:#ffe3c2}
 .phase-dawn{--cream:#fdf1e4;background:#fdf1e4}
 
 .city-track{animation:none!important;transform:none!important}
-.approach-track,.approach-train{display:none!important}
 
 .city-track{width:100%}.city-track .city-set{flex:0 0 100%}.city-track .city-set:nth-child(2){display:none}
 
@@ -184,13 +145,11 @@ body{transition:background .5s ease,color .5s ease}
 .rail-train{position:absolute;z-index:3;left:0;bottom:129px;width:440px;height:60px;animation:railRun 18s linear infinite;will-change:transform}
 .rail-train svg{display:block;overflow:visible}
 @keyframes railRun{from{transform:translate3d(-920px,0,0)}to{transform:translate3d(calc(100vw + 160px),0,0)}}
-.t-win{fill:#8fd3e8}.t-lamp{fill:#fff2a8}
-.phase-night .t-win,.phase-dusk .t-win{fill:#ffd35a}
-.phase-dawn .t-win{fill:#cfe7ee}
+.t-lamp{fill:#fff2a8}
+
 .phase-night .rail-train svg{filter:none!important}
 .bridge{z-index:2}
-.bridge-deck{background:#6f7b8c;border-color:#1b2333;box-shadow:0 6px 0 #3b4657}
-.bridge-deck:after{border-top:3px solid #3b4657;top:4px}
+
 .bridge:before{display:none!important}
 
 /* Cars: separated lanes, same speed per lane and even spacing, so they never overlap */
@@ -199,17 +158,16 @@ body{transition:background .5s ease,color .5s ease}
 .veh.ltr{bottom:44px;animation:driveRight var(--dur,12s) linear var(--delay,0s) infinite}
 .veh.rtl{bottom:10px;animation:driveLeft var(--dur,12s) linear var(--delay,0s) infinite}
 .veh .cb{fill:var(--c,#7658d7);stroke:#1b2333;stroke-width:2}
-.veh .cw{fill:#a9dff0;stroke:#1b2333;stroke-width:1.5}
+
 .veh .wh { pointer-events: none; }
 .veh .hl{fill:#fff2a8}.veh .tl{fill:#e0453a}
-.phase-night .veh .cw,.phase-dusk .veh .cw{fill:#33445e}
 
 /* Buildings: clean roofline, tidy window grid, lights follow the time of day */
 .building{border:3px solid #2b3f57;box-shadow:inset 6px 0 #ffffff14,inset -6px 0 #00000014;padding:14px 10px;gap:9px}
 .building:before{content:"";position:absolute;top:-14px;left:-3px;right:-3px;height:11px;background:inherit;border:3px solid #2b3f57;filter:brightness(.88)}
 .building:after{content:"";position:absolute;top:-30px;left:55%;width:10px;height:14px;clip-path:none;background:#2b3f57;border:0;box-shadow:-24px 6px 0 #2b3f57}
-.b2:after,.b6:after{width:3px;height:24px;top:-38px;box-shadow:none}
-.b4:after,.b8:after{display:none}
+.b2:after{width:3px;height:24px;top:-38px;box-shadow:none}
+.b4:after{display:none}
 .building i{flex:0 0 12px;width:12px;height:16px;animation:none!important;background:#a9d3e6;border:2px solid #2b3f57;box-shadow:inset 3px 0 #ffffff55}
 .phase-night .building i{background:#1b2740;box-shadow:none}
 .phase-night .building i:nth-child(3n+1),.phase-night .building i:nth-child(5n){background:#ffd978;box-shadow:0 0 7px #ffd35a}
@@ -224,9 +182,7 @@ body{transition:background .5s ease,color .5s ease}
 .tree-row{position:absolute;left:0;right:0;bottom:185px;height:90px;z-index:1;pointer-events:none}
 .tree-row .tree{position:absolute;bottom:0;transform-origin:50% 100%;animation:treeSway var(--sw,5s) ease-in-out var(--sd,0s) infinite alternate}
 .tree svg{display:block;overflow:visible}
-.tree .tk{fill:#6b4a33}.tree .tc1{fill:#3f8f4f}.tree .tc2{fill:#58ad5f}.tree .tc3{fill:#7bc86f}.tree .tc4{fill:#2f7541}
-.tree.autumn .tc1{fill:#c0602f}.tree.autumn .tc2{fill:#dd8a38}.tree.autumn .tc3{fill:#efb449}.tree.autumn .tc4{fill:#9a4528}
-.tree.pine .tc1{fill:#2f7a4a}.tree.pine .tc2{fill:#3f9558}.tree.pine .tc3{fill:#58b06c}
+.tree .tk{fill:#6b4a33}
 .phase-night .tree, .phase-dusk .tree, .phase-dawn .tree { filter: none !important; }
 @keyframes treeSway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.6deg)}}
 
@@ -235,35 +191,22 @@ body{transition:background .5s ease,color .5s ease}
 .plane .pf{position:absolute;inset:0}
 .plane .trail{position:absolute;right:74px;top:12px;width:260px;height:3px;background:linear-gradient(270deg,#ffffffcc,#ffffff66 35%,transparent);border-radius:2px;filter:blur(.4px);animation:trailFade 1s linear infinite alternate;animation:none}
 .plane svg{position:absolute;right:0;top:0;display:block;overflow:visible}
-.plane .pb{fill:#f4f6fa;stroke:#4a5a70;stroke-width:1.5}.plane .pw{fill:#c9d2de;stroke:#4a5a70;stroke-width:1.5}.plane .pl{fill:#e0453a;animation:planeBlink 1.2s steps(2,end) infinite}
-.phase-night .plane .pb{fill:#aebbd4}.phase-night .plane .pw{fill:#8a98b4}.phase-night .plane .trail{background:linear-gradient(270deg,#cfd8f088,#cfd8f044 35%,transparent)}
+.plane .pb{fill:#f4f6fa;stroke:#4a5a70;stroke-width:1.5}
+.phase-night .plane .pb{fill:#aebbd4}.phase-night .plane .trail{background:linear-gradient(270deg,#cfd8f088,#cfd8f044 35%,transparent)}
 .phase-dusk .plane .trail{background:linear-gradient(270deg,#ffd9c0cc,#ffd9c066 35%,transparent)}
-@keyframes planeBlink{50%{opacity:.15}}
 
-.plane .pk rect{fill:#6f8bb0}.plane .pc{fill:#6f8bb0}.plane .pb{stroke-linejoin:round}
-.phase-night .plane .pk rect{fill:#ffd35a}
+.plane .pb{stroke-linejoin:round}
 
 .scene{min-height:max(780px,100vh)}.hero{align-items:start;padding-top:100px}
 body{background:#4c5765}
 .phase-night,.phase-dusk,.phase-dawn{background:#4c5765}
 
-
 /* About link top-left, larger; edit button lives inside the about dialog */
 .topbar nav{margin-left:0;margin-right:auto}
 .topbar nav a{display:inline-block;font:15px "Press Start 2P",monospace;color:#fff;background:#1b2333;padding:14px 18px;border:3px solid #1b2333;box-shadow:4px 4px #00000055;letter-spacing:1px}
 .topbar nav a:hover{background:#ffd35a;color:#1b2333}
-.about-box{padding:27px}.about-box p{font-size:15px;line-height:1.8;margin:0 0 6px;min-height:60px}
-#aboutDialog{width:min(560px,calc(100% - 30px))}
-#aboutDialog .edit-button{cursor:pointer}
-.phase-night #aboutDialog{background:#1a2338;color:#e8ecf8}
 @media(max-width:760px){.topbar nav{display:block}.topbar nav a{font-size:11px;padding:10px 12px}}
 /* City street sign */
-.road-sign{left:4%;bottom:112px;transform:none;min-width:250px;padding:14px 20px 12px;background:#14804a;color:#fff;border:4px solid #fff;outline:4px solid #14804a;border-radius:8px;box-shadow:0 6px 0 #00000055;font:400 12px/1.5 "Press Start 2P",monospace;letter-spacing:1px;text-transform:uppercase;text-shadow:2px 2px #0b4d2b;z-index:6}
-.road-sign b{display:block;font-size:19px;font-weight:900;letter-spacing:2px;margin-top:6px;-webkit-text-stroke:1px #fff;text-shadow:3px 3px #0b4d2b}
-.road-sign:before,.road-sign:after{content:"";position:absolute;bottom:-36px;width:9px;height:32px;background:linear-gradient(90deg,#9aa5b5,#d7dde6,#7b8798);border:0;left:auto;margin:0}
-.road-sign:before{left:34px}.road-sign:after{right:34px;left:auto;border-left:0}
-.phase-night .road-sign{box-shadow:0 0 18px #1fd17a66,0 6px 0 #00000055}
-@media(max-width:760px){.road-sign{min-width:190px;font-size:9px;transform:none;left:3%}.road-sign b{font-size:14px}}
 
 /* Mobile responsive enhancements */
 @media (max-width: 760px) {
@@ -293,58 +236,6 @@ body{background:#4c5765}
     font-size: 16px;
     line-height: 1.3;
   }
-  .world-console {
-    position: static;
-    margin: 4px 0 0;
-    width: 100%;
-    max-width: 250px;
-    padding: 8px 10px;
-    box-shadow: 3px 3px #111827;
-    border-width: 2px;
-    z-index: 5;
-  }
-  .console-top {
-    font-size: 8px;
-    padding-bottom: 6px;
-    margin-bottom: 6px;
-  }
-  .world-orbit {
-    height: 24px;
-    margin-bottom: 6px;
-  }
-  .world-orbit i, .world-orbit b {
-    width: 10px;
-    height: 10px;
-    bottom: 5px;
-  }
-  .world-orbit b {
-    width: 6px;
-    height: 6px;
-    bottom: 12px;
-  }
-  .world-console label {
-    font-size: 7px;
-  }
-  .world-console input {
-    margin: 4px 0 4px;
-  }
-  .live-mode {
-    font-size: 7px;
-    padding: 4px 6px;
-  }
-  .road-sign {
-    left: 2%;
-    bottom: 85px;
-    min-width: 140px;
-    padding: 8px 10px 6px;
-    font-size: 8px;
-  }
-  .road-sign b {
-    font-size: 11px;
-    margin-top: 3px;
-  }
-  .road-sign:before { left: 15px; }
-  .road-sign:after { right: 15px; }
 }
 
 /* ==========================================================================
@@ -358,7 +249,7 @@ body, button, input, textarea {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
-.kicker, .hero-role, .live-clock small, .world-console label, .road-sign, .status {
+.kicker,.status {
   font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
   letter-spacing: 0.3px;
   font-weight: 600;
@@ -420,10 +311,7 @@ body {
   bottom: clamp(60px, 10vh, 90px) !important;
   height: clamp(75px, 12vh, 105px) !important;
 }
-.bridge-deck {
-  bottom: clamp(30px, 5vh, 46px) !important;
-  height: clamp(14px, 2.2vh, 20px) !important;
-}
+
 .bridge i {
   height: clamp(48px, 8vh, 68px) !important;
   width: clamp(18px, 2vw, 28px) !important;
@@ -451,16 +339,6 @@ body {
 }
 
 /* Responsive City Street Sign */
-.road-sign {
-  bottom: clamp(75px, 13vh, 130px) !important;
-  left: clamp(2%, 3vw, 5%) !important;
-  padding: clamp(8px, 1.4vh, 14px) clamp(10px, 1.8vw, 20px) !important;
-  min-width: clamp(130px, 18vw, 260px) !important;
-  font-size: clamp(8px, 1vh, 11px) !important;
-}
-.road-sign b {
-  font-size: clamp(11px, 1.6vh, 18px) !important;
-}
 
 /* ==========================================================================
    MODERN PLAZA ARCHITECTURE
@@ -523,15 +401,17 @@ body {
   inset: 0 !important;
   pointer-events: none !important;
   z-index: 1 !important;
+  /* Eski brightness(.88) filtresi kaldırıldı; etkisi renklere işlendi (255 x 0.88 = 224) */
+  filter: none !important;
   background-image:
     repeating-linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.18) 0px,
-      rgba(255, 255, 255, 0.18) 7px,
+      rgba(224, 224, 224, 0.18) 0px,
+      rgba(224, 224, 224, 0.18) 7px,
       rgba(0, 0, 0, 0.35) 7px,
       rgba(0, 0, 0, 0.35) 9px,
-      rgba(255, 255, 255, 0.08) 9px,
-      rgba(255, 255, 255, 0.08) 16px,
+      rgba(224, 224, 224, 0.08) 9px,
+      rgba(224, 224, 224, 0.08) 16px,
       rgba(0, 0, 0, 0.35) 16px,
       rgba(0, 0, 0, 0.35) 18px
     ) !important;
@@ -552,11 +432,6 @@ body {
   z-index: 2 !important;
 }
 
-.entry {
-  margin-right: 8px !important;
-  border-right: 2px solid rgba(0, 0, 0, 0.5) !important;
-}
-
 /* Ön yüz ile yan yüz arasındaki keskin köşe arête vurgusu (Sharp 3D Corner Highlight) */
 .facade::after {
   content: "" !important;
@@ -572,14 +447,8 @@ body {
 }
 
 /* Çatı kornişi temiz gölge */
-.bldg-cornice {
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5) !important;
-}
 
 /* Yangın merdiveninin ön yüzün sağına oturması */
-.bldg-fire-escape.right-escape {
-  right: 12px !important;
-}
 
 /* Yan yüzey kaplaması için .building::after gizlenir (kare lekesi yapmaması için) */
 .building:after {
@@ -678,180 +547,14 @@ body {
 }
 
 /* Iconic 16-Bit Chunky Pixel Window */
-.px-win {
-  width: 100% !important;
-  max-width: 15px !important;
-  min-width: 10px !important;
-  height: clamp(10px, 1.4vh, 16px) !important;
-  background: #7ec4e0;
-  /* Crisp 16-bit dark pixel outline & windowsill */
-  border: 2px solid #141e2b !important;
-  border-radius: 1px !important;
-  box-sizing: border-box !important;
-  position: relative !important;
-  overflow: hidden !important;
-  box-shadow: inset 1px 1px 0 #d9f3fd, inset -1px -1px 0 #438da6, 0 1px 0 rgba(0, 0, 0, 0.3) !important;
-  image-rendering: pixelated !important;
-  transition: none !important;
-}
 
 /* 16-Bit Glass Glint (İki Tonlu Nostaljik Piksel Cam Parıltısı) */
-.px-win::before {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  width: 4px;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.4);
-}
 
 /* Cute Pixel Blind / Curtain Variants (Piksel Perde & Güneşlik Detayları) */
-.px-win.blind-l::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  bottom: 0;
-  background: #f8fafc;
-  border-right: 1px solid #1e293b;
-}
-.px-win.blind-top::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: #e2e8f0;
-  border-bottom: 1px solid #1e293b;
-}
 
 /* Plaza Roof Features */
-.roof-spire {
-  position: absolute;
-  top: -26px;
-  left: 50%;
-  width: 3px;
-  height: 26px;
-  background: #233446;
-  transform: translateX(-50%);
-  border-radius: 2px 2px 0 0;
-}
-.roof-spire:after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  background: #ff4747;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  box-shadow: 0 0 6px #ff4747;
-  animation: redBeacon 1.4s ease-in-out infinite alternate;
-}
-.roof-spire.tall {
-  top: -42px;
-  height: 42px;
-  width: 4px;
-}
-.roof-antenna {
-  position: absolute;
-  top: -28px;
-  left: 35%;
-  width: 2px;
-  height: 28px;
-  background: #233446;
-  box-shadow: 12px 6px 0 #233446;
-}
-.roof-antenna:after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -2px;
-  width: 6px;
-  height: 6px;
-  background: #ff4747;
-  border-radius: 50%;
-  box-shadow: 0 0 6px #ff4747, 12px 6px 6px #ff4747;
-  animation: redBeacon 1.4s ease-in-out infinite alternate;
-}
-@keyframes redBeacon {
-  from { opacity: 0.3; }
-  to { opacity: 1; }
-}
-.roof-helipad {
-  position: absolute;
-  top: -8px;
-  left: 15%;
-  right: 15%;
-  height: 8px;
-  background: #2a3d52;
-  border: 1px solid #1a2738;
-  border-bottom: 0;
-  border-radius: 3px 3px 0 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 6px;
-  font-family: sans-serif;
-  color: #ffd35a;
-  font-weight: 800;
-}
-.roof-stepped {
-  position: absolute;
-  top: -12px;
-  left: 18%;
-  right: 18%;
-  height: 12px;
-  background: #32475e;
-  border: 2px solid #1a2738;
-  border-bottom: 0;
-}
-.roof-stepped:after {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 22%;
-  right: 22%;
-  height: 10px;
-  background: #27384a;
-  border: 2px solid #1a2738;
-  border-bottom: 0;
-}
-.roof-deco {
-  position: absolute;
-  top: -14px;
-  left: 8%;
-  right: 8%;
-  height: 14px;
-  background: #3a5068;
-  border: 2px solid #1a2738;
-  border-bottom: 0;
-  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
-}
 
 /* Plaza Entrance Lobby */
-.entry {
-  height: clamp(10px, 1.8vh, 18px);
-  background: #192433;
-  border-top: 2px solid #334860;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-.entry:after {
-  content: "";
-  width: 40%;
-  height: 70%;
-  background: #ffd35a;
-  opacity: 0.85;
-  border-radius: 2px 2px 0 0;
-  box-shadow: 0 0 6px #ffd35a;
-}
 
 /* Plaza Night / Dusk lighting with Sharp 3D Edges and Preserved Textures */
 .phase-night .building {
@@ -873,56 +576,14 @@ body {
   box-shadow: none;
 }
 /* Night Mode: Retro 16-Bit Cozy Pixel Windows */
-.phase-night .px-win {
-  background: #111a29 !important;
-  border-color: #080f1a !important;
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.08), inset -1px -1px 0 #000000 !important;
-}
-.phase-night .px-win::before {
-  opacity: 0.25;
-}
 
 /* 1. Cozy Golden Glow (Sıcak Sarı Retro Piksel Işığı - SimCity / Streets of Rage stili) */
-.phase-night .px-win.lit-gold {
-  background: #ffd35a !important;
-  border-color: #78350f !important;
-  box-shadow: 0 0 4px rgba(255, 211, 90, 0.75), inset 1px 1px 0 #fffbeb, inset -1px -1px 0 #d97706 !important;
-}
-.phase-night .px-win.lit-gold::before {
-  background: #ffffff !important;
-  opacity: 1 !important;
-}
 
 /* 2. Cool Arcade / TV Screen Cyan (Retro Televizyon / Mavi Işık) */
-.phase-night .px-win.lit-cyan {
-  background: #8ce0f1 !important;
-  border-color: #0e7490 !important;
-  box-shadow: 0 0 4px rgba(140, 224, 241, 0.75), inset 1px 1px 0 #ecfeff, inset -1px -1px 0 #0891b2 !important;
-}
-.phase-night .px-win.lit-cyan::before {
-  background: #ffffff !important;
-  opacity: 1 !important;
-}
 
 /* 3. Cozy Amber Study Room (Sıcak Amber / Mum Işığı) */
-.phase-night .px-win.lit-amber {
-  background: #f97316 !important;
-  border-color: #9a3412 !important;
-  box-shadow: 0 0 4px rgba(249, 115, 22, 0.75), inset 1px 1px 0 #ffedd5, inset -1px -1px 0 #c2410c !important;
-}
 
 /* Dusk Mode 16-Bit Lighting */
-.phase-dusk .px-win {
-  background: #2b3952 !important;
-}
-.phase-dusk .px-win.lit-gold {
-  background: #ffd35a !important;
-  box-shadow: 0 0 6px 1px rgba(255, 211, 90, 0.7) !important;
-}
-.phase-dusk .px-win.lit-cyan {
-  background: #a5f3fc !important;
-  box-shadow: 0 0 6px 1px rgba(165, 243, 252, 0.7) !important;
-}
 
 .phase-dusk .building {
   border-top: 3.5px solid #0e0917 !important;
@@ -966,31 +627,6 @@ body {
     font-size: 15px;
     line-height: 1.25;
   }
-  .world-console {
-    position: static !important;
-    width: 100%;
-    max-width: 240px;
-    padding: 6px 8px;
-    box-shadow: 3px 3px #111827;
-    border-width: 2px;
-    margin: 2px 0 0 !important;
-  }
-  .world-orbit {
-    height: 18px;
-    margin-bottom: 4px;
-  }
-  .world-orbit i, .world-orbit b {
-    width: 8px;
-    height: 8px;
-    bottom: 3px;
-  }
-  .world-console input {
-    margin: 2px 0 3px;
-  }
-  .live-mode {
-    font-size: 6.5px;
-    padding: 3px 5px;
-  }
 
   /* Show only 5 plaza towers on mobile so they look majestic and properly spaced */
   .city-set {
@@ -1022,24 +658,7 @@ body {
   height: clamp(90px, 15vh, 130px) !important;
   z-index: 2;
 }
-.bridge-deck {
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  bottom: clamp(52px, 8.5vh, 76px) !important;
-  height: clamp(18px, 2.6vh, 24px) !important;
-  background: #505d6e !important;
-  border: 4px solid var(--ink) !important;
-  box-shadow: 0 8px 0 #283342 !important;
-}
-.bridge-deck:after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 4px;
-  border-top: 3px dashed #d8c37b;
-}
+
 .bridge i {
   position: absolute;
   bottom: 0;
@@ -1341,74 +960,14 @@ body {
 }
 
 /* Hide the old world-console completely */
-.world-console {
-  display: none !important;
-}
 
 /* ==========================================================================
    AUTHENTIC RAILWAY TRACKS (WOODEN TIES + STEEL RAILS)
    ========================================================================== */
-.bridge-deck {
-  background: #3c4856 !important;
-  border: 3px solid var(--ink) !important;
-  box-shadow: 0 6px 0 #1b2333 !important;
-}
-.bridge-deck:after {
-  display: none !important; /* Remove asphalt dashed line */
-}
 
 /* Wooden Crossties (Traversler) */
-.railway-ties {
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  bottom: clamp(66px, 10.8vh, 96px);
-  height: clamp(8px, 1.2vh, 12px);
-  background: repeating-linear-gradient(
-    90deg,
-    #533827 0px,
-    #533827 8px,
-    #3b2618 8px,
-    #3b2618 9px,
-    transparent 9px,
-    transparent 16px
-  );
-  box-shadow: 0 2px 3px rgba(0,0,0,0.4);
-  z-index: 2;
-  border-bottom: 2px solid #23160e;
-}
 
 /* Continuous Steel Rails (Çelik Raylar) */
-.railway-tracks {
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  bottom: clamp(69px, 11.2vh, 100px);
-  height: 5px;
-  z-index: 3;
-  pointer-events: none;
-}
-.rail.top-rail {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 2px;
-  background: #d4e0ee;
-  border-top: 1px solid #ffffff;
-  border-bottom: 1px solid #5a6b80;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.5);
-}
-.rail.bottom-rail {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: #b5c5d8;
-  border-top: 1px solid #eef5fc;
-  border-bottom: 1px solid #4a596c;
-}
 
 /* ==========================================================================
    LUSH GREENERY & ANIMATED WATER POND UNDER THE BRIDGE
@@ -1480,212 +1039,26 @@ body {
 /* ==========================================================================
    BANK FLORA CLUSTER (AĞAÇ İLE GÖL ARASINDAKİ ZENGİN KIR ÇİÇEKLERİ VE ÇAKILLAR)
    ========================================================================== */
-.bank-flora-cluster {
-  position: absolute;
-  bottom: 0;
-  left: clamp(24px, 3.5vw, 65px);
-  width: clamp(90px, 12vw, 180px);
-  height: clamp(24px, 3.5vh, 32px);
-  z-index: 2;
-  pointer-events: none;
-}
-.flora-flower {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-}
-.flora-flower .fl-petal {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  position: relative;
-}
-.flora-flower.f1 { left: 8px; bottom: 8px; }
-.flora-flower.f1 .fl-petal { background: #ffffff; box-shadow: 0 0 0 1px #d1d5db; }
-.flora-flower.f1:after { content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: #facc15; }
-
-.flora-flower.f2 { left: 28px; bottom: 14px; transform: scale(0.85); }
-.flora-flower.f2 .fl-petal { background: #fde047; box-shadow: 0 0 0 1px #ca8a04; }
-.flora-flower.f2:after { content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: #ea580c; }
-
-.flora-flower.f3 { left: 54px; bottom: 6px; transform: scale(0.95); }
-.flora-flower.f3 .fl-petal { background: #c084fc; box-shadow: 0 0 0 1px #7e22ce; }
-.flora-flower.f3:after { content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: #fef08a; }
-
-.flora-flower.f4 { left: 84px; bottom: 12px; transform: scale(0.8); }
-.flora-flower.f4 .fl-petal { background: #ffffff; box-shadow: 0 0 0 1px #d1d5db; }
-.flora-flower.f4:after { content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: #facc15; }
-
-.flora-flower.f5 { left: 115px; bottom: 7px; transform: scale(0.9); }
-.flora-flower.f5 .fl-petal { background: #fde047; box-shadow: 0 0 0 1px #ca8a04; }
-.flora-flower.f5:after { content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: #ea580c; }
-
-.flora-pebble {
-  position: absolute;
-  border-radius: 4px;
-  background: #78716c;
-  border: 1px solid #44403c;
-}
-.flora-pebble.p1 { left: 20px; bottom: 2px; width: 6px; height: 3px; }
-.flora-pebble.p2 { left: 70px; bottom: 3px; width: 8px; height: 4px; background: #a8a29e; }
-.flora-pebble.p3 { left: 102px; bottom: 2px; width: 5px; height: 3px; }
-
-.flora-grass {
-  position: absolute;
-  width: 2px;
-  background: #22c55e;
-  border-radius: 2px 2px 0 0;
-}
-.flora-grass.g1 { left: 42px; bottom: 3px; height: 8px; transform: rotate(-8deg); }
-.flora-grass.g2 { left: 45px; bottom: 3px; height: 11px; transform: rotate(6deg); background: #4ade80; }
-.flora-grass.g3 { left: 96px; bottom: 3px; height: 9px; transform: rotate(-5deg); }
 
 /* ==========================================================================
    CENTRAL PIXEL WATER FOUNTAIN ON GRASSY ISLET (YEŞİL ADACIKLI BÜYÜK SU FISKİYESİ)
    ========================================================================== */
-.pond-fountain {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: clamp(74px, 12vw, 98px);
-  height: clamp(52px, 8.5vh, 70px);
-  z-index: 4;
-  pointer-events: none;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
-}
-.pond-fountain svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
 
 /* Central Spout Plume Surge */
-.fountain-spout-glow,
-.fountain-spout-core,
-.fountain-spout-center {
-  transform-origin: 48px 27px;
-  animation: fountainSpoutPulse 0.9s ease-in-out infinite alternate;
-}
-@keyframes fountainSpoutPulse {
-  0%   { transform: scaleY(0.88) scaleX(0.96); opacity: 0.88; }
-  100% { transform: scaleY(1.15) scaleX(1.04) translateY(-2px); opacity: 1; }
-}
 
 /* Dancing Top Droplet */
-.fountain-drop.d-top {
-  animation: fountainTopDrop 0.75s ease-in-out infinite alternate;
-}
-@keyframes fountainTopDrop {
-  0%   { transform: translateY(1.5px) scale(0.85); }
-  100% { transform: translateY(-3.5px) scale(1.2); }
-}
 
 /* Wide Arcing Water Streams Pouring Over Island into Lake */
-.fountain-spray-left,
-.fountain-spray-left-inner,
-.fountain-spray-left-outer {
-  transform-origin: 46px 27px;
-  animation: fountainSprayL 1.3s ease-in-out infinite alternate;
-}
-@keyframes fountainSprayL {
-  0%   { transform: scaleX(0.96) scaleY(0.97); }
-  100% { transform: scaleX(1.05) scaleY(1.03) translateY(-1px); }
-}
-
-.fountain-spray-right,
-.fountain-spray-right-inner,
-.fountain-spray-right-outer {
-  transform-origin: 50px 27px;
-  animation: fountainSprayR 1.3s ease-in-out infinite alternate;
-}
-@keyframes fountainSprayR {
-  0%   { transform: scaleX(0.96) scaleY(0.97); }
-  100% { transform: scaleX(1.05) scaleY(1.03) translateY(-1px); }
-}
 
 /* Falling Water Droplets Flutter Along Arcs */
-.fountain-drop.d-left-1,
-.fountain-drop.d-left-2,
-.fountain-drop.d-left-3 {
-  animation: fountainDropFlutterL 1.1s ease-in-out infinite alternate;
-}
-.fountain-drop.d-right-1,
-.fountain-drop.d-right-2,
-.fountain-drop.d-right-3 {
-  animation: fountainDropFlutterR 1.1s ease-in-out infinite alternate;
-}
-@keyframes fountainDropFlutterL {
-  0%   { transform: translate(1.5px, 2px) scale(0.85); opacity: 0.75; }
-  100% { transform: translate(-2px, -2px) scale(1.15); opacity: 1; }
-}
-@keyframes fountainDropFlutterR {
-  0%   { transform: translate(-1.5px, 2px) scale(0.85); opacity: 0.75; }
-  100% { transform: translate(2px, -2px) scale(1.15); opacity: 1; }
-}
 
 /* Lake Water Impact Splashes & Foam Where Cascade Hits Water */
-.fountain-water-splash-ring.left,
-.fountain-water-splash-ring.right {
-  animation: fountainImpactRing 1.1s ease-out infinite;
-}
-@keyframes fountainImpactRing {
-  0%   { transform: scale(0.65); opacity: 0.9; }
-  100% { transform: scale(1.4); opacity: 0; }
-}
-.fountain-water-splash-foam.left,
-.fountain-water-splash-foam.right {
-  animation: fountainImpactFoam 0.75s ease-in-out infinite alternate;
-}
-@keyframes fountainImpactFoam {
-  0%   { transform: scale(0.85); opacity: 0.7; }
-  100% { transform: scale(1.2); opacity: 1; }
-}
-.fountain-water-splash-droplet {
-  animation: fountainSplashDrops 0.8s ease-in-out infinite alternate;
-}
-@keyframes fountainSplashDrops {
-  0%   { transform: translateY(1.5px) scale(0.8); opacity: 0.6; }
-  100% { transform: translateY(-3px) scale(1.2); opacity: 1; }
-}
 
 /* Island Outer Lake Ripples */
-.fountain-base-ring {
-  transform-origin: 48px 62px;
-  animation: fountainRingExpand 2.2s ease-out infinite;
-}
-@keyframes fountainRingExpand {
-  0%   { transform: scale(0.75); opacity: 0.85; }
-  100% { transform: scale(1.3); opacity: 0; }
-}
-.fountain-base-foam {
-  transform-origin: 48px 62px;
-  animation: fountainFoamPulse 1.6s ease-in-out infinite alternate;
-}
-@keyframes fountainFoamPulse {
-  0%   { transform: scale(0.94); opacity: 0.6; }
-  100% { transform: scale(1.06); opacity: 0.95; }
-}
 
 /* Day/Night Lighting Adaptation */
-.phase-night .pond-fountain svg {
-  filter: brightness(0.72) saturate(0.9);
-}
-.phase-dusk .pond-fountain svg {
-  filter: brightness(0.88) sepia(0.12);
-}
 
 /* Sky & Bridge Reflection in the Water */
-.pond-reflection {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit !important;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(191, 219, 254, 0.25) 35%, transparent 70%);
-  opacity: 0.85;
-  pointer-events: none;
-}
 
 /* Dynamic Moving Waves & Ripples */
 .water-ripples {
@@ -1729,40 +1102,6 @@ body {
 }
 
 /* Green Reeds (Göl Kenarı Sazlıkları) */
-.water-reeds {
-  position: absolute;
-  bottom: 0;
-  display: flex;
-  gap: 3px;
-  z-index: 3;
-}
-.water-reeds.left { left: 8px; }
-.water-reeds.right { right: 8px; }
-.water-reeds i {
-  display: block;
-  width: 3px;
-  height: clamp(12px, 2vh, 18px);
-  background: #397a3c;
-  border-radius: 2px 2px 0 0;
-  transform-origin: bottom center;
-  animation: reedSway 2.5s ease-in-out infinite alternate;
-}
-.water-reeds i:nth-child(2) {
-  height: clamp(15px, 2.5vh, 23px);
-  background: #49964d;
-  animation-duration: 3.2s;
-  animation-delay: -1s;
-}
-.water-reeds i:nth-child(3) {
-  height: clamp(10px, 1.6vh, 15px);
-  background: #2b5e2e;
-  animation-duration: 2s;
-  animation-delay: -0.5s;
-}
-@keyframes reedSway {
-  from { transform: rotate(-6deg); }
-  to { transform: rotate(8deg); }
-}
 
 /* Mobile top actions capsule */
 @media (max-width: 760px) {
@@ -1775,9 +1114,6 @@ body {
   .time-slider-capsule {
     padding: 4px 8px;
     gap: 6px;
-  }
-  .capsule-icon {
-    font-size: 10px;
   }
   .time-slider-capsule input[type="range"] {
     width: 65px;
@@ -1809,17 +1145,12 @@ body {
 .bridge i:nth-of-type(4) {
   z-index: 2 !important;
 }
-.bridge-deck {
-  z-index: 4 !important;
-}
+
 .rail-train {
   z-index: 5 !important; /* Train runs along elevated viaduct track */
 }
 .tree-row {
   z-index: 2 !important;
-}
-.road-sign {
-  z-index: 8 !important;
 }
 .road {
   z-index: 5 !important;
@@ -1927,17 +1258,6 @@ body {
 /* ==========================================================================
    ROAD SIGN PLACEMENT & FOREGROUND ELEVATION
    ========================================================================== */
-.road-sign {
-  position: absolute !important;
-  left: clamp(20px, 4vw, 60px) !important;
-  bottom: clamp(95px, 16vh, 140px) !important;
-  z-index: 8 !important; /* Above bridge, rails, cars and pond */
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), 0 3px 0 var(--ink) !important;
-}
-.road-sign:before, .road-sign:after {
-  height: clamp(34px, 5.5vh, 48px) !important;
-  bottom: clamp(-38px, -6vh, -52px) !important;
-}
 
 /* ==========================================================================
    NIGHT SKY: TWINKLING STARS & METEOR SHOOTING STARS
@@ -1950,28 +1270,6 @@ body {
   opacity: var(--stars-opacity, 0);
   transition: opacity 1.2s ease;
   overflow: hidden;
-}
-.star-twinkle {
-  position: absolute;
-  background: #ffffff;
-  border-radius: 50%;
-  box-shadow: 0 0 3px #ffffff, 0 0 6px rgba(255, 255, 255, 0.8);
-  animation: starPulse var(--tw-dur, 2s) ease-in-out var(--tw-delay, 0s) infinite alternate;
-}
-@keyframes starPulse {
-  0% {
-    opacity: 0.15;
-    transform: scale(0.7);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.1);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.35);
-    box-shadow: 0 0 4px #fff, 0 0 8px rgba(160, 220, 255, 0.9);
-  }
 }
 
 /* Shooting Stars (Kayan Yıldızlar) */
@@ -2018,37 +1316,29 @@ body {
 }
 
 /* Road sign forward elevation and position */
-.road-sign {
-  left: clamp(24px, 4vw, 70px) !important;
-  bottom: clamp(60px, 10vh, 90px) !important; /* Positioned directly on the road embankment in front of bridge */
-  z-index: 10 !important; /* Forefront layer */
-  box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 2px 0 var(--ink) !important;
-}
-.road-sign:before, .road-sign:after {
-  height: clamp(22px, 3.5vh, 32px) !important;
-  bottom: clamp(-24px, -3.8vh, -34px) !important;
-  z-index: 10 !important;
-}
 
 /* Ensure road sign sits completely in the foreground on top of the bridge */
 .scene-bottom {
   overflow: visible !important;
-}
-.road-sign {
-  left: clamp(24px, 4vw, 70px) !important;
-  bottom: clamp(60px, 10vh, 90px) !important;
-  z-index: 99 !important;
-  pointer-events: auto !important;
 }
 
 /* ==========================================================================
    PERFORMANCE & INSTANT SMOOTH DAY/NIGHT TRANSITION (LAG & STUTTER REMOVAL)
    ========================================================================== */
 /* Eliminate heavy universal transitions that cause lag during sliding */
-body, .content-shell, .footer {
+body {
   transition: background-color 0.4s ease, border-color 0.4s ease !important;
 }
-.building, .building *, .facade, .facade *, .px-win, .px-win::before, .px-win::after, .tree, .road, .bridge, .scene, .city-track, .city-backdrop {
+.building,
+.building *,
+.facade,
+.facade *,
+.tree,
+.road,
+.bridge,
+.scene,
+.city-track,
+.city-backdrop {
   transition: none !important;
 }
 .sun, .moon {
@@ -2067,18 +1357,6 @@ body, .content-shell, .footer {
   opacity: var(--stars-opacity, 0) !important;
   transition: opacity 0.8s ease !important;
 }
-.star-twinkle {
-  position: absolute;
-  background: #ffffff;
-  border-radius: 50%;
-  box-shadow: 0 0 3px #ffffff, 0 0 6px rgba(180, 230, 255, 0.7);
-  animation: starPulse var(--tw-dur, 2.5s) ease-in-out var(--tw-delay, 0s) infinite alternate;
-  will-change: transform, opacity;
-}
-@keyframes starPulse {
-  0%   { opacity: 0.25; transform: scale(0.85); }
-  100% { opacity: 0.95; transform: scale(1.15); }
-}
 
 /* High-sky shooting star: smooth, elegant, realistic pace (not frantic) */
 .shooting-star {
@@ -2088,11 +1366,12 @@ body, .content-shell, .footer {
   background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.7) 25%, transparent) !important;
   border-radius: 2px !important;
   filter: drop-shadow(0 0 5px #ffffff) drop-shadow(0 0 8px rgba(140, 210, 255, 0.9)) !important;
-  transform: rotate(28deg) !important;
+  /* !important animasyonu eziyordu: yıldız hiç görünmüyor, ana iş parçacığı boşuna çalışıyordu */
+  transform: rotate(28deg);
   transform-origin: left center !important;
   pointer-events: none !important;
   z-index: 3 !important;
-  opacity: 0 !important;
+  opacity: 0;
   animation: meteorFlySmooth 2.2s cubic-bezier(0.2, 0.8, 0.35, 1) forwards !important;
 }
 .shooting-star:before {
@@ -2160,55 +1439,6 @@ body, .content-shell, .footer {
 .bushes-cluster.right {
   right: 24px;
 }
-.pixel-bush {
-  display: block;
-  position: relative;
-  background: radial-gradient(circle at 35% 25%, #4ade80 0%, #22c55e 35%, #15803d 70%, #14532d 100%) !important;
-  border: 2px solid #052e16 !important;
-  border-radius: 14px 14px 3px 3px !important;
-  box-shadow: inset 2px 2px 0 #86efac, inset -2px -2px 0 #14532d, 0 3px 6px rgba(0,0,0,0.4) !important;
-}
-.pixel-bush::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 20%;
-  width: 60%;
-  height: 60%;
-  background: radial-gradient(circle at 40% 30%, #4ade80 0%, #22c55e 60%, #166534 100%);
-  border-radius: 50% 50% 40% 40%;
-  border: 1.5px solid #052e16;
-  border-bottom: none;
-  pointer-events: none;
-}
-.pixel-bush::after {
-  content: "";
-  position: absolute;
-  top: 30%;
-  left: 30%;
-  width: 3.5px;
-  height: 3.5px;
-  background: #facc15;
-  border-radius: 50%;
-  box-shadow: 7px 3px 0 #ea580c, 3px 7px 0 #f43f5e;
-  pointer-events: none;
-}
-.pixel-bush.b1 { width: 26px; height: 18px; }
-.pixel-bush.b2 { width: 34px; height: 25px; }
-.pixel-bush.b3 { width: 22px; height: 16px; }
-.pixel-bush.b4 { width: 30px; height: 22px; }
-.phase-night .pixel-bush {
-  background: radial-gradient(circle at 35% 25%, #166534 0%, #14532d 45%, #052e16 100%) !important;
-  border-color: #021f0d !important;
-  box-shadow: inset 1px 1px 0 #22c55e, inset -1px -1px 0 #021f0d, 0 2px 4px rgba(0,0,0,0.6) !important;
-}
-.phase-night .pixel-bush::before {
-  background: radial-gradient(circle at 40% 30%, #166534 0%, #14532d 70%, #052e16 100%) !important;
-  border-color: #021f0d !important;
-}
-.phase-night .pixel-bush::after {
-  opacity: 0.6;
-}
 
 /* ==========================================================================
    CLEAN, BALANCED 2-LANE HIGHWAY & VEHICLE PLACEMENT (NO MOVING TRACKS!)
@@ -2235,7 +1465,8 @@ body, .content-shell, .footer {
   position: absolute !important;
   left: 0 !important;
   right: 0 !important;
-  top: 34px !important;
+  /* Üst bariyer (18px) ile alt bariyer (7.5px) arasındaki görünür asfaltın ortası; yol yüksekliği değişse de ortalı kalır */
+  top: calc(50% + 2.25px) !important;
   border-top: 3px dashed #fbbf24 !important;
   z-index: 6 !important;
 }
@@ -2343,8 +1574,7 @@ body, .content-shell, .footer {
 }
 
 /* Remove any legacy fake rails or dashed lines inside the bridge */
-.bridge:before,
-.bridge-deck:after {
+.bridge:before {
   display: none !important;
 }
 
@@ -2443,52 +1673,10 @@ body, .content-shell, .footer {
 }
 
 /* Elevated concrete viaduct deck at the top of the tall pillars */
-.bridge-deck {
-  position: absolute !important;
-  left: -2% !important;
-  right: -2% !important;
-  bottom: 95px !important;
-  height: 18px !important;
-  background: #506175 !important;
-  border: 3px solid var(--ink) !important;
-  box-shadow: 0 5px 0 #1b232e !important;
-  z-index: 3 !important;
-}
-.phase-night .bridge-deck {
-  background: #232d3b !important;
-}
 
 /* Wooden ties mounted ON TOP of the elevated bridge deck */
-.railway-ties {
-  position: absolute !important;
-  left: -2% !important;
-  right: -2% !important;
-  bottom: 113px !important;
-  height: 8px !important;
-  background: repeating-linear-gradient(
-    90deg,
-    #533827 0px,
-    #533827 8px,
-    #3b2618 8px,
-    #3b2618 9px,
-    transparent 9px,
-    transparent 16px
-  ) !important;
-  box-shadow: 0 2px 3px rgba(0,0,0,0.4) !important;
-  z-index: 4 !important;
-  border-bottom: 2px solid #23160e !important;
-}
 
 /* Steel rails mounted securely on top of the ties */
-.railway-tracks {
-  position: absolute !important;
-  left: -2% !important;
-  right: -2% !important;
-  bottom: 117px !important;
-  height: 6px !important;
-  z-index: 5 !important;
-  pointer-events: none !important;
-}
 
 /* Train rolls HIGH UP on top of the elevated bridge viaduct */
 .rail-train {
@@ -2508,9 +1696,6 @@ body, .content-shell, .footer {
 }
 
 /* Road sign completely removed */
-.road-sign {
-  display: none !important;
-}
 
 /* ==========================================================================
    POLISHED RESPONSIVE ADJUSTMENTS
@@ -2533,9 +1718,6 @@ body, .content-shell, .footer {
   .time-slider-capsule {
     padding: 3px 6px !important;
     gap: 4px !important;
-  }
-  .capsule-icon {
-    font-size: 9px !important;
   }
   .time-slider-capsule input[type="range"] {
     width: 40px !important;
@@ -2569,9 +1751,7 @@ body, .content-shell, .footer {
   display: block;
   overflow: visible;
 }
-.swim-wake {
-  animation: wakePulse 2s ease-in-out infinite alternate;
-}
+
 @keyframes wakePulse {
   0% { rx: 7px; opacity: 0.25; }
   100% { rx: 11px; opacity: 0.5; }
@@ -2640,18 +1820,6 @@ body, .content-shell, .footer {
   width: 100%;
   height: 100%;
 }
-.grass-squirrel .sq-tail,
-.grass-squirrel .sq-tail-inner {
-  transform-origin: 7px 18px;
-  animation: tailTwitch 2.2s ease-in-out infinite;
-}
-
-@keyframes tailTwitch {
-  0%, 100% { transform: rotate(0deg); }
-  20%      { transform: rotate(-8deg); }
-  40%      { transform: rotate(5deg); }
-  60%      { transform: rotate(-6deg); }
-}
 
 @keyframes squirrelScamper {
   0%, 12%  { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); }
@@ -2703,15 +1871,9 @@ body, .content-shell, .footer {
   }
 }
 
-
-
 /* ==========================================================================
    ORANGE TABBY CAT PERCHED ON HAKKIMDA BUTTON
    ========================================================================== */
-.nav-about-wrap {
-  position: relative !important;
-  display: inline-block !important;
-}
 
 .hakkimda-cat {
   position: absolute;
@@ -2833,7 +1995,6 @@ body, .content-shell, .footer {
   }
 }
 
-
 /* Navigation wrapper for top-left cat buttons (Hakkımda, İletişim ve CV İndir) */
 .nav-top-buttons {
   display: flex !important;
@@ -2896,7 +2057,6 @@ body, .content-shell, .footer {
   }
 }
 
-
 /* ==========================================================================
    FLUID SCREEN SCALE & ADAPTATION (NO VERTICAL SCROLL ON ANY MONITOR)
    ========================================================================== */
@@ -2947,40 +2107,7 @@ body {
   height: calc(var(--bridge-h) - 26px) !important;
 }
 
-.bridge-deck {
-  bottom: calc(var(--bridge-h) - 26px) !important;
-}
-
-.railway-ties {
-  bottom: calc(var(--bridge-h) - 8px) !important;
-}
-
-.railway-tracks {
-  bottom: calc(var(--bridge-h) - 4px) !important;
-}
-
 /* Railway Safety Railings (Yüksek Kontrastlı, Belirgin Tren Yolu Emniyet Korkulukları) */
-.railway-barrier-rear {
-  position: absolute !important;
-  left: -2% !important;
-  right: -2% !important;
-  bottom: calc(var(--bridge-h) + 1px) !important; /* Rayların arkasında, binalara bakan tarafta */
-  height: 16px !important; /* Belirgin çelik korkuluk */
-  z-index: 2 !important; /* Trenin arkasında kalır */
-  pointer-events: none !important;
-  border-top: 2.5px solid #cbd5e1 !important; /* Parlak üst ray */
-  border-bottom: 2px solid #475569 !important; /* Orta ray */
-  background: repeating-linear-gradient(
-    90deg,
-    #64748b 0px,
-    #94a3b8 1.5px,
-    #475569 3px,
-    transparent 3px,
-    transparent 16px
-  ) !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
-  opacity: 1 !important;
-}
 
 .railway-barrier-front {
   position: absolute !important;
@@ -3023,11 +2150,6 @@ body {
   pointer-events: none !important;
 }
 
-.phase-night .railway-barrier-rear {
-  border-top-color: #64748b !important;
-  border-bottom-color: #1e293b !important;
-  filter: brightness(0.75);
-}
 .phase-night .railway-barrier-front {
   border-top-color: #94a3b8 !important;
   border-bottom-color: #0f172a !important;
@@ -3085,25 +2207,6 @@ body {
 
 /* Tree Palette */
 .tree-row .tk { fill: #4a2d18; }
-.tree-row .tc1 { fill: #2e7d32; }
-.tree-row .tc2 { fill: #43a047; }
-.tree-row .tc3 { fill: #66bb6a; }
-.tree-row .tc4 { fill: #1b5220; }
-
-.tree-row .f-pine .tc1 { fill: #1e5a2c; }
-.tree-row .f-pine .tc2 { fill: #2e7d3e; }
-.tree-row .f-pine .tc3 { fill: #43a054; }
-.tree-row .f-pine .tc4 { fill: #123d1c; }
-
-.tree-row .f-autumn .tc1 { fill: #c45e26; }
-.tree-row .f-autumn .tc2 { fill: #dd8530; }
-.tree-row .f-autumn .tc3 { fill: #f3b044; }
-.tree-row .f-autumn .tc4 { fill: #8f3c14; }
-
-.tree-row .f-bush .tc1 { fill: #29752d; }
-.tree-row .f-bush .tc2 { fill: #388e3c; }
-.tree-row .f-bush .tc3 { fill: #5cb85c; }
-.tree-row .f-bush .tc4 { fill: #1a4d1d; }
 
 .phase-night .tree-row {
   filter: brightness(0.55) saturate(0.85);
@@ -3414,90 +2517,13 @@ body {
 }
 
 /* Street Lamp Night / Dusk Warm Lantern Glass & Core Glow */
-.phase-night .park-lantern-glass {
-  fill: #fef08a !important;
-}
-.phase-night .park-lantern-glow {
-  fill: #f59e0b !important;
-  filter: drop-shadow(0 0 4px #fbbf24) !important;
-}
-.phase-dusk .park-lantern-glow {
-  filter: drop-shadow(0 0 3px #fbbf24) !important;
-}
 
 /* Little Robin Bird Tail Twitch Animation */
-.bench-bird {
-  transform-origin: 4px 5px;
-  animation: birdTailTwitch 4.5s ease-in-out infinite;
-}
-@keyframes birdTailTwitch {
-  0%, 82%, 100% { transform: rotate(0deg); }
-  85% { transform: rotate(-8deg) translateY(-1px); }
-  89% { transform: rotate(6deg); }
-  93% { transform: rotate(-4deg); }
-}
 
 /* ==========================================================================
    BALANCED ROADSIDE FLORA (HEM SOL HEM SAĞ ÇİMENLİKTE DENGELİ KIR ÇİÇEKLERİ VE ÇALILAR)
    Sol ve sağ boşlukları eşit, doğal ve dengeli bir şekilde canlandırır
    ========================================================================== */
-.roadside-flora {
-  position: absolute !important;
-  bottom: 4px !important;
-  height: clamp(24px, 3.5vh, 32px) !important;
-  z-index: 3 !important;
-  pointer-events: none !important;
-}
-.roadside-flora.left-meadow {
-  left: clamp(16px, 2.5vw, 55px) !important;
-  width: clamp(85px, 9vw, 130px) !important;
-}
-.roadside-flora.right-meadow {
-  right: clamp(16px, 2.5vw, 55px) !important;
-  width: clamp(90px, 9.5vw, 135px) !important;
-}
-
-.roadside-flora .flora-flower {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-}
-.roadside-flora .lm-f1, .roadside-flora .rm-f1 { left: 8px; bottom: 10px; }
-.roadside-flora .lm-f1 .fl-petal, .roadside-flora .rm-f1 .fl-petal { background: #fef08a; border-radius: 50%; width: 7.5px; height: 7.5px; }
-.roadside-flora .lm-f2, .roadside-flora .rm-f2 { left: 24px; bottom: 7px; }
-.roadside-flora .lm-f2 .fl-petal, .roadside-flora .rm-f2 .fl-petal { background: #f472b6; border-radius: 50%; width: 7px; height: 7px; }
-.roadside-flora .lm-f3, .roadside-flora .rm-f3 { left: 44px; bottom: 12px; }
-.roadside-flora .lm-f3 .fl-petal, .roadside-flora .rm-f3 .fl-petal { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 50%; width: 7.5px; height: 7.5px; }
-.roadside-flora .lm-f4, .roadside-flora .rm-f4 { left: 66px; bottom: 8px; }
-.roadside-flora .lm-f4 .fl-petal, .roadside-flora .rm-f4 .fl-petal { background: #a78bfa; border-radius: 50%; width: 7px; height: 7px; }
-.roadside-flora .lm-f5, .roadside-flora .rm-f5 { left: 86px; bottom: 11px; }
-.roadside-flora .lm-f5 .fl-petal, .roadside-flora .rm-f5 .fl-petal { background: #facc15; border-radius: 50%; width: 7.5px; height: 7.5px; }
-
-.roadside-flora .pixel-bush {
-  position: absolute;
-  background: #2e7d32;
-  border-radius: 8px 8px 0 0;
-  border: 1.5px solid #144618;
-}
-.roadside-flora .lm-b1, .roadside-flora .rm-b1 { left: 30px; bottom: 0; width: 20px; height: 14px; background: #388e3c; }
-.roadside-flora .lm-b2, .roadside-flora .rm-b2 { left: 74px; bottom: 0; width: 22px; height: 15px; background: #2e7d32; }
-
-.roadside-flora .flora-pebble {
-  position: absolute;
-  background: #94a3b8;
-  border-radius: 50%;
-}
-.roadside-flora .lm-p1, .roadside-flora .rm-p1 { left: 16px; bottom: 1px; width: 5px; height: 3.5px; }
-.roadside-flora .lm-p2, .roadside-flora .rm-p2 { left: 58px; bottom: 2px; width: 6px; height: 4px; }
-
-.roadside-flora .flora-grass {
-  position: absolute;
-  border-left: 1.5px solid #4caf50;
-  border-right: 1.5px solid #4caf50;
-  height: 9px;
-}
-.roadside-flora .lm-g1, .roadside-flora .rm-g1 { left: 12px; bottom: 2px; }
-.roadside-flora .lm-g2, .roadside-flora .rm-g2 { left: 52px; bottom: 2px; }
 
 /* ==========================================================================
    HIGHWAY STEEL W-BEAM GUARDRAIL (YÜKSEK GÖRÜNÜRLÜKLÜ OTOYOL ÇELİK BARİYERİ)
@@ -3520,218 +2546,13 @@ body {
   z-index: 10 !important;
 }
 
-.highway-guardrail.lower-guardrail .guardrail-posts {
-  height: 7.5px !important;
-  background: repeating-linear-gradient(
-    90deg,
-    #0f172a 0px,
-    #1e293b 0.8px,
-    #475569 1.8px,
-    #0f172a 2.5px,
-    transparent 2.5px,
-    transparent 36px
-  ) !important;
-  filter: none !important;
-}
-
-.highway-guardrail.lower-guardrail .guardrail-beam {
-  height: 5px !important;
-  bottom: 1px !important;
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #e2e8f0 16%,
-    #475569 38%,
-    #cbd5e1 62%,
-    #1e293b 88%,
-    #0f172a 100%
-  ) !important;
-  border-top: 1.2px solid #ffffff !important;
-  border-bottom: 1.2px solid #0f172a !important;
-  box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.45) !important;
-}
-
-.highway-guardrail.lower-guardrail .guardrail-reflectors {
-  height: 2.2px !important;
-  bottom: 2.4px !important;
-  left: 18px !important;
-  background: repeating-linear-gradient(
-    90deg,
-    #ea580c 0px,
-    #ea580c 4px,
-    #fbbf24 4px,
-    #fbbf24 6.5px,
-    transparent 6.5px,
-    transparent 72px
-  ) !important;
-  box-shadow: 0 0 2.5px rgba(251, 191, 36, 0.9), 0 0 4px rgba(234, 88, 12, 0.65) !important;
-}
-
-.highway-guardrail.lower-guardrail .guardrail-terminal-light {
-  height: 2.5px !important;
-  width: 5px !important;
-  bottom: 2.2px !important;
-  background: #fbbf24 !important;
-  border-radius: 1px !important;
-  box-shadow: 0 0 3px 1px #fbbf24, 0 0 5px 2px rgba(234, 88, 12, 0.85) !important;
-  z-index: 11 !important;
-}
-.highway-guardrail.lower-guardrail .guardrail-terminal-light.right {
-  right: 4px !important;
-}
-.highway-guardrail.lower-guardrail .guardrail-terminal-light.left {
-  left: 6px !important;
-}
-
-.phase-night .highway-guardrail.lower-guardrail .guardrail-beam {
-  background: linear-gradient(
-    180deg,
-    #475569 0%,
-    #334155 30%,
-    #1e293b 50%,
-    #334155 75%,
-    #0f172a 100%
-  ) !important;
-  border-top-color: #64748b !important;
-  border-bottom-color: #020617 !important;
-}
-.phase-night .highway-guardrail.lower-guardrail .guardrail-reflectors {
-  filter: none !important;
-  box-shadow: 0 0 2px rgba(251, 191, 36, 0.85) !important;
-}
-.phase-night .highway-guardrail.lower-guardrail .guardrail-terminal-light,
-.phase-dusk .highway-guardrail.lower-guardrail .guardrail-terminal-light {
-  background: #fde047 !important;
-  box-shadow: 0 0 3px 1px #fde047, 0 0 5px 1px rgba(249, 115, 22, 0.6) !important;
-}
-.phase-dusk .highway-guardrail.lower-guardrail .guardrail-beam {
-  background: linear-gradient(
-    180deg,
-    #cbd5e1 0%,
-    #94a3b8 25%,
-    #475569 50%,
-    #334155 80%,
-    #0f172a 100%
-  ) !important;
-  border-top-color: #e2e8f0 !important;
-  border-bottom-color: #0f172a !important;
-}
-
 /* Galvanizli çelik dikey dikmeler (posts) her 36px'te bir net çelik direkler */
-.guardrail-posts {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 18px;
-  background: repeating-linear-gradient(
-    90deg,
-    #0f172a 0px,
-    #1e293b 1px,
-    #475569 2.5px,
-    #0f172a 4px,
-    transparent 4px,
-    transparent 36px
-  );
-  filter: none !important;
-}
 
 /* W-Beam dalgalı oluklu çelik profil bariyer rayı (Yüksek kontrastlı, parlak çelik yansımalı) */
-.guardrail-beam {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 3.5px;
-  height: 13px;
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #e2e8f0 16%,
-    #475569 38%,
-    #cbd5e1 62%,
-    #1e293b 88%,
-    #0f172a 100%
-  );
-  border-top: 2.5px solid #ffffff;
-  border-bottom: 2px solid #0f172a;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
-}
 
 /* Otoyol reflektörleri (her 72px'te bir parlak sarı/kırmızı reflektör) */
-.guardrail-reflectors {
-  position: absolute;
-  left: 18px;
-  right: 0;
-  bottom: 8px;
-  height: 5px;
-  background: repeating-linear-gradient(
-    90deg,
-    #ea580c 0px,
-    #ea580c 5px,
-    #fbbf24 5px,
-    #fbbf24 8px,
-    transparent 8px,
-    transparent 72px
-  );
-  box-shadow: 0 0 5px rgba(251, 191, 36, 0.9), 0 0 8px rgba(234, 88, 12, 0.7);
-}
 
 /* Otoyol bariyeri sağ ve sol uç reflektör/uyarı ışıkları (Bariyerin en sağında ve en solunda kesintisiz yanan terminal ışığı) */
-.guardrail-terminal-light {
-  position: absolute;
-  bottom: 8px;
-  width: 8px;
-  height: 5px;
-  background: #fbbf24;
-  border-radius: 1px;
-  box-shadow: 0 0 6px 2px #fbbf24, 0 0 10px 3px rgba(234, 88, 12, 0.85);
-  z-index: 7;
-  pointer-events: none;
-}
-.guardrail-terminal-light.right {
-  right: 4px;
-}
-.guardrail-terminal-light.left {
-  left: 6px;
-}
-.phase-night .guardrail-terminal-light,
-.phase-dusk .guardrail-terminal-light {
-  background: #fde047;
-  box-shadow: 0 0 4px 1px #fde047, 0 0 8px 2px rgba(249, 115, 22, 0.6);
-}
-
-.barrier-end-light-right {
-  position: absolute;
-  right: 4px;
-  top: 4px;
-  width: 6px;
-  height: 3px;
-  background: #fbbf24;
-  border-radius: 1px;
-  box-shadow: 0 0 4px 1px #fbbf24;
-  z-index: 9;
-  pointer-events: none;
-}
-
-.phase-night .guardrail-beam {
-  background: linear-gradient(
-    180deg,
-    #475569 0%,
-    #334155 30%,
-    #1e293b 50%,
-    #334155 75%,
-    #0f172a 100%
-  ) !important;
-  border-top-color: #64748b !important;
-  border-bottom-color: #020617 !important;
-}
-.phase-night .guardrail-reflectors {
-  filter: none !important;
-  box-shadow: 0 0 3px rgba(251, 191, 36, 0.85) !important;
-}
-.phase-dusk .guardrail-beam {
-  filter: none !important;
-}
 
 /* 3. Authentic Silver Birch Tree on Lake Bank (Köprü Ayağının Sağında, Göl Kıyısındaki Zarif Huş Ağacı) */
 .squirrel-habitat {
@@ -3847,76 +2668,18 @@ body {
 }
 
 /* Scattered Acorns around Tree & Left meadow along squirrel's route */
-.scattered-acorns {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-}
-.ground-acorn {
-  position: absolute;
-  bottom: 2px;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
-}
-.ground-acorn.ga-1 { left: -115px; bottom: 3px; transform: rotate(-25deg); } /* Sol boşlukta */
-.ground-acorn.ga-2 { left: -85px; bottom: 1px; transform: rotate(15deg); }   /* Sol bacağın yanında */
-.ground-acorn.ga-3 { left: -15px; bottom: 0px; transform: rotate(-10deg); }  /* Bacağın hemen sağında */
-.ground-acorn.ga-4 { left: 15px; bottom: 2px; transform: rotate(35deg); }    /* Ağaç köklerinde */
-.ground-acorn.ga-5 { left: 42px; bottom: 3px; transform: rotate(-15deg); }   /* Ağaç dibinde */
+
+ /* Sol boşlukta */
+   /* Sol bacağın yanında */
+  /* Bacağın hemen sağında */
+    /* Ağaç köklerinde */
+   /* Ağaç dibinde */
 
 /* 4. Dense Layered Forest (Köprünün Altındaki Topraktan Yükselip Binaların Arasına Giren Orman) */
-.dense-forest-layer {
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 3 !important;
-  overflow: visible !important;
-}
-.dense-forest-wrapper {
-  position: absolute !important;
-  inset: 0 !important;
-}
-.forest-node {
-  position: absolute !important;
-  transform-origin: 50% 100%;
-  animation: treeSway var(--sw, 4.5s) ease-in-out var(--sd, 0s) infinite alternate;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
-}
-.forest-node svg {
-  display: block !important;
-  overflow: visible !important;
-}
 
 /* Forest Palette Elements */
-.forest-node .tk { fill: #4a2d18; }
-.forest-node .tc1 { fill: #2e7d32; }
-.forest-node .tc2 { fill: #43a047; }
-.forest-node .tc3 { fill: #66bb6a; }
-.forest-node .tc4 { fill: #1b5220; }
-
-.forest-node.f-pine .tc1 { fill: #1e5a2c; }
-.forest-node.f-pine .tc2 { fill: #2e7d3e; }
-.forest-node.f-pine .tc3 { fill: #43a054; }
-.forest-node.f-pine .tc4 { fill: #123d1c; }
-
-.forest-node.f-autumn .tc1 { fill: #c45e26; }
-.forest-node.f-autumn .tc2 { fill: #dd8530; }
-.forest-node.f-autumn .tc3 { fill: #f3b044; }
-.forest-node.f-autumn .tc4 { fill: #8f3c14; }
-
-.forest-node.f-bush .tc1 { fill: #29752d; }
-.forest-node.f-bush .tc2 { fill: #388e3c; }
-.forest-node.f-bush .tc3 { fill: #5cb85c; }
-.forest-node.f-bush .tc4 { fill: #1a4d1d; }
 
 /* Day / Dusk / Night Transitions for Forest & Grand Tree */
-.phase-night .forest-layer {
-  filter: brightness(0.55) saturate(0.85);
-}
-.phase-dusk .forest-layer {
-  filter: brightness(0.82) sepia(0.2);
-}
-.phase-dawn .forest-layer {
-  filter: brightness(0.92);
-}
 
 /* ==========================================================================
    BUSHES IN THE RIGHT GAP OF THE POND (GÖLETİN SAĞINDAKİ ÇALILAR)
@@ -3931,11 +2694,6 @@ body {
   z-index: 2 !important;
   pointer-events: none !important;
 }
-.bushes-cluster.right-gap .pixel-bush.bg1 { width: 28px; height: 20px; }
-.bushes-cluster.right-gap .pixel-bush.bg2 { width: 34px; height: 26px; border-radius: 14px 14px 2px 2px; }
-.bushes-cluster.right-gap .pixel-bush.bg3 { width: 24px; height: 18px; }
-.bushes-cluster.right-gap .pixel-bush.bg4 { width: 30px; height: 22px; }
-.bushes-cluster.right-gap .pixel-bush.bg5 { width: 20px; height: 16px; }
 
 .phase-night .bushes-cluster {
   filter: brightness(0.6) saturate(0.8);
@@ -3945,35 +2703,8 @@ body {
 }
 
 /* Gentle Acorn Swaying in the Breeze */
-.tree-acorn {
-  transform-origin: top center;
-  animation: acornSway 3.5s ease-in-out infinite alternate;
-}
-.tree-acorn.a-right {
-  animation-delay: -1.8s;
-}
-@keyframes acornSway {
-  0%   { transform: rotate(-5deg); }
-  100% { transform: rotate(7deg); }
-}
 
 /* Scattered Acorns around Tree */
-.scattered-acorns {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-}
-.ground-acorn {
-  position: absolute;
-  bottom: 2px;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
-}
-.ground-acorn.ga-1 { left: 8px; bottom: 3px; transform: rotate(-25deg); }
-.ground-acorn.ga-2 { left: 24px; bottom: 1px; transform: rotate(15deg); }
-.ground-acorn.ga-3 { left: 42px; bottom: 0px; transform: rotate(-10deg); }
-.ground-acorn.ga-4 { left: 130px; bottom: 2px; transform: rotate(35deg); }
-.ground-acorn.ga-5 { left: 154px; bottom: 4px; transform: rotate(-15deg); }
-.ground-acorn.ga-6 { left: 178px; bottom: 1px; transform: rotate(20deg); }
 
 .phase-night .squirrel-habitat {
   filter: brightness(0.72) saturate(0.85);
@@ -3985,48 +2716,6 @@ body {
 /* ==========================================================================
    CAR NIGHT HEADLIGHT BEAMS & ROAD LIGHT CAST (USER REQUEST #5)
    ========================================================================== */
-.headlight-beam {
-  position: absolute;
-  right: -136px;
-  top: 1px;
-  width: 140px;
-  height: 26px;
-  pointer-events: none;
-  z-index: 10;
-  opacity: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(255, 250, 185, 0.75) 15%,
-    rgba(255, 240, 155, 0.38) 45%,
-    rgba(255, 225, 115, 0.14) 75%,
-    rgba(255, 220, 90, 0) 100%
-  );
-  clip-path: polygon(0% 48%, 100% 0%, 100% 100%, 0% 55%);
-  /* blur-free hardware acceleration */
-  transform-origin: left center;
-  transition: opacity 0.6s ease;
-}
-
-.road-light-patch {
-  position: absolute;
-  right: -125px;
-  bottom: -3px;
-  width: 95px;
-  height: 15px;
-  pointer-events: none;
-  z-index: 9;
-  opacity: 0;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 245, 160, 0.45) 0%,
-    rgba(255, 230, 120, 0.18) 50%,
-    transparent 80%
-  );
-  border-radius: 50%;
-  /* blur-free hardware acceleration */
-  transition: opacity 0.6s ease;
-}
 
 /* Vehicle ground contact tire shadow (Arabaların ve tekerlerin arkasına düzgünce oturan zemin gölgesi) */
 .veh {
@@ -4065,12 +2754,6 @@ body {
 }
 
 /* Turn on headlight beams & road light in Night and Dusk */
-.phase-night .headlight-beam,
-.phase-night .road-light-patch,
-.phase-dusk .headlight-beam,
-.phase-dusk .road-light-patch {
-  opacity: 1;
-}
 
 /* Fast GPU-accelerated night lens glow */
 .phase-night .veh .hl,
@@ -4256,9 +2939,7 @@ body {
 /* ==========================================================================
    SHADOW DEPTH & LIGHTING OPTIMIZATIONS (USER REQUEST #2 & #3)
    ========================================================================== */
-.bridge-deck {
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42), 0 3px 0 #1b232e !important;
-}
+
 .nav-item-wrap a {
   box-shadow: 0 4px 0 #0f172a, 0 6px 14px rgba(0,0,0,0.2) !important;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease !important;
@@ -4410,9 +3091,6 @@ body {
     gap: 12px !important;
     flex-wrap: wrap !important;
   }
-  .nav-btn-wrapper {
-    position: relative !important;
-  }
   .hakkimda-cat {
     width: 46px !important;
     height: 40px !important;
@@ -4481,10 +3159,8 @@ body {
     padding-right: 6px !important;
   }
   .park-bench-spot,
-  .roadside-flora.left-meadow,
-  .roadside-flora.right-meadow,
-  .meadow-street-lamp,
-  .park-trash-bin {
+.meadow-street-lamp,
+.park-trash-bin {
     display: none !important;
   }
   .squirrel-habitat {
@@ -4499,11 +3175,11 @@ body {
     width: 100% !important;
     height: 100% !important;
   }
-  .ground-acorn.ga-1 { left: 4px !important; bottom: 2px !important; }
-  .ground-acorn.ga-2 { left: 14px !important; bottom: 1px !important; }
-  .ground-acorn.ga-3 { left: 24px !important; bottom: 0px !important; }
-  .ground-acorn.ga-4 { left: 34px !important; bottom: 2px !important; }
-  .ground-acorn.ga-5 { left: 44px !important; bottom: 3px !important; }
+  
+  
+  
+  
+  
   .grass-squirrel {
     left: 26px !important;
     bottom: 4px !important;
@@ -4521,19 +3197,8 @@ body {
     height: clamp(36px, 5.8vh, 46px) !important;
     border-radius: 30px 30px 16px 16px !important;
   }
-  .pond-fountain {
-    width: 76px !important;
-    height: 52px !important;
-    transform: translateX(-50%) !important;
-    transform-origin: bottom center !important;
-  }
-  .bank-flora-cluster {
-    left: 96px !important;
-    width: 26px !important;
-    transform: scale(0.7) !important;
-    transform-origin: bottom left !important;
-    overflow: hidden !important;
-  }
+  
+  
   .bushes-cluster.left {
     left: 0 !important;
     transform: scale(0.65) !important;
@@ -4620,9 +3285,6 @@ body {
     bottom: 56px !important;
     height: 48px !important;
   }
-  .landscape-shelf {
-    height: 60px !important;
-  }
   .squirrel-habitat {
     left: 12px !important;
     width: 120px !important;
@@ -4648,121 +3310,6 @@ body {
     bottom: 22px !important;
   }
 }
-
-/* ==========================================================================
-   2K & 4K ULTRA-HIGH-DEFINITION SCALING (>= 2200px)
-   ========================================================================== */
-@media (min-width: 2200px) {
-  :root {
-    --road-h: clamp(100px, 7.5vh, 160px);
-    --landscape-h: clamp(90px, 6.5vh, 140px);
-    --bridge-h: clamp(170px, 12vh, 260px);
-  }
-  .topbar {
-    max-width: min(2400px, 92vw) !important;
-    padding: 26px 36px !important;
-  }
-  .hero {
-    max-width: min(2400px, 92vw) !important;
-  }
-  .hero h1 {
-    font-size: clamp(34px, 2.2vw, 54px) !important;
-  }
-  .hero-copy .kicker {
-    font-size: clamp(14px, 0.9vw, 18px) !important;
-  }
-  .status {
-    font-size: clamp(12px, 0.8vw, 16px) !important;
-    padding: 8px 16px !important;
-  }
-  .nav-item-wrap a {
-    font-size: clamp(13px, 0.9vw, 17px) !important;
-    padding: 12px 22px !important;
-  }
-  .hakkimda-cat {
-    width: clamp(52px, 3.5vw, 70px) !important;
-    height: clamp(46px, 3vw, 62px) !important;
-    top: -38px !important;
-  }
-  .time-slider-capsule {
-    padding: 8px 18px !important;
-    gap: 14px !important;
-    font-size: 13px !important;
-  }
-  .lang-capsule-btn {
-    font-size: 13px !important;
-    padding: 9px 18px !important;
-  }
-}
-
-/* ==========================================================================
-   8K ULTRA-HIGH-DEFINITION SCALING (>= 5000px)
-   ========================================================================== */
-@media (min-width: 5000px) {
-  :root {
-    --road-h: clamp(240px, 8.5vh, 360px);
-    --landscape-h: clamp(210px, 7.5vh, 320px);
-    --bridge-h: clamp(400px, 14vh, 600px);
-  }
-  .city-backdrop {
-    gap: clamp(16px, 1vw, 40px) !important;
-    padding: 0 1.5% !important;
-  }
-  .building {
-    min-width: 160px !important;
-  }
-  .topbar {
-    max-width: min(5600px, 90vw) !important;
-    padding: 56px 80px !important;
-  }
-  .hero {
-    max-width: min(5600px, 90vw) !important;
-  }
-  .hero h1 {
-    font-size: clamp(80px, 2.5vw, 130px) !important;
-  }
-  .hero-copy .kicker {
-    font-size: clamp(30px, 1vw, 46px) !important;
-  }
-  .status {
-    font-size: clamp(28px, 0.9vw, 42px) !important;
-    padding: 20px 42px !important;
-    border-width: 5px !important;
-  }
-  .status .status-dot {
-    width: 22px !important;
-    height: 22px !important;
-    min-width: 22px !important;
-    min-height: 22px !important;
-  }
-  .nav-item-wrap a {
-    font-size: clamp(30px, 1vw, 44px) !important;
-    padding: 28px 56px !important;
-    border-width: 5px !important;
-  }
-  .hakkimda-cat {
-    width: clamp(130px, 4vw, 190px) !important;
-    height: clamp(115px, 3.5vw, 170px) !important;
-    top: -100px !important;
-  }
-  .time-slider-capsule {
-    padding: 20px 42px !important;
-    gap: 30px !important;
-    font-size: 30px !important;
-    border-width: 5px !important;
-  }
-  .time-slider-capsule input[type=range] {
-    width: 320px !important;
-    height: 24px !important;
-  }
-  .lang-capsule-btn {
-    font-size: 28px !important;
-    padding: 20px 42px !important;
-    border-width: 5px !important;
-  }
-}
-
-
 /* ==========================================================================
    SMOOTH 60/120FPS GPU HARDWARE ACCELERATION & LAYER PROMOTION
    ========================================================================== */
@@ -4790,12 +3337,6 @@ body {
   contain: layout style;
 }
 
-.headlight-beam,
-.road-light-patch {
-  will-change: opacity, transform;
-  transform: translateZ(0);
-}
-
 .rail-train svg,
 .veh svg {
   shape-rendering: geometricPrecision;
@@ -4818,19 +3359,6 @@ body {
   bottom: 6px !important;
   z-index: 9 !important;
 }
-.veh.bus .headlight-beam {
-  right: -150px !important;
-  top: 7px !important;
-  width: 155px !important;
-  height: 30px !important;
-  clip-path: polygon(0% 48%, 100% 0%, 100% 100%, 0% 55%) !important;
-}
-.veh.bus .road-light-patch {
-  right: -140px !important;
-  bottom: -4px !important;
-  width: 115px !important;
-}
-
 
 /* ==========================================================================
    1. CUSTOM PIXEL CURSORS (RETRO 16-BIT İMLEÇLER)
@@ -4838,9 +3366,19 @@ body {
 html, body {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM10 10h1v1h-1zM0 11h1v1h-1zM11 11h1v1h-1zM0 12h1v1h-1zM7 12h5v1h-5zM0 13h1v1h-1zM2 13h2v1h-2zM6 13h1v1h-1zM0 14h2v1h-2zM4 14h1v1h-1zM7 14h1v1h-1zM0 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM6 18h2v1h-2z' fill='%23000000'/%3E%3Cpath d='M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h9v1h-9zM1 11h10v1h-10zM1 12h6v1h-6zM1 13h1v1h-1zM4 13h2v1h-2zM5 14h2v1h-2zM5 15h2v1h-2zM6 16h2v1h-2zM6 17h2v1h-2z' fill='%23ffffff'/%3E%3C/svg%3E") 0 0, auto !important;
 }
-a, button, input[type="button"], input[type="submit"], input[type="reset"], input[type="range"], select,
-.clickable, .grass-squirrel, .pond-fountain, .hakkimda-cat, .cat-bw, .icon-button, .time-slider-capsule,
-.tag, .park-bench-spot, .pond-swimmer {
+a,
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="range"],
+select,
+.grass-squirrel,
+.hakkimda-cat,
+.cat-bw,
+.time-slider-capsule,
+.park-bench-spot,
+.pond-swimmer {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h2v1h-2zM3 1h1v1h-1zM6 1h1v1h-1zM3 2h1v1h-1zM6 2h1v1h-1zM3 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM6 4h1v1h-1zM3 5h1v1h-1zM6 5h4v1h-4zM3 6h1v1h-1zM6 6h1v1h-1zM10 6h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM2 8h2v1h-2zM6 8h1v1h-1zM10 8h1v1h-1zM13 8h2v1h-2zM1 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM1 12h1v1h-1zM5 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM2 13h1v1h-1zM15 13h1v1h-1zM2 14h1v1h-1zM15 14h1v1h-1zM3 15h1v1h-1zM14 15h1v1h-1zM3 16h1v1h-1zM14 16h1v1h-1zM4 17h1v1h-1zM13 17h1v1h-1zM4 18h1v1h-1zM13 18h1v1h-1zM5 19h8v1h-8z' fill='%23000000'/%3E%3Cpath d='M4 1h2v1h-2zM4 2h2v1h-2zM4 3h2v1h-2zM4 4h2v1h-2zM4 5h2v1h-2zM4 6h2v1h-2zM7 6h3v1h-3zM4 7h2v1h-2zM7 7h3v1h-3zM4 8h2v1h-2zM7 8h3v1h-3zM11 8h2v1h-2zM2 9h2v1h-2zM5 9h1v1h-1zM7 9h3v1h-3zM11 9h1v1h-1zM13 9h2v1h-2zM2 10h2v1h-2zM5 10h1v1h-1zM7 10h3v1h-3zM11 10h1v1h-1zM13 10h2v1h-2zM2 11h2v1h-2zM5 11h1v1h-1zM7 11h3v1h-3zM11 11h1v1h-1zM13 11h2v1h-2zM2 12h3v1h-3zM6 12h5v1h-5zM12 12h3v1h-3zM3 13h12v1h-12zM3 14h12v1h-12zM4 15h10v1h-10zM4 16h10v1h-10zM5 17h8v1h-8zM5 18h8v1h-8z' fill='%23ffffff'/%3E%3C/svg%3E") 5 0, pointer !important;
 }
 
@@ -4888,63 +3426,8 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
 /* ==========================================================================
    3. POND SHIMMER: LAMP & TRAIN WATER REFLECTIONS (SUYA LAMBA & TREN YANSIMASI)
    ========================================================================== */
-.pond-reflections-container {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 1;
-}
-.pond-lamp-glow {
-  position: absolute;
-  top: 0;
-  width: clamp(26px, 4vw, 42px);
-  height: 100%;
-  opacity: 0;
-  background: linear-gradient(180deg, rgba(254, 240, 138, 0.45) 0%, rgba(251, 191, 36, 0.22) 50%, transparent 95%);
-  filter: blur(1.5px);
-  transform-origin: top center;
-  transition: opacity 0.8s ease;
-}
-.pond-lamp-glow.left { left: 18%; animation: lampGlowWiggle 3.2s ease-in-out infinite alternate; }
-.pond-lamp-glow.center { left: 47%; animation: lampGlowWiggle 2.8s ease-in-out -1.2s infinite alternate; }
-.pond-lamp-glow.right { left: 78%; animation: lampGlowWiggle 3.5s ease-in-out -2s infinite alternate; }
-
-.phase-night .pond-lamp-glow {
-  opacity: 0.88;
-}
-.phase-dusk .pond-lamp-glow {
-  opacity: 0.55;
-}
-@keyframes lampGlowWiggle {
-  0% { transform: scaleX(0.85) skewX(-2deg); opacity: 0.75; }
-  50% { transform: scaleX(1.15) skewX(2deg); opacity: 0.95; }
-  100% { transform: scaleX(0.9) skewX(-1deg); opacity: 0.8; }
-}
 
 /* Train Window Shimmer on Pond Surface (Tren Geçerken Göle Düşen Işık Huzmesi) */
-.pond-train-reflection {
-  position: absolute;
-  top: 2px;
-  left: -200px;
-  width: 260px;
-  height: 14px;
-  background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.5) 20%, rgba(251, 191, 36, 0.75) 50%, rgba(254, 240, 138, 0.5) 80%, transparent 100%);
-  filter: blur(2px);
-  opacity: 0;
-  pointer-events: none;
-}
-.phase-night .pond-train-reflection {
-  opacity: 0.75;
-  animation: pondTrainReflect 18s linear infinite;
-}
-@keyframes pondTrainReflect {
-  0%, 15% { transform: translateX(0); opacity: 0; }
-  25% { opacity: 0.8; }
-  75% { opacity: 0.8; }
-  85%, 100% { transform: translateX(calc(100vw + 300px)); opacity: 0; }
-}
 
 /* ==========================================================================
    4. POND UNDERWATER: KOI FISH & WATER BUBBLES (KOİ BALIKLARI & FISKİYE KABARCIKLARI)
@@ -4963,18 +3446,8 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
   filter: drop-shadow(0 4px 6px rgba(10, 25, 70, 0.55));
   will-change: transform;
 }
-.koi-svg {
-  display: block;
-  overflow: visible;
-}
 
 /* Rhythmic Tail Propulsion (Canlı Kuyruk Çırpma & İtki Hareketi) */
-.koi-tail {
-  animation: koiTailPropel 0.3s ease-in-out infinite alternate;
-}
-.koi-1 .koi-tail { transform-origin: 7px 7px; animation-duration: 0.32s; }
-.koi-2 .koi-tail { transform-origin: 6px 6px; animation-duration: 0.28s; }
-.koi-3 .koi-tail { transform-origin: 5px 5px; animation-duration: 0.25s; }
 
 @keyframes koiTailPropel {
   0% { transform: rotate(-24deg); }
@@ -4982,14 +3455,7 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
 }
 
 /* Fluttering Pectoral Fins (Yüzgeç Çırpınışı) */
-.koi-fin-t {
-  transform-origin: 15px 4px;
-  animation: koiFinFlutterT 0.5s ease-in-out infinite alternate;
-}
-.koi-fin-b {
-  transform-origin: 15px 10px;
-  animation: koiFinFlutterB 0.5s ease-in-out infinite alternate 0.15s;
-}
+
 @keyframes koiFinFlutterT {
   0% { transform: rotate(-18deg); }
   100% { transform: rotate(18deg); }
@@ -5000,10 +3466,7 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
 }
 
 /* Organic Spine & Body Flexion (Gövde Dalgalanması & Kıvrılma) */
-.koi-body-group {
-  transform-origin: 16px 7px;
-  animation: koiBodyFlex 0.6s ease-in-out infinite alternate;
-}
+
 @keyframes koiBodyFlex {
   0% { transform: rotate(-3.5deg) scaleY(0.96); }
   100% { transform: rotate(3.5deg) scaleY(1.04); }
@@ -5151,33 +3614,13 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
 /* ==========================================================================
    5. FLOATING WATER LILIES & LOTUS FLOWERS (NİLÜFERLER)
    ========================================================================== */
-.pond-water-lilies {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 4;
-}
+
 .water-lily-cluster {
   position: absolute;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
   will-change: transform;
 }
-.water-lily-cluster.wl-1 {
-  bottom: 6px;
-  left: 12%;
-  animation: lilyBob 3.6s ease-in-out infinite alternate;
-}
-.water-lily-cluster.wl-2 {
-  bottom: 8px;
-  right: 14%;
-  animation: lilyBob 4.2s ease-in-out -1.5s infinite alternate;
-}
-.water-lily-cluster.wl-3 {
-  bottom: 16px;
-  right: 23%;
-  animation: lilyBob 3.2s ease-in-out -2.2s infinite alternate;
-}
+
 @keyframes lilyBob {
   0% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-2px) rotate(1.5deg); }
@@ -5213,9 +3656,6 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
 .firefly.ff-2 { left: 14%; bottom: 95px; animation-duration: 5.6s, 2.8s; animation-delay: -1.2s, -0.6s; }
 .firefly.ff-3 { left: 22%; bottom: 70px; animation-duration: 4.2s, 1.9s; animation-delay: -2.5s, -1.1s; }
 .firefly.ff-4 { left: 30%; bottom: 45px; animation-duration: 6.0s, 3.1s; animation-delay: -0.8s, -1.8s; }
-.firefly.ff-5 { left: 72%; bottom: 50px; animation-duration: 5.1s, 2.5s; animation-delay: -3.2s, -0.4s; }
-.firefly.ff-6 { left: 82%; bottom: 75px; animation-duration: 4.5s, 2.1s; animation-delay: -1.7s, -1.3s; }
-.firefly.ff-7 { left: 18%; bottom: 120px; animation-duration: 5.8s, 2.6s; animation-delay: -2.1s, -0.9s; }
 
 @keyframes fireflyFloat {
   0% { transform: translate3d(0, 0, 0); }
@@ -5302,56 +3742,6 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
 .grass-squirrel:active {
   transform: scale(1.2) translateY(-4px);
 }
-.sq-munch-acorn {
-  opacity: 0;
-  transform-origin: 18.5px 13.5px;
-  transform: scale(0.4);
-  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.grass-squirrel:hover .sq-munch-acorn,
-.grass-squirrel:active .sq-munch-acorn {
-  opacity: 1;
-  transform: scale(1);
-  animation: sqNibble 0.22s ease-in-out infinite alternate;
-}
-.sq-love-hearts {
-  opacity: 0;
-  transform: translateY(0);
-  transition: opacity 0.2s, transform 0.4s ease-out;
-}
-.grass-squirrel:hover .sq-love-hearts,
-.grass-squirrel:active .sq-love-hearts {
-  opacity: 1;
-  transform: translateY(-8px);
-  animation: sqHeartFloat 0.8s ease-out infinite;
-}
-.grass-squirrel:hover .sq-tail,
-.grass-squirrel:active .sq-tail {
-  transform-origin: 6px 19px;
-  animation: sqTailHappy 0.2s ease-in-out infinite alternate;
-}
-.grass-squirrel:hover .sq-ear-left,
-.grass-squirrel:active .sq-ear-left {
-  transform-origin: 14px 8px;
-  animation: sqEarTwitch 0.3s ease-in-out infinite alternate;
-}
-@keyframes sqNibble {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(0.5px, -1px) scale(1.08); }
-}
-@keyframes sqTailHappy {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(14deg); }
-}
-@keyframes sqEarTwitch {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(-12deg); }
-}
-@keyframes sqHeartFloat {
-  0% { opacity: 0; transform: translateY(0) scale(0.6); }
-  50% { opacity: 1; transform: translateY(-7px) scale(1.1); }
-  100% { opacity: 0; transform: translateY(-14px) scale(0.9); }
-}
 
 /* ==========================================================================
    /* ==========================================================================
@@ -5400,25 +3790,7 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
   inset: 2px !important;
   background: repeating-linear-gradient(45deg, #000000 0 2px, #475569 2px 7px) !important;
 }
-.mast-bracket {
-  position: absolute !important;
-  top: 8px !important;
-  left: 6px !important;
-  width: 28px !important;
-  height: 5px !important;
-  background: #000000 !important;
-  border-radius: 1px !important;
-}
-.mast-insulator {
-  position: absolute !important;
-  top: 13px !important;
-  left: 24px !important;
-  width: 6px !important;
-  height: 16px !important;
-  background: repeating-linear-gradient(180deg, #cbd5e1 0 2.5px, #475569 2.5px 5px) !important;
-  border: 1.5px solid #000000 !important;
-  border-radius: 2px !important;
-}
+
 .phase-night .catenary-mast {
   background: #1e293b !important;
   border-color: #000000 !important;
@@ -5437,39 +3809,6 @@ a, button, input[type="button"], input[type="submit"], input[type="reset"], inpu
    ========================================================================== */
 /* Tren ışık yansıması SADECE gece (night) veya alacakaranlık (dusk) modunda görünür */
 /* Gündüz (day & dawn) modunda trenin iç ışıkları kapalı olduğu için göle sarı ışık yansımaz */
-.pond-train-reflection-follower {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 716px !important;
-  height: 16px !important;
-  pointer-events: none !important;
-  opacity: 0;
-  display: none !important;
-  will-change: transform, opacity;
-}
-
-html.phase-night .pond-train-reflection-follower,
-html.phase-dusk .pond-train-reflection-follower,
-body.phase-night .pond-train-reflection-follower,
-body.phase-dusk .pond-train-reflection-follower {
-  display: block !important;
-}
-
-.phase-day .pond-train-reflection-follower,
-.phase-dawn .pond-train-reflection-follower,
-html:not(.phase-night):not(.phase-dusk) body .pond-train-reflection-follower,
-body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
-  display: none !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-}
-
-.pond-train-reflection-follower svg {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-}
 
 /* ==========================================================================
    11. INDEPENDENT NATURAL FIREFLIES (BİRBİRİNDEN BAĞIMSIZ UÇUŞAN ATEŞ BÖCEKLERİ)
@@ -5495,23 +3834,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   display: block !important;
 }
 
-.natural-firefly {
-  position: absolute !important;
-  width: 5px !important;
-  height: 5px !important;
-  pointer-events: none !important;
-  will-change: transform, opacity, left, bottom;
-}
-
-.natural-firefly .ff-core {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  border-radius: 50% !important;
-  background: #fef08a !important;
-  box-shadow: 0 0 6px 2px rgba(250, 204, 21, 0.95), 0 0 12px 4px rgba(132, 204, 22, 0.65) !important;
-}
-
 /* ==========================================================================
    12. DISTANT METROPOLITAN SKYLINE (ARKA PLAN DERİNLİK SİLÜETİ)
    Perspektif derinliği sağlar: Plazaların arkasında, gökyüzünün önünde 2.5D derinlik
@@ -5530,86 +3852,20 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   z-index: 1 !important;
   pointer-events: none !important;
   opacity: 0.65 !important;
-  filter: contrast(0.9) !important;
+  /* Eski contrast(0.9) filtresi kaldırıldı; etkisi aşağıdaki renklere işlendi (c' = 0.9c + 12.75) */
+  filter: none !important;
 }
-.dist-tower {
-  flex: 1 1 0 !important;
-  min-width: clamp(22px, 3.5vw, 65px) !important;
-  max-width: 72px !important;
-  background: linear-gradient(180deg, #334960 0%, #1e2c3a 45%, #131c26 100%) !important;
-  border: 1px solid rgba(15, 23, 42, 0.8) !important;
-  border-bottom: 0 !important;
-  border-radius: 2px 2px 0 0 !important;
-  position: relative !important;
-  box-shadow: inset 1.5px 0 rgba(255, 255, 255, 0.16), inset -1.5px 0 rgba(0, 0, 0, 0.45) !important;
-  /* Distant micro window grid texture */
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0px,
-    transparent 3.5px,
-    rgba(186, 230, 253, 0.35) 3.5px,
-    rgba(186, 230, 253, 0.35) 6px
-  ), repeating-linear-gradient(
-    90deg,
-    transparent 0px,
-    transparent 3px,
-    rgba(0, 0, 0, 0.18) 3px,
-    rgba(0, 0, 0, 0.18) 6px
-  ) !important;
-}
-.dist-tower.dt-1 {
-  clip-path: polygon(0 8px, 15% 8px, 15% 0, 85% 0, 85% 8px, 100% 8px, 100% 100%, 0 100%) !important;
-}
-.dist-tower.dt-2 {
-  clip-path: polygon(0 0, 80% 0, 100% 14px, 100% 100%, 0 100%) !important;
-}
-.dist-tower.dt-3 {
-  clip-path: polygon(50% 0, 85% 10px, 100% 10px, 100% 100%, 0 100%, 0 10px, 15% 10px) !important;
-}
-.dist-tower.dt-4 {
-  clip-path: polygon(20% 0, 80% 0, 100% 12px, 100% 100%, 0 100%, 0 12px) !important;
-}
-.dist-beacon {
-  position: absolute !important;
-  top: -8px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  width: 2px !important;
-  height: 8px !important;
-  background: #1e293b !important;
-}
-.dist-beacon::after {
-  content: "" !important;
-  position: absolute !important;
-  top: -2px !important;
-  left: -1px !important;
-  width: 4px !important;
-  height: 4px !important;
-  background: #ef4444 !important;
-  border-radius: 50% !important;
-  box-shadow: 0 0 5px #ef4444 !important;
-  animation: redBeacon 1.8s ease-in-out infinite alternate !important;
-}
+
+/* Gün batımında eski filtre yoktu: özgün renkleri geri ver */
 
 .phase-night .skyline-distant {
   opacity: 0.75 !important;
 }
-.phase-night .dist-tower {
-  background: linear-gradient(180deg, #111a28 0%, #090e17 100%) !important;
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0px,
-    transparent 4px,
-    rgba(253, 224, 71, 0.22) 4px,
-    rgba(253, 224, 71, 0.22) 6.5px
-  ) !important;
-  border-color: #05080e !important;
-}
+
 .phase-dusk .skyline-distant {
   opacity: 0.7 !important;
   filter: none !important;
 }
-
 
 /* ==========================================================================
    13. UI/UX ACCESSIBILITY & FOCUS ENHANCEMENTS
@@ -5632,170 +3888,16 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
    ========================================================================== */
 
 /* 1. Classic Rooftop Water Tower on Steel Stilts (Retro Ahşap Su Kulesi) */
-.roof-water-tower {
-  position: absolute !important;
-  top: -28px !important;
-  left: 20% !important;
-  width: 18px !important;
-  height: 28px !important;
-  pointer-events: none !important;
-  z-index: 4 !important;
-}
-.roof-water-tower::before {
-  content: "" !important;
-  position: absolute !important;
-  top: 0 !important;
-  left: 1px !important;
-  width: 16px !important;
-  height: 14px !important;
-  background: linear-gradient(90deg, #451a03 0%, #78350f 45%, #92400e 65%, #451a03 100%) !important;
-  border: 1.5px solid #1c0a00 !important;
-  border-radius: 2px 2px 1px 1px !important;
-  box-shadow: inset 0 3px 0 #291003, inset 0 8px 0 rgba(0, 0, 0, 0.4) !important;
-}
-.roof-water-tower::after {
-  content: "" !important;
-  position: absolute !important;
-  bottom: 0 !important;
-  left: 3px !important;
-  width: 12px !important;
-  height: 14px !important;
-  background: repeating-linear-gradient(
-    90deg,
-    #1e293b 0px,
-    #1e293b 2px,
-    transparent 2px,
-    transparent 4px
-  ) !important;
-  box-shadow: 0 -2px 0 #1e293b !important;
-}
 
 /* 2. HVAC Rooftop Mechanical Chillers & Ventilation Units */
-.roof-hvac {
-  position: absolute !important;
-  top: -10px !important;
-  right: 15% !important;
-  width: 18px !important;
-  height: 10px !important;
-  background: linear-gradient(180deg, #64748b 0%, #334155 100%) !important;
-  border: 1.5px solid #0f172a !important;
-  border-bottom: none !important;
-  border-radius: 2px 2px 0 0 !important;
-  z-index: 3 !important;
-  box-shadow: inset 2px 0 rgba(255, 255, 255, 0.25) !important;
-}
-.roof-hvac::after {
-  content: "" !important;
-  position: absolute !important;
-  top: 2px !important;
-  left: 2px !important;
-  right: 2px !important;
-  height: 4px !important;
-  background: repeating-linear-gradient(
-    180deg,
-    #0f172a 0px,
-    #0f172a 1px,
-    #475569 1px,
-    #475569 2px
-  ) !important;
-}
 
 /* 3. Rooftop Elevator Penthouse Bulkhead */
-.roof-penthouse {
-  position: absolute !important;
-  top: -14px !important;
-  left: 10% !important;
-  width: 26px !important;
-  height: 14px !important;
-  background: linear-gradient(180deg, #475569 0%, #1e293b 100%) !important;
-  border: 2px solid #0f172a !important;
-  border-bottom: none !important;
-  border-radius: 2px 2px 0 0 !important;
-  z-index: 3 !important;
-}
-.roof-penthouse.small {
-  width: 18px !important;
-  height: 10px !important;
-  top: -10px !important;
-}
 
 /* 4. Art Deco Stepped Setback & Decorative Pyramidal Crown */
-.roof-artdeco-crown {
-  position: absolute !important;
-  top: -20px !important;
-  left: 15% !important;
-  right: 15% !important;
-  height: 20px !important;
-  background: linear-gradient(180deg, #a89f91 0%, #635748 100%) !important;
-  clip-path: polygon(25% 0%, 75% 0%, 85% 50%, 100% 100%, 0% 100%, 15% 50%) !important;
-  border: 2px solid #241d15 !important;
-  z-index: 3 !important;
-}
-.roof-artdeco-crown::after {
-  content: "" !important;
-  position: absolute !important;
-  top: -8px !important;
-  left: 45% !important;
-  width: 3px !important;
-  height: 10px !important;
-  background: #ffd35a !important;
-  box-shadow: 0 0 5px #ffd35a !important;
-}
 
 /* 5. Modernist 45° Sloped Glass Crown & Parabolic Satellite Dish */
-.roof-sloped {
-  position: absolute !important;
-  top: -18px !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: 18px !important;
-  background: linear-gradient(135deg, #94a3b8 0%, #475569 100%) !important;
-  clip-path: polygon(0% 100%, 100% 0%, 100% 100%) !important;
-  z-index: 3 !important;
-}
-.roof-satellite {
-  position: absolute !important;
-  top: -14px !important;
-  left: 18% !important;
-  width: 12px !important;
-  height: 12px !important;
-  border-radius: 50% 50% 0 50% !important;
-  border: 2px solid #cbd5e1 !important;
-  border-top-color: #0f172a !important;
-  transform: rotate(-35deg) !important;
-  z-index: 4 !important;
-}
 
 /* 6. Broadcast Lattice Antenna Array with Dual Blinking Beacons */
-.roof-antenna-array {
-  position: absolute !important;
-  top: -34px !important;
-  left: 45% !important;
-  width: 4px !important;
-  height: 34px !important;
-  background: #1e293b !important;
-  z-index: 4 !important;
-}
-.roof-antenna-array::before,
-.roof-antenna-array::after {
-  content: "" !important;
-  position: absolute !important;
-  width: 5px !important;
-  height: 5px !important;
-  background: #ef4444 !important;
-  border-radius: 50% !important;
-  box-shadow: 0 0 6px #ef4444 !important;
-  animation: redBeacon 1.4s ease-in-out infinite alternate !important;
-}
-.roof-antenna-array::before {
-  top: -2px !important;
-  left: -0.5px !important;
-}
-.roof-antenna-array::after {
-  top: 14px !important;
-  left: -8px !important;
-  box-shadow: 0 0 6px #ef4444, 16px 0 6px #ef4444 !important;
-}
 
 /* Skybridge removed */
 
@@ -5812,10 +3914,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   box-shadow: 4px -2px 16px rgba(0,0,0,0.55),
               inset 3px 0 10px rgba(253, 224, 71, 0.18) !important;
 }
-.phase-night .roof-water-tower::before {
-  background: linear-gradient(90deg, #1c0a00 0%, #3d1b0f 50%, #1c0a00 100%) !important;
-  border-color: #0d0400 !important;
-}
 
 /* ==========================================================================
    AUTHENTIC HANDCRAFTED URBAN ARCHITECTURE (DETAYLI METROPOL BİNALARI)
@@ -5823,113 +3921,16 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
    ========================================================================== */
 
 /* 1. Brick Building Texture & Quoins */
-.brick-building {
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0px,
-    transparent 6px,
-    rgba(15, 23, 42, 0.35) 6px,
-    rgba(15, 23, 42, 0.35) 8px
-  ) !important;
-}
 
 /* 2. Limestone Art Deco Fluted Pilasters */
-.limestone-building {
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0px,
-    transparent 16px,
-    rgba(15, 23, 42, 0.25) 16px,
-    rgba(255, 255, 255, 0.12) 17px,
-    transparent 18px
-  ) !important;
-}
 
 /* 3. Bronze & Sapphire Metallic Panel Grids */
-.bronze-building, .sapphire-building, .charcoal-building, .copper-building, .teal-building {
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0px,
-    transparent 16px,
-    rgba(0, 0, 0, 0.4) 16px,
-    rgba(255, 255, 255, 0.08) 17px,
-    transparent 18px
-  ) !important;
-}
 
 /* 4. Roof Cornices (Bina Çatı Kornişleri) */
-.bldg-cornice {
-  position: absolute;
-  top: 0;
-  left: -3px;
-  right: -3px;
-  height: 6px;
-  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-  border: 1.5px solid #0f172a;
-  border-top: 2px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
-  z-index: 5;
-}
-.bldg-cornice.deco-cornice {
-  height: 8px;
-  border-top: 3px solid #ffd35a;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5), 0 0 6px rgba(255, 211, 90, 0.3);
-}
-.bldg-cornice.empire-cornice {
-  height: 9px;
-  border-top: 3px solid #60a5fa;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
-}
 
 /* 5. Fire Escapes (Yangın Merdivenleri - New York / Metropolis Stili) */
-.bldg-fire-escape {
-  position: absolute;
-  top: 14%;
-  pointer-events: none;
-  z-index: 6;
-  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.5));
-}
-.bldg-fire-escape.left-escape {
-  left: 6px;
-}
-.bldg-fire-escape.right-escape {
-  right: 6px;
-}
 
 /* 6. Entrance Lobby & Canopies (Bina Girişleri ve Saçaklar) */
-.entry {
-  position: relative !important;
-  height: clamp(14px, 2.2vh, 22px) !important;
-  background: linear-gradient(180deg, #111827 0%, #030712 100%) !important;
-  border-top: 3px solid #1e293b !important;
-  display: flex !important;
-  justify-content: center !important;
-  align-items: flex-end !important;
-  z-index: 4 !important;
-}
-.entry-canopy {
-  position: absolute;
-  top: -4px;
-  width: 55%;
-  height: 4px;
-  background: #dc2626; /* Classic red entry canopy */
-  border: 1px solid #0f172a;
-  border-radius: 1px;
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.6);
-}
-.entry-canopy::after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: repeating-linear-gradient(90deg, #dc2626 0 4px, #ffffff 4px 8px);
-}
-.grand-lobby .entry-canopy {
-  background: #3b82f6; /* Modern blue glass canopy */
-  height: 5px;
-}
 
 /* 7. Deep Recessed Windows with Sills, Lintel Shadows and Floor Spandrels (Kat Kuşakları & Silmeler) */
 .facade {
@@ -5957,68 +3958,11 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
     ) !important;
 }
 
-.px-win {
-  position: relative !important;
-  border: 2px solid #0f172a !important;
-  border-bottom: 3px solid #090d14 !important; /* Prominent window sill */
-  border-radius: 1px !important;
-  box-shadow: inset 0 3px 2px rgba(0, 0, 0, 0.65), /* Deep upper lintel shadow */
-              0 3px 0 #090d14, /* Real physical protruding sill */
-              0 4px 4px rgba(0, 0, 0, 0.3) !important;
-}
-
 /* Window Cross Mullion Divide (Pencere Doğraması / 4 Parçalı Cam) */
-.px-win::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  bottom: 0;
-  width: 1px;
-  background: rgba(15, 23, 42, 0.55);
-  z-index: 1;
-}
 
 /* 8. Window Air Conditioners (Pencere Klimaları) */
-.window-ac {
-  position: absolute;
-  bottom: -4px;
-  right: -3px;
-  width: 9px;
-  height: 7px;
-  background: linear-gradient(180deg, #94a3b8 0%, #475569 100%);
-  border: 1px solid #0f172a;
-  border-radius: 1px;
-  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.6);
-  z-index: 3;
-}
-.window-ac::before {
-  content: "";
-  position: absolute;
-  top: 1.5px;
-  left: 1px;
-  right: 1px;
-  height: 3px;
-  background: repeating-linear-gradient(180deg, #0f172a 0 1px, #64748b 1px 2px);
-}
-.window-ac::after {
-  content: "";
-  position: absolute;
-  bottom: 1px;
-  right: 1px;
-  width: 1.5px;
-  height: 1.5px;
-  background: #22c55e;
-  border-radius: 50%;
-}
 
 /* Phase Night Window Glow enhancement - Lightweight GPU-Friendly Retro Glow */
-.phase-night .px-win.lit-gold {
-  box-shadow: 0 0 4px rgba(255, 211, 90, 0.7), inset 1px 1px 0 #fffbeb, 0 1px 0 #090d14 !important;
-}
-.phase-night .px-win.lit-cyan {
-  box-shadow: 0 0 4px rgba(140, 224, 241, 0.7), inset 1px 1px 0 #ecfeff, 0 1px 0 #090d14 !important;
-}
 
 /* ==========================================================================
    ICONIC NEW YORK CITY & LOS ANGELES SKYLINE ARCHITECTURE
@@ -6066,15 +4010,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
     ),
     linear-gradient(180deg, #441c14 0%, #2a0f0a 50%, #150604 100%) !important;
 }
-.soho-cornice {
-  height: 8px !important;
-  background: linear-gradient(180deg, #2a1810 0%, #150905 100%) !important;
-  border-top: 2.5px solid #d97706 !important;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6) !important;
-}
-.soho-awning {
-  background: repeating-linear-gradient(90deg, #15803d 0 4px, #fef08a 4px 8px) !important;
-}
 
 /* 2. LA EASTERN COLUMBIA BUILDING (Turkuaz Terra Cotta & Altın Art Deco Düşey Flütler) */
 .la-eastern-columbia {
@@ -6117,53 +4052,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
       rgba(1, 24, 18, 0.5) 14px
     ),
     linear-gradient(180deg, #07403a 0%, #052925 50%, #021413 100%) !important;
-}
-.la-deco-cornice {
-  border-top: 3px solid #facc15 !important;
-  box-shadow: 0 0 8px rgba(250, 204, 21, 0.5) !important;
-}
-.la-clock-tower {
-  position: absolute !important;
-  top: -26px !important;
-  left: 22% !important;
-  right: 22% !important;
-  height: 26px !important;
-  background: linear-gradient(180deg, #0d9488 0%, #115e59 100%) !important;
-  border: 2px solid #022c22 !important;
-  border-bottom: none !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  z-index: 5 !important;
-  clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%) !important;
-}
-.la-clock-tower .clock-face {
-  width: 10px !important;
-  height: 10px !important;
-  background: #fef08a !important;
-  border: 1.5px solid #022c22 !important;
-  border-radius: 50% !important;
-  box-shadow: 0 0 5px rgba(254, 240, 138, 0.8) !important;
-  position: relative !important;
-}
-.la-clock-tower .clock-face::after {
-  content: "" !important;
-  position: absolute !important;
-  top: 2px !important;
-  left: 4px !important;
-  width: 1px !important;
-  height: 3px !important;
-  background: #0f172a !important;
-}
-.la-clock-tower .clock-finial {
-  position: absolute !important;
-  top: -6px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  width: 2px !important;
-  height: 6px !important;
-  background: #facc15 !important;
-  box-shadow: 0 0 4px #facc15 !important;
 }
 
 /* 3. NYC CHRYSLER / EMPIRE STATE VAULTED SUNBURST CROWN (Çelik & Granit Kademeli Kolonlar) */
@@ -6208,64 +4096,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
     ),
     linear-gradient(180deg, #1a283b 0%, #101c2b 50%, #070e17 100%) !important;
 }
-.chrysler-sunburst-crown {
-  position: absolute !important;
-  top: -46px !important;
-  left: 10% !important;
-  right: 10% !important;
-  height: 46px !important;
-  z-index: 5 !important;
-  pointer-events: none !important;
-}
-.chrysler-sunburst-crown .crown-tier {
-  position: absolute !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 50%, #475569 100%) !important;
-  border: 1.5px solid #0f172a !important;
-  border-bottom: none !important;
-  box-shadow: inset 1px 0 rgba(255, 255, 255, 0.8), inset -1px 0 rgba(0, 0, 0, 0.4) !important;
-}
-.chrysler-sunburst-crown .crown-tier.t1 {
-  bottom: 0 !important;
-  width: 80% !important;
-  height: 12px !important;
-  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%) !important;
-}
-.chrysler-sunburst-crown .crown-tier.t2 {
-  bottom: 11px !important;
-  width: 60% !important;
-  height: 12px !important;
-  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%) !important;
-}
-.chrysler-sunburst-crown .crown-tier.t3 {
-  bottom: 22px !important;
-  width: 40% !important;
-  height: 10px !important;
-  clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%) !important;
-}
-.chrysler-needle {
-  position: absolute !important;
-  bottom: 31px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  width: 3px !important;
-  height: 16px !important;
-  background: #f8fafc !important;
-  box-shadow: 0 0 6px #ffffff !important;
-}
-.chrysler-needle::after {
-  content: "" !important;
-  position: absolute !important;
-  top: -2px !important;
-  left: -1px !important;
-  width: 5px !important;
-  height: 5px !important;
-  background: #ef4444 !important;
-  border-radius: 50% !important;
-  box-shadow: 0 0 8px #ef4444 !important;
-  animation: redBeacon 1.2s ease-in-out infinite alternate !important;
-}
 
 /* 4. LA US BANK TOWER (Granit & Bronz Giydirme Izgarası) */
 .la-us-bank-tower {
@@ -6307,41 +4137,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
       rgba(10, 6, 4, 0.5) 18px
     ),
     linear-gradient(180deg, #322316 0%, #1e130a 50%, #0d0804 100%) !important;
-}
-.us-bank-halo-crown {
-  position: absolute !important;
-  top: -16px !important;
-  left: 8% !important;
-  right: 8% !important;
-  height: 16px !important;
-  background: linear-gradient(180deg, #475569 0%, #1e293b 100%) !important;
-  border: 2px solid #0f172a !important;
-  border-bottom: none !important;
-  border-radius: 6px 6px 0 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  z-index: 5 !important;
-  box-shadow: 0 0 10px rgba(254, 240, 138, 0.4) !important;
-}
-.halo-ring {
-  position: absolute !important;
-  top: -4px !important;
-  left: -2px !important;
-  right: -2px !important;
-  height: 6px !important;
-  background: linear-gradient(90deg, #fbbf24 0%, #ffffff 50%, #fbbf24 100%) !important;
-  border-radius: 3px !important;
-  box-shadow: 0 0 8px #fef08a, 0 0 14px rgba(251, 191, 36, 0.7) !important;
-}
-.us-bank-halo-crown .roof-helipad {
-  position: static !important;
-  width: 14px !important;
-  height: 10px !important;
-  border: none !important;
-  background: transparent !important;
-  font-size: 8px !important;
-  color: #ffffff !important;
 }
 
 /* 5. NYC CITIGROUP CENTER (Yatay Alüminyum Spandrel Paneller & Yansıma Bantları) */
@@ -6386,18 +4181,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
     ),
     linear-gradient(180deg, #2a3544 0%, #1b232e 50%, #0d1218 100%) !important;
 }
-.citigroup-sloped-crown {
-  position: absolute !important;
-  top: -24px !important;
-  left: 0 !important;
-  right: 0 !important;
-  height: 24px !important;
-  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #475569 100%) !important;
-  clip-path: polygon(0% 100%, 100% 0%, 100% 100%) !important;
-  border-right: 2px solid #1a202c !important;
-  box-shadow: inset -2px 0 rgba(0, 0, 0, 0.4) !important;
-  z-index: 4 !important;
-}
 
 /* 6. LA WILSHIRE GRAND (Cam Cephe Mullion & Derin Mavi Yapısal Finler) */
 .la-wilshire-tower {
@@ -6438,10 +4221,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
       rgba(4, 9, 15, 0.5) 18px
     ),
     linear-gradient(180deg, #17283c 0%, #0f1c2b 50%, #060c14 100%) !important;
-}
-.wilshire-cornice {
-  border-top: 3px solid #38bdf8 !important;
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.5) !important;
 }
 
 /* 7. NYC ROCKEFELLER CENTER (30 Rock Kireçtaşı Blok Derzleri & Art Deco Taş Silmeleri) */
@@ -6484,13 +4263,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
     ),
     linear-gradient(180deg, #35251c 0%, #231610 50%, #110905 100%) !important;
 }
-.rockefeller-cornice {
-  border-top: 2.5px solid #d97706 !important;
-}
-.rockefeller-setback {
-  background: linear-gradient(180deg, #8c7365 0%, #523d33 100%) !important;
-  border-color: #1c130e !important;
-}
 
 /* 8. NYC WOOLWORTH BUILDING (Gotik Taş Oymacılığı & Terra Cotta Kolon Hatları) */
 .nyc-woolworth-tower {
@@ -6532,28 +4304,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
       rgba(5, 8, 12, 0.5) 16px
     ),
     linear-gradient(180deg, #222b37 0%, #151c25 50%, #0a0e13 100%) !important;
-}
-.woolworth-copper-roof {
-  position: absolute !important;
-  top: -26px !important;
-  left: 12% !important;
-  right: 12% !important;
-  height: 26px !important;
-  background: linear-gradient(180deg, #10b981 0%, #059669 45%, #047857 100%) !important;
-  clip-path: polygon(50% 0%, 100% 100%, 0% 100%) !important;
-  border: 1.5px solid #064e3b !important;
-  box-shadow: inset 2px 0 rgba(255, 255, 255, 0.3), inset -2px 0 rgba(0, 0, 0, 0.4) !important;
-  z-index: 5 !important;
-}
-.copper-spire {
-  position: absolute !important;
-  top: -6px !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  width: 2px !important;
-  height: 8px !important;
-  background: #34d399 !important;
-  box-shadow: 0 0 4px #34d399 !important;
 }
 
 /* 9. NYC BROOKLYN DUMBO WAREHOUSE (Endüstriyel Tuğla ve Harç Izgarası) */
@@ -6640,20 +4390,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
 }
 
 /* Night Lighting for Iconic Crowns */
-.phase-night .halo-ring {
-  background: linear-gradient(90deg, #fde047 0%, #ffffff 50%, #fde047 100%) !important;
-  box-shadow: 0 0 10px #fef08a, 0 0 20px rgba(250, 204, 21, 0.9) !important;
-}
-.phase-night .la-clock-tower .clock-face {
-  background: #fef08a !important;
-  box-shadow: 0 0 10px #fde047, 0 0 16px rgba(250, 204, 21, 0.7) !important;
-}
-.phase-night .chrysler-needle {
-  box-shadow: 0 0 10px #ffffff, 0 0 20px rgba(255, 255, 255, 0.8) !important;
-}
-.phase-night .crown-tier {
-  box-shadow: 0 0 8px rgba(147, 197, 253, 0.4), inset 1px 0 rgba(255, 255, 255, 0.8) !important;
-}
 
 /* ==========================================================================
    INTERACTIVE METRO COMMUTER TRAIN (CANLANDIRILMIŞ ULTRA DETAYLI TREN)
@@ -6661,207 +4397,29 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
    ========================================================================== */
 
 /* 1. Ray Işık Konisi (Headlight Beam & Track Surface Pool) */
-.t-headlight-beam {
-  opacity: 0.08;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-}
-.t-headlight-pool {
-  opacity: 0.1;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-}
-
-.phase-dusk .t-headlight-beam {
-  opacity: 0.55 !important;
-  filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.5)) !important;
-}
-.phase-dusk .t-headlight-pool {
-  opacity: 0.5 !important;
-}
-
-.phase-night .t-headlight-beam {
-  opacity: 0.88 !important;
-  filter: none !important;
-}
-.phase-night .t-headlight-pool {
-  opacity: 0.8 !important;
-  filter: none !important;
-}
 
 /* 2. Kuyruk Lambaları (Tail Lights) */
-.t-tail-light {
-  fill: #dc2626;
-}
-.t-tail-aura {
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-}
-.phase-dusk .t-tail-light {
-  fill: #ef4444 !important;
-  filter: none !important;
-}
-.phase-dusk .t-tail-aura {
-  opacity: 0.45 !important;
-}
-.phase-night .t-tail-light {
-  fill: #ef4444 !important;
-  filter: none !important;
-}
-.phase-night .t-tail-aura {
-  opacity: 0.85 !important;
-}
 
 /* 3. Piksel Yolcu & Kondüktör Silüetleri (Passenger & Driver Silhouettes) */
-.t-passenger, .t-driver {
-  pointer-events: none;
-}
-.t-passenger circle, .t-passenger path,
-.t-driver circle, .t-driver path {
-  fill: #1e293b;
-  opacity: 0.75;
-}
-.phase-night .t-passenger circle, .phase-night .t-passenger path,
-.phase-night .t-driver circle, .phase-night .t-driver path {
-  fill: #080d18 !important;
-  opacity: 0.95 !important;
-}
 
 /* 4. Katener Kıvılcımı (Pantograph Electric Arc Spark) */
-.t-pantograph-spark {
-  opacity: 0;
-  pointer-events: none;
-  transform-origin: 213px -15px;
-}
-.spark-c2 {
-  animation: pantographSpark1 6.5s infinite ease-in-out;
-}
-.spark-c5 {
-  transform-origin: 627px -15px;
-  animation: pantographSpark2 7.2s infinite ease-in-out 3s;
-}
-
-@keyframes pantographSpark1 {
-  0%, 88%, 100% { opacity: 0; transform: scale(0.3); }
-  89% { opacity: 1; transform: scale(1.3); }
-  90% { opacity: 0.4; transform: scale(0.8); }
-  91% { opacity: 1; transform: scale(1.6); }
-  92.5% { opacity: 0; transform: scale(0.3); }
-}
-
-@keyframes pantographSpark2 {
-  0%, 86%, 100% { opacity: 0; transform: scale(0.3); }
-  87% { opacity: 1; transform: scale(1.3); }
-  88% { opacity: 0.35; transform: scale(0.7); }
-  89% { opacity: 1; transform: scale(1.7); }
-  90.5% { opacity: 0; transform: scale(0.3); }
-}
 
 /* 5. Dijital Rota Tabelası & Ön Far */
-.t-dest-board {
-  fill: #10b981;
-}
-.phase-night .t-dest-board, .phase-dusk .t-dest-board {
-  fill: #34d399 !important;
-  filter: none !important;
-}
+
 .phase-night .t-lamp {
   fill: #ffffff !important;
   filter: none !important;
 }
-.t-door-win {
-  stroke-width: 1 !important;
-}
-
 
 /* ===== TRAIN VISUAL REVAMP (3D BODY, GLASS REFLECTION & MECHANICAL ACCENTS) ===== */
-.t-glass-glare {
-  opacity: 0.35;
-  pointer-events: none;
-}
-.t-glass-glare-soft {
-  opacity: 0.2;
-  pointer-events: none;
-}
-.phase-night .t-glass-glare,
-.phase-dusk .t-glass-glare {
-  opacity: 0.22;
-}
-.phase-night .t-glass-glare-soft,
-.phase-dusk .t-glass-glare-soft {
-  opacity: 0.12;
-}
-.t-bogie circle {
-  transition: fill 0.3s ease;
-}
-.phase-night .t-pilot line[stroke="#facc15"] {
-  filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.6));
-}
-
 
 /* ===== VEHICLES VISUAL REVAMP (3D BODY, INTERIOR LIGHTING & PASSENGERS) ===== */
-.veh-glare {
-  opacity: 0.45;
-  pointer-events: none;
-}
-.veh-glare-soft {
-  opacity: 0.25;
-  pointer-events: none;
-}
-.phase-night .veh-glare,
-.phase-dusk .veh-glare {
-  opacity: 0.2;
-}
-.veh-driver {
-  fill: #111827 !important;
-  opacity: 0.85;
-}
-.phase-night .veh-driver,
-.phase-dusk .veh-driver {
-  fill: #090d16 !important;
-}
 
 /* Transit Bus Night Interior Warm Lighting & Passengers */
-.bus-passengers circle,
-.bus-passengers path {
-  fill: #111827;
-  opacity: 0.88;
-}
-.phase-night .veh.bus .cw,
-.phase-dusk .veh.bus .cw {
-  fill: #ffd35a !important; /* Cozy warm amber window lighting at night */
-  filter: none !important;
-}
-.phase-night .bus-passengers circle,
-.phase-night .bus-passengers path,
-.phase-dusk .bus-passengers circle,
-.phase-dusk .bus-passengers path {
-  fill: #1e293b !important;
-  opacity: 0.95;
-}
 
 /* Bus Amber LED Digital Route Display */
-.bus-dest-led {
-  fill: #f59e0b;
-}
-.phase-night .bus-dest-led,
-.phase-dusk .bus-dest-led {
-  fill: #fbbf24 !important;
-  filter: none !important;
-}
 
 /* Sports Car & Hypercar Lightbar Styling */
-.phase-night .tl-strip,
-.phase-dusk .tl-strip {
-  stroke: #ff2a2a !important;
-  filter: none !important;
-}
-.phase-night .veh-neon,
-.phase-dusk .veh-neon {
-  filter: drop-shadow(0 0 3px #00ffff) !important;
-}
-
 
 /* ===== AIRLINER ENHANCEMENTS (STROBES, BEACONS, TWIN CONTRAILS & 3D DETAILS) ===== */
 .plane {
@@ -6904,47 +4462,12 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
 
 /* 1. ICAO / FAA Aviation Lighting */
 /* Red Anti-Collision Beacons (Gövde Üstü & Altı) */
-.beacon-red {
-  animation: beaconPulse 1.4s ease-in-out infinite;
-}
-@keyframes beaconPulse {
-  0%, 78%, 100% { opacity: 0.15; transform: scale(0.9); }
-  85% { opacity: 1; transform: scale(1.4); filter: drop-shadow(0 0 5px #ef4444); }
-  92% { opacity: 0.2; }
-}
 
 /* High-Intensity Wingtip & Tail White Strobes */
-.strobe-white {
-  animation: strobeBurst 1.2s infinite;
-}
-@keyframes strobeBurst {
-  0%, 84%, 100% { opacity: 0; }
-  86% { opacity: 1; filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 10px #ffffff); }
-  89% { opacity: 0; }
-  92% { opacity: 1; filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 12px #ffffff); }
-  95% { opacity: 0; }
-}
 
 /* Position Navigation Lights (Green Right Wingtip, Red Left Wingtip) */
-.phase-night .nav-green,
-.phase-dusk .nav-green {
-  filter: drop-shadow(0 0 4px #22c55e) !important;
-}
-.phase-night .nav-red,
-.phase-dusk .nav-red {
-  filter: drop-shadow(0 0 4px #ef4444) !important;
-}
 
 /* 4. Cockpit Windshield & Night Portholes */
-.cockpit-glass {
-  transition: fill 0.3s ease;
-}
-.phase-night .cockpit-glass,
-.phase-dusk .cockpit-glass {
-  fill: #fde047 !important;
-  filter: drop-shadow(0 0 3px #facc15);
-}
-
 
 /* ===== ENHANCED AMBIENT LIFE: BIRDS, 3D LEAVES, GHIBLI WIND & PROMINENT PLANE ===== */
 .plane {
@@ -6956,121 +4479,71 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   will-change: transform !important;
 }
 
-/* 1. AUTHENTIC AERO-DYNAMIC SWALLOW BIRDS (GERÇEKÇİ KIRLANGIÇ KUŞLARI) */
-.bird {
-  position: absolute;
-  left: 0;
-  width: 30px;
-  height: 18px;
-  animation: birdFly var(--dur, 28s) linear var(--delay, 0s) infinite;
-  transition: opacity 1s;
-  pointer-events: none;
-  z-index: 4;
+/* 1. KIRLANGIÇLAR (Bölüm 1c): piksel-art şerit, kırpıcı içinde kare atlama.
+   Yalnız transform/opacity; steps() yok (linear + çift duraklı kareler -> kompozitörde); filter yok. */
+.nb { position: absolute; left: 0; top: 0; width: 30px; height: 18px; overflow: hidden; display: block; pointer-events: none; }
+.nb-s { position: absolute; left: 0; top: 0; display: block; width: 270px; height: 18px; animation: kusCirp 3.6s linear var(--d, 0s) infinite; }
+.nb-s svg { display: block; }
+.nb-ucus { z-index: 4; animation: kusUc var(--dur, 18s) linear var(--delay, 0s) infinite; }
+.nb-suru { position: absolute; left: 0; width: 140px; height: 70px; pointer-events: none; z-index: 4; animation: kusSuru var(--dur, 20s) linear var(--delay, 0s) infinite; }
+.nb-suru.dag .nb-uye { transform: scale(.72); transform-origin: 0 0; }
+.nb-suru.dag .nb-s { animation-duration: 4.4s; }
+.nb-konar { z-index: 8; animation: kusKonTel var(--dur, 30s) linear var(--delay, 0s) infinite; }
+.nb-konar.cati { animation-name: kusKonCati; }
+.nb-konar .nb-f { animation: kusCirp 3.6s linear infinite, kusGorF var(--dur, 30s) linear var(--delay, 0s) infinite; }
+.nb-konar .nb-p { opacity: 0; transform: translateX(-210px); animation: kusTunek 5s linear infinite, kusGorP var(--dur, 30s) linear var(--delay, 0s) infinite; }
+.nb-konar.k2 .nb-p { animation-delay: -2.3s, var(--delay, 0s); }
+/* İki çırpma döngüsü + süzülme; her kare çift durakla tutulur */
+@keyframes kusCirp {
+  0%, 5.59% { transform: translateX(0); } 5.6%, 11.19% { transform: translateX(-30px); } 11.2%, 16.69% { transform: translateX(-60px); }
+  16.7%, 22.29% { transform: translateX(-90px); } 22.3%, 27.79% { transform: translateX(-120px); } 27.8%, 33.39% { transform: translateX(-150px); }
+  33.4%, 38.89% { transform: translateX(0); } 38.9%, 44.49% { transform: translateX(-30px); } 44.5%, 50.09% { transform: translateX(-60px); }
+  50.1%, 55.59% { transform: translateX(-90px); } 55.6%, 61.19% { transform: translateX(-120px); } 61.2%, 66.69% { transform: translateX(-150px); }
+  66.7%, 100% { transform: translateX(-180px); }
 }
-.bird:before, .bird:after {
-  content: none !important;
-  display: none !important;
-}
-.bird-svg {
-  display: block;
-  overflow: visible;
-  width: 30px;
-  height: 18px;
-}
-
-/* Gövde ve Çatal Kuyruk: Kanat vuruşlarıyla senkronize mikroskobik gövde yaylanması */
-.b-body-group {
-  transform-origin: 15px 9px;
-  animation: birdBodyBob 0.95s ease-in-out infinite;
-  animation-delay: var(--flap-delay, 0s);
-}
-@keyframes birdBodyBob {
-  0%   { transform: translateY(-1px) rotate(1.2deg); }
-  14%  { transform: translateY(1.1px) rotate(-1.5deg); }
-  28%  { transform: translateY(-1px) rotate(1.2deg); }
-  42%  { transform: translateY(1.1px) rotate(-1.5deg); }
-  56%  { transform: translateY(-0.8px) rotate(0.8deg); }
-  70%  { transform: translateY(0px) rotate(0deg); }
-  85%  { transform: translateY(0.2px) rotate(-0.5deg); }
-  94%  { transform: translateY(-0.5px) rotate(0.6deg); }
-  100% { transform: translateY(-1px) rotate(1.2deg); }
-}
-
-/* Ön Kanat (Near Wing): Omuz eklemi etrafında doğal yukarı/aşağı kanat çırpışı ve zarif süzülüş */
-.b-wing-near {
-  transform-origin: 15px 7.5px;
-  animation: wingFlapNear 0.95s ease-in-out infinite;
-  animation-delay: var(--flap-delay, 0s);
-}
-@keyframes wingFlapNear {
-  0%   { transform: rotate(26deg) scaleY(0.92) translateY(1.5px); }
-  14%  { transform: rotate(-36deg) scaleY(1.05) translateY(-2px); }
-  28%  { transform: rotate(28deg) scaleY(0.92) translateY(1.5px); }
-  42%  { transform: rotate(-36deg) scaleY(1.05) translateY(-2px); }
-  56%  { transform: rotate(20deg) scaleY(0.95) translateY(1px); }
-  70%  { transform: rotate(-6deg) scaleY(1) translateY(0); }
-  85%  { transform: rotate(-4deg) scaleY(1) translateY(0); }
-  94%  { transform: rotate(8deg) scaleY(0.96) translateY(0.5px); }
-  100% { transform: rotate(26deg) scaleY(0.92) translateY(1.5px); }
-}
-
-/* Arka Kanat (Far Wing): Derinlik katan senkronize arka kanat hareketi */
-.b-wing-far {
-  transform-origin: 16px 7px;
-  animation: wingFlapFar 0.95s ease-in-out infinite;
-  animation-delay: var(--flap-delay, 0s);
-}
-@keyframes wingFlapFar {
-  0%   { transform: rotate(24deg) scaleY(0.9) translateY(1.2px); }
-  14%  { transform: rotate(-32deg) scaleY(1.02) translateY(-1.8px); }
-  28%  { transform: rotate(26deg) scaleY(0.9) translateY(1.2px); }
-  42%  { transform: rotate(-32deg) scaleY(1.02) translateY(-1.8px); }
-  56%  { transform: rotate(18deg) scaleY(0.93) translateY(0.8px); }
-  70%  { transform: rotate(-5deg) scaleY(1) translateY(0); }
-  85%  { transform: rotate(-3deg) scaleY(1) translateY(0); }
-  94%  { transform: rotate(7deg) scaleY(0.95) translateY(0.5px); }
-  100% { transform: rotate(24deg) scaleY(0.9) translateY(1.2px); }
-}
-
-@keyframes birdFly {
+@keyframes kusTunek { 0%, 84.99% { transform: translateX(-210px); } 85%, 92.09% { transform: translateX(-240px); } 92.1%, 100% { transform: translateX(-210px); } }
+@keyframes kusUc {
   from { transform: translate3d(-80px, 0, 0); }
   35%  { transform: translate3d(35vw, calc(var(--bob, 15px) * -1), 0); }
   70%  { transform: translate3d(70vw, calc(var(--bob, 15px) * 0.7), 0); }
   to   { transform: translate3d(calc(100vw + 80px), var(--bob, 15px), 0); }
 }
-
-.bird-svg {
-  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.22));
-}
-
-.phase-night .bird,
-.phase-dusk .bird {
-  opacity: 0.45;
-}
-.phase-night .bird path,
-.phase-night .bird polygon {
-  fill: #475569 !important;
-}
-
-/* V-Formation Migrating Flock */
-.bird-flock {
-  position: absolute;
-  left: 0;
-  width: 140px;
-  height: 70px;
-  pointer-events: none;
-  animation: flockFly var(--dur, 20s) linear infinite;
-  z-index: 4;
-}
-@keyframes flockFly {
-  from { transform: translate3d(-180px, 0, 0); }
+@keyframes kusSuru {
+  from { transform: translate3d(-200px, 0, 0); }
   50% { transform: translate3d(50vw, -20px, 0); }
-  to { transform: translate3d(calc(100vw + 180px), 10px, 0); }
+  to { transform: translate3d(calc(100vw + 200px), 10px, 0); }
 }
-.flock-member {
-  position: absolute !important;
-  animation: none !important;
+/* Konma: 0-22% gelir, 22-70% tüner, 70-95% kalkıp uzaklaşır */
+@keyframes kusKonTel {
+  0% { transform: translate3d(-620px, -260px, 0); opacity: 0; }
+  3% { opacity: 1; }
+  17% { transform: translate3d(-64px, -30px, 0); animation-timing-function: ease-out; }
+  22%, 70% { transform: translate3d(0, 0, 0); }
+  70.1% { transform: translate3d(0, 0, 0); animation-timing-function: ease-in; }
+  76% { transform: translate3d(60px, -50px, 0); }
+  92% { transform: translate3d(720px, -320px, 0); opacity: 1; }
+  95%, 100% { transform: translate3d(720px, -320px, 0); opacity: 0; }
 }
+@keyframes kusKonCati {
+  0% { transform: translate3d(-480px, -36px, 0); opacity: 0; }
+  4% { opacity: 1; }
+  17% { transform: translate3d(-60px, -14px, 0); animation-timing-function: ease-out; }
+  22%, 70% { transform: translate3d(0, 0, 0); }
+  70.1% { transform: translate3d(0, 0, 0); animation-timing-function: ease-in; }
+  76% { transform: translate3d(50px, -22px, 0); }
+  91% { transform: translate3d(520px, -44px, 0); opacity: 1; }
+  95%, 100% { transform: translate3d(520px, -44px, 0); opacity: 0; }
+}
+@keyframes kusGorF { 0%, 21.99% { opacity: 1; } 22%, 69.99% { opacity: 0; } 70%, 100% { opacity: 1; } }
+@keyframes kusGorP { 0%, 21.99% { opacity: 0; } 22%, 69.99% { opacity: 1; } 70%, 100% { opacity: 0; } }
+.nb .bk { fill: #1e2a4a; } .nb .bh { fill: #3d5c9e; } .nb .bb { fill: #efe6cf; } .nb .bt { fill: #c2410c; }
+.nb .be { fill: #f8fafc; } .nb .bg { fill: #f59e0b; } .nb .bw { fill: #16213b; } .nb .bw2 { fill: #3a4a66; }
+.nb .bw3 { fill: #5b6f94; } .nb .bf { fill: #57534e; }
+/* Gece: renk sınıfla (filter yok) */
+.phase-night .nb .bk, .phase-night .nb .bw { fill: #0b1226; } .phase-night .nb .bw2 { fill: #1c2640; }
+.phase-night .nb .bh, .phase-night .nb .bw3 { fill: #2e3f63; } .phase-night .nb .bb { fill: #6b6a7a; }
+.phase-night .nb .bt { fill: #5b2a1a; } .phase-night .nb .be { fill: #94a3b8; } .phase-night .nb .bg { fill: #7c5a1a; }
+.phase-night .nb .bf { fill: #3f3c3a; }
 
 /* 2. 3D SWIRLING & TUMBLING AUTUMN LEAVES */
 .leaf {
@@ -7140,7 +4613,6 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   100% { transform: translate3d(calc(100vw + 200px), 0, 0); opacity: 0; }
 }
 
-
 /* ===== MEADOW, BIRCH TREE, POND & WILDLIFE COMPLETE REVAMP ===== */
 
 /* 1. SQUIRREL IDLE & TWITCH ANIMATION */
@@ -7149,57 +4621,10 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   transform-origin: bottom center;
   animation: squirrelWander 16s ease-in-out infinite;
 }
-.grass-squirrel:hover .sq-tail,
-.grass-squirrel:focus .sq-tail {
-  animation: squirrelTailFlick 0.6s ease-in-out infinite alternate !important;
-}
-@keyframes squirrelTailFlick {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(18deg); }
-}
-.grass-squirrel .sq-tail {
-  transform-origin: 6px 19px;
-  animation: squirrelTailGentle 3s ease-in-out infinite alternate;
-}
-@keyframes squirrelTailGentle {
-  0% { transform: rotate(0deg); }
-  60% { transform: rotate(8deg); }
-  100% { transform: rotate(-5deg); }
-}
 
 /* Birch Tree Hollow Blinking Eyes */
-.hollow-eyes {
-  animation: hollowCreatureBlink 5.5s infinite;
-}
-@keyframes hollowCreatureBlink {
-  0%, 42%, 46%, 100% { opacity: 1; transform: scaleY(1); }
-  44% { opacity: 0; transform: scaleY(0.1); }
-}
 
 /* 2. STEPPING STONES PATH */
-.stepping-stones {
-  position: absolute;
-  left: 31%;
-  bottom: 24px;
-  width: 90px;
-  height: 48px;
-  pointer-events: none;
-  z-index: 2;
-}
-.step-stone {
-  position: absolute;
-  background: #64748b;
-  border: 1px solid #334155;
-  border-bottom: 2px solid #1e293b;
-  border-radius: 50% 60% 50% 40%;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-  opacity: 0.9;
-}
-.step-stone.st-1 { width: 14px; height: 8px; left: 6px; top: 34px; transform: rotate(-10deg); }
-.step-stone.st-2 { width: 16px; height: 9px; left: 22px; top: 22px; transform: rotate(15deg); background: #718096; }
-.step-stone.st-3 { width: 13px; height: 8px; left: 42px; top: 14px; transform: rotate(-5deg); }
-.step-stone.st-4 { width: 15px; height: 9px; left: 60px; top: 6px; transform: rotate(12deg); background: #718096; }
-.step-stone.st-5 { width: 14px; height: 8px; left: 76px; top: 0px; transform: rotate(-18deg); }
 
 /* 3. FLUTTERING MEADOW BUTTERFLIES */
 .meadow-butterflies {
@@ -7226,22 +4651,7 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
   top: 25px;
   animation: butterflyFlutter2 11s ease-in-out infinite 2s;
 }
-.butterfly .bf-w-l {
-  transform-origin: 7px 6px;
-  animation: wingBeatL 0.22s ease-in-out infinite alternate;
-}
-.butterfly .bf-w-r {
-  transform-origin: 7px 6px;
-  animation: wingBeatR 0.22s ease-in-out infinite alternate;
-}
-@keyframes wingBeatL {
-  0% { transform: scaleX(1); }
-  100% { transform: scaleX(0.18); }
-}
-@keyframes wingBeatR {
-  0% { transform: scaleX(1); }
-  100% { transform: scaleX(0.18); }
-}
+
 @keyframes butterflyFlutter1 {
   0% { transform: translate(0, 0); }
   25% { transform: translate(18px, -16px) rotate(15deg); }
@@ -7261,39 +4671,8 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
 }
 
 /* 4. WATER CAUSTICS SHIMMER */
-.pond-caustics-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.caustic {
-  position: absolute;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-  border-radius: 2px;
-  animation: causticShimmer 3.2s ease-in-out infinite alternate;
-}
-.caustic.c1 { left: 15%; top: 25%; width: 45px; animation-duration: 2.8s; }
-.caustic.c2 { left: 40%; top: 45%; width: 65px; animation-duration: 3.5s; animation-delay: 0.8s; }
-.caustic.c3 { left: 68%; top: 30%; width: 50px; animation-duration: 3s; animation-delay: 1.5s; }
-.caustic.c4 { left: 25%; top: 65%; width: 70px; animation-duration: 4s; animation-delay: 0.4s; }
-.caustic.c5 { left: 55%; top: 75%; width: 55px; animation-duration: 3.2s; animation-delay: 1.2s; }
-@keyframes causticShimmer {
-  0% { opacity: 0.2; transform: scaleX(0.85); }
-  50% { opacity: 0.85; transform: scaleX(1.15); }
-  100% { opacity: 0.3; transform: scaleX(0.9); }
-}
 
 /* 5. CUTE LILY PAD FROG */
-.lily-frog {
-  animation: frogBreathe 3s ease-in-out infinite;
-}
-@keyframes frogBreathe {
-  0%, 88%, 100% { transform: scale(1); }
-  92% { transform: scale(1.15) translateY(-1px); }
-  95% { transform: scale(1); }
-}
 
 /* 6. CANADA GOOSE & SWANS (3D DOĞAL DÖNÜŞLÜ GENİŞ GÖLET SÜZÜLMESİ) */
 .goose-1 {
@@ -7418,37 +4797,8 @@ body:not(.phase-night):not(.phase-dusk) .pond-train-reflection-follower {
 }
 
 /* 9. ILLUMINATED FOUNTAIN IN NIGHT MODE (TURQUOISE/GOLD UNDERWATER GLOW) */
-.phase-night .pond-fountain .fountain-base-ring {
-  stroke: rgba(56, 189, 248, 0.8) !important;
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.7));
-}
-.phase-night .pond-fountain .fountain-spout-glow {
-  fill: rgba(56, 189, 248, 0.8) !important;
-  filter: drop-shadow(0 0 8px #38bdf8);
-}
-.phase-night .pond-fountain .fountain-spout-core {
-  fill: #bae6fd !important;
-}
-.phase-night .fountain-spray-left-inner,
-.phase-night .fountain-spray-right-inner {
-  stroke: #e0f2fe !important;
-  filter: drop-shadow(0 0 4px #7dd3fc);
-}
-
 
 /* ===== CRISP REALISTIC VEHICLE WHEELS & SHADOWS ===== */
-.wheel-group {
-  shape-rendering: geometricPrecision;
-}
-.wheel-group line {
-  stroke-linecap: round;
-}
-.wh-neon {
-  filter: drop-shadow(0 0 3px #00ffff);
-}
-
-
-
 
 /* ==========================================================================
    DAYTIME VS. NIGHT & RAIN LIGHTING SYSTEM (DEFINITIVE FIX)
@@ -7473,27 +4823,6 @@ body:not(.phase-night):not(.phase-dusk) .veh .tl {
   opacity: 0.8 !important;
 }
 
-.phase-day .tl-strip,
-.phase-dawn .tl-strip,
-html:not(.phase-night):not(.phase-dusk) body .tl-strip,
-body:not(.phase-night):not(.phase-dusk) .tl-strip {
-  stroke: #7f1d1d !important;
-  filter: none !important;
-}
-
-.phase-day .headlight-beam,
-.phase-day .road-light-patch,
-.phase-dawn .headlight-beam,
-.phase-dawn .road-light-patch,
-html:not(.phase-night):not(.phase-dusk) body .headlight-beam,
-html:not(.phase-night):not(.phase-dusk) body .road-light-patch,
-body:not(.phase-night):not(.phase-dusk) .headlight-beam,
-body:not(.phase-night):not(.phase-dusk) .road-light-patch {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
 /* Tren Farları & Ray Işık Konisi (Gündüz Kesinlikle Kapalı) */
 .phase-day .t-lamp,
 .phase-dawn .t-lamp,
@@ -7503,53 +4832,16 @@ body:not(.phase-night):not(.phase-dusk) .t-lamp {
   filter: none !important;
 }
 
-.phase-day .t-headlight-beam,
-.phase-day .t-headlight-pool,
-.phase-day .t-tail-aura,
-.phase-dawn .t-headlight-beam,
-.phase-dawn .t-headlight-pool,
-.phase-dawn .t-tail-aura,
-html:not(.phase-night):not(.phase-dusk) body .t-headlight-beam,
-html:not(.phase-night):not(.phase-dusk) body .t-headlight-pool,
-html:not(.phase-night):not(.phase-dusk) body .t-tail-aura,
-body:not(.phase-night):not(.phase-dusk) .t-headlight-beam,
-body:not(.phase-night):not(.phase-dusk) .t-headlight-pool,
-body:not(.phase-night):not(.phase-dusk) .t-tail-aura {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-.phase-day .t-tail-light,
-.phase-dawn .t-tail-light,
-html:not(.phase-night):not(.phase-dusk) body .t-tail-light,
-body:not(.phase-night):not(.phase-dusk) .t-tail-light {
-  fill: #7f1d1d !important;
-  filter: none !important;
-}
-
 /* Sokak & Park Fenerleri (Gündüz Kesinlikle Kapalı) */
-.phase-day .park-lantern-glass,
-.phase-dawn .park-lantern-glass,
-html:not(.phase-night):not(.phase-dusk) body .park-lantern-glass,
-body:not(.phase-night):not(.phase-dusk) .park-lantern-glass {
-  fill: #94a3b8 !important;
-  filter: none !important;
-}
 
-.phase-day .park-lantern-glow,
 .phase-day .lamp-ground-glow,
-.phase-dawn .park-lantern-glow,
 .phase-dawn .lamp-ground-glow,
-html:not(.phase-night):not(.phase-dusk) body .park-lantern-glow,
 html:not(.phase-night):not(.phase-dusk) body .lamp-ground-glow,
-body:not(.phase-night):not(.phase-dusk) .park-lantern-glow,
 body:not(.phase-night):not(.phase-dusk) .lamp-ground-glow {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
-
 
 /* 2. SADECE GECE (NIGHT & DUSK) VEYA YAĞMURLU (RAIN-ACTIVE) MODLARDA AÇILSIN */
 html.phase-night .veh .hl,
@@ -7570,27 +4862,6 @@ body.phase-dusk .veh .tl {
   filter: none !important;
 }
 
-html.phase-night .tl-strip,
-html.phase-dusk .tl-strip,
-body.phase-night .tl-strip,
-body.phase-dusk .tl-strip {
-  stroke: #ff2a2a !important;
-  opacity: 1 !important;
-  filter: none !important;
-}
-
-html.phase-night .headlight-beam,
-html.phase-night .road-light-patch,
-html.phase-dusk .headlight-beam,
-html.phase-dusk .road-light-patch,
-body.phase-night .headlight-beam,
-body.phase-night .road-light-patch,
-body.phase-dusk .headlight-beam,
-body.phase-dusk .road-light-patch {
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
 /* Tren Farları & Ray Işık Konisi (Gece & Alacakaranlık) */
 html.phase-night .t-lamp,
 html.phase-dusk .t-lamp,
@@ -7600,57 +4871,7 @@ body.phase-dusk .t-lamp {
   filter: none !important;
 }
 
-html.phase-night .t-headlight-beam,
-html.phase-dusk .t-headlight-beam,
-body.phase-night .t-headlight-beam,
-body.phase-dusk .t-headlight-beam {
-  opacity: 0.9 !important;
-  visibility: visible !important;
-  filter: none !important;
-}
-
-html.phase-night .t-headlight-pool,
-html.phase-dusk .t-headlight-pool,
-body.phase-night .t-headlight-pool,
-body.phase-dusk .t-headlight-pool {
-  opacity: 0.85 !important;
-  visibility: visible !important;
-}
-
-html.phase-night .t-tail-aura,
-html.phase-dusk .t-tail-aura,
-body.phase-night .t-tail-aura,
-body.phase-dusk .t-tail-aura {
-  opacity: 0.85 !important;
-  visibility: visible !important;
-}
-
-html.phase-night .t-tail-light,
-html.phase-dusk .t-tail-light,
-body.phase-night .t-tail-light,
-body.phase-dusk .t-tail-light {
-  fill: #ef4444 !important;
-  filter: none !important;
-}
-
 /* Sokak & Park Fenerleri (Gece & Alacakaranlık - GPU-Friendly) */
-html.phase-night .park-lantern-glass,
-html.phase-dusk .park-lantern-glass,
-body.phase-night .park-lantern-glass,
-body.phase-dusk .park-lantern-glass {
-  fill: #fef08a !important;
-  filter: none !important;
-}
-
-html.phase-night .park-lantern-glow,
-html.phase-dusk .park-lantern-glow,
-body.phase-night .park-lantern-glow,
-body.phase-dusk .park-lantern-glow {
-  opacity: 1 !important;
-  visibility: visible !important;
-  fill: #f59e0b !important;
-  filter: none !important;
-}
 
 html.phase-night .lamp-ground-glow,
 html.phase-dusk .lamp-ground-glow,
@@ -7699,123 +4920,10 @@ html:not(.phase-night):not(.phase-dusk) body .facade {
 }
 
 /* 4. Gündüz Pencereleri: Güneş Yansıması, Net Koyu Çerçeve & Kat Mermeri */
-.phase-day .px-win,
-html.phase-day .px-win,
-body.phase-day .px-win,
-html:not(.phase-night):not(.phase-dusk) body .px-win {
-  background: linear-gradient(135deg, #e0f6ff 0%, #7ec4e0 45%, #3b8fad 100%) !important;
-  border: 1.5px solid #090d16 !important;
-  border-bottom: 2.5px solid #05080e !important;
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.75),
-              0 1.5px 0 #05080e !important;
-}
-.phase-day .px-win::after,
-html.phase-day .px-win::after,
-body.phase-day .px-win::after,
-html:not(.phase-night):not(.phase-dusk) body .px-win::after {
-  background: rgba(9, 13, 22, 0.65) !important;
-}
 
 /* 5. Çatı Kornişleri ve Parapetler (Güneş Işığı & Keskin Çatı Çizgisi) */
-.phase-day .bldg-cornice,
-html.phase-day .bldg-cornice,
-body.phase-day .bldg-cornice,
-html:not(.phase-night):not(.phase-dusk) body .bldg-cornice {
-  background: linear-gradient(180deg, #334155 0%, #0f172a 100%) !important;
-  border-top: 2.5px solid #ffffff !important;
-  border-bottom: 2px solid #020617 !important;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6) !important;
-}
 
 /* 6. İkonik Taçlar & Çatı Üstü Mimari Yapılar (Chrysler, Citigroup, Woolworth, vs.) */
-.phase-day .chrysler-sunburst-crown,
-html.phase-day .chrysler-sunburst-crown,
-body.phase-day .chrysler-sunburst-crown,
-html:not(.phase-night):not(.phase-dusk) body .chrysler-sunburst-crown {
-  filter: none !important;
-  box-shadow: 0 2px 0 #090d16 !important;
-}
-.phase-day .chrysler-needle,
-html.phase-day .chrysler-needle,
-body.phase-day .chrysler-needle,
-html:not(.phase-night):not(.phase-dusk) body .chrysler-needle {
-  background: #ffffff !important;
-  box-shadow: 0 0 0 1px #090d16, 0 -2px 0 #090d16 !important;
-}
-
-.phase-day .citigroup-sloped-crown,
-html.phase-day .citigroup-sloped-crown,
-body.phase-day .citigroup-sloped-crown,
-html:not(.phase-night):not(.phase-dusk) body .citigroup-sloped-crown {
-  background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 50%, #475569 100%) !important;
-  border-right: 2.5px solid #090d16 !important;
-  filter: none !important;
-  box-shadow: 1px 0 0 #090d16 !important;
-}
-
-.phase-day .woolworth-copper-roof,
-html.phase-day .woolworth-copper-roof,
-body.phase-day .woolworth-copper-roof,
-html:not(.phase-night):not(.phase-dusk) body .woolworth-copper-roof {
-  background: linear-gradient(180deg, #10b981 0%, #059669 45%, #047857 100%) !important;
-  filter: none !important;
-  box-shadow: 0 2px 0 #042f2e !important;
-}
-.phase-day .copper-spire,
-html.phase-day .copper-spire,
-body.phase-day .copper-spire,
-html:not(.phase-night):not(.phase-dusk) body .copper-spire {
-  background: #34d399 !important;
-  box-shadow: 0 0 0 1px #042f2e !important;
-}
-
-.phase-day .la-clock-tower,
-html.phase-day .la-clock-tower,
-body.phase-day .la-clock-tower,
-html:not(.phase-night):not(.phase-dusk) body .la-clock-tower {
-  filter: none !important;
-  box-shadow: 0 2px 0 #022c22 !important;
-}
-
-.phase-day .us-bank-halo-crown,
-html.phase-day .us-bank-halo-crown,
-body.phase-day .us-bank-halo-crown,
-html:not(.phase-night):not(.phase-dusk) body .us-bank-halo-crown {
-  border: 2px solid #090d16 !important;
-  filter: none !important;
-  box-shadow: 0 2px 0 #090d16 !important;
-}
-
-.phase-day .roof-water-tower,
-html.phase-day .roof-water-tower,
-body.phase-day .roof-water-tower,
-html:not(.phase-night):not(.phase-dusk) body .roof-water-tower {
-  filter: none !important;
-  box-shadow: 0 2px 0 #1c0a00 !important;
-}
-
-.phase-day .roof-hvac,
-.phase-day .roof-antenna,
-.phase-day .roof-antenna-array,
-.phase-day .roof-satellite,
-.phase-day .roof-helipad,
-html.phase-day .roof-hvac,
-html.phase-day .roof-antenna,
-html.phase-day .roof-antenna-array,
-html.phase-day .roof-satellite,
-html.phase-day .roof-helipad,
-body.phase-day .roof-hvac,
-body.phase-day .roof-antenna,
-body.phase-day .roof-antenna-array,
-body.phase-day .roof-satellite,
-body.phase-day .roof-helipad,
-html:not(.phase-night):not(.phase-dusk) body .roof-hvac,
-html:not(.phase-night):not(.phase-dusk) body .roof-antenna,
-html:not(.phase-night):not(.phase-dusk) body .roof-antenna-array,
-html:not(.phase-night):not(.phase-dusk) body .roof-satellite,
-html:not(.phase-night):not(.phase-dusk) body .roof-helipad {
-  filter: none !important;
-}
 
 /* 7. Gündüz Binaların Renk Tonlamaları (Gökyüzüne Karşı Zengin Doygunluk ve Derinlik) */
 .phase-day .p1.nyc-soho-brick,
@@ -7921,40 +5029,6 @@ body.phase-day .p10.la-sunset-tower {
 /* ==========================================================================
    DISTANT ATMOSPHERIC MOUNTAIN RIDGE (ARKA PLAN DAĞ SİLÜETLERİ)
    ========================================================================== */
-.mountain-backdrop {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(230px, 36vh, 420px);
-  height: clamp(80px, 14vh, 150px);
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-  opacity: 0.88;
-}
-.mountain-backdrop svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.mtn-far {
-  fill: #8fc7dc;
-  transition: none !important;
-}
-.mtn-near {
-  fill: #78b5cb;
-  filter: none !important;
-  transition: none !important;
-}
-
-.phase-dawn .mtn-far { fill: #9e7ca2; }
-.phase-dawn .mtn-near { fill: #86648a; }
-
-.phase-dusk .mtn-far { fill: #6b4c73; }
-.phase-dusk .mtn-near { fill: #54375b; }
-
-.phase-night .mtn-far { fill: #0d152d; }
-.phase-night .mtn-near { fill: #070c1c; }
 
 /* ==========================================================================
    CELESTIAL BODIES: RADIANT SUN CORONA & LUMINESCENT MOON
@@ -8007,37 +5081,6 @@ body.phase-day .p10.la-sunset-tower {
 /* ==========================================================================
    HERO FLOATING SPEECH BUBBLE & TACTILE RETRO INTERACTION POLISH
    ========================================================================== */
-.speech {
-  animation: speechFloat 4s ease-in-out infinite alternate !important;
-}
-@keyframes speechFloat {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(-4px); }
-}
-
-.project {
-  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
-}
-.project:hover {
-  transform: translate(-4px, -4px) !important;
-  box-shadow: 10px 10px var(--ink) !important;
-}
-
-.tag {
-  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease !important;
-}
-.tag:hover {
-  transform: translate(-2px, -2px) !important;
-  box-shadow: 3px 3px var(--ink) !important;
-}
-
-.pixel-button {
-  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
-}
-.pixel-button:hover {
-  transform: translate(-2px, -2px) !important;
-  box-shadow: 6px 6px var(--ink) !important;
-}
 
 /* ==========================================================================
    AUTHENTIC PARK FURNITURE VISUAL POLISH (BENCHES, LAMPS, BINS)
@@ -8053,34 +5096,6 @@ body.phase-day .p10.la-sunset-tower {
 }
 .park-trash-bin svg {
   filter: none !important;
-}
-
-/* ==========================================================================
-   PERF-MODE-ECO: LOW-SPEC HARDWARE ACCELERATION (ZERO ELEMENTS REMOVED)
-   Runs buttery-smooth 60fps on budget CPUs/RAM/GPUs by streamlining compositing
-   ========================================================================== */
-.perf-mode-eco .veh,
-.perf-mode-eco .rail-train,
-.perf-mode-eco .cloud,
-.perf-mode-eco .swan-1,
-.perf-mode-eco .swan-2,
-.perf-mode-eco .duck-1,
-.perf-mode-eco .duckling,
-.perf-mode-eco .grass-squirrel {
-  will-change: transform !important;
-  transform: translateZ(0);
-}
-.perf-mode-eco .building,
-.perf-mode-eco .facade i,
-.perf-mode-eco .road,
-.perf-mode-eco .bridge {
-  contain: layout style !important;
-}
-.perf-mode-eco .facade i {
-  box-shadow: none !important;
-}
-.perf-mode-eco .natural-firefly .ff-core {
-  box-shadow: 0 0 5px #fef08a !important;
 }
 
 /* ==========================================================================
@@ -8105,50 +5120,10 @@ body.phase-day .p10.la-sunset-tower {
 }
 
 /* 2. HERO AVATAR FOOT CONTACT SHADOW ON PLATFORM */
-.avatar::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 12px;
-  right: 12px;
-  height: 8px;
-  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.35) 60%, transparent 100%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
 
 /* 3. PLATFORM 3D BEVEL & DYNAMIC DAY/NIGHT SHADOW */
-.platform {
-  box-shadow: 0 4px 0 #1b2333, 10px 14px 0 -2px rgba(30, 58, 80, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.22) !important;
-}
-.phase-night .platform {
-  box-shadow: 0 4px 0 #070b13, 10px 14px 0 -2px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.08) !important;
-}
-.phase-dusk .platform {
-  box-shadow: 0 4px 0 #1b162b, 10px 14px 0 -2px rgba(35, 20, 50, 0.6), inset 0 2px 0 rgba(254, 215, 170, 0.2) !important;
-}
 
 /* 4. HERO SIGN & SPEECH BUBBLE SHADOW ENHANCEMENTS */
-.hero-sign {
-  box-shadow: 4px 4px 0 var(--ink), 6px 6px 14px rgba(0, 0, 0, 0.25) !important;
-}
-.phase-night .hero-sign {
-  box-shadow: 4px 4px 0 #050b18, 6px 6px 18px rgba(0, 0, 0, 0.65) !important;
-}
-.phase-dusk .hero-sign {
-  box-shadow: 4px 4px 0 #1b162b, 6px 6px 14px rgba(35, 20, 50, 0.4) !important;
-}
-
-.speech {
-  box-shadow: 5px 5px 0 #284e58, 8px 8px 16px rgba(0, 0, 0, 0.2) !important;
-}
-.phase-night .speech {
-  box-shadow: 5px 5px 0 #050b18, 8px 8px 22px rgba(0, 0, 0, 0.7) !important;
-}
-.phase-dusk .speech {
-  box-shadow: 5px 5px 0 #201a35, 8px 8px 16px rgba(35, 20, 50, 0.45) !important;
-}
 
 /* 5. TOPBAR CAT PAW CONTACT SHADOWS ON BUTTON BEVEL */
 .hakkimda-cat::after {
@@ -8165,15 +5140,6 @@ body.phase-day .p10.la-sunset-tower {
 }
 
 /* 6. BRIDGE DECK CAST SHADOW ONTO WATER & LANDSCAPE */
-.bridge-deck {
-  box-shadow: 0 6px 0 #1b2333, 0 16px 24px rgba(10, 18, 30, 0.48) !important;
-}
-.phase-night .bridge-deck {
-  box-shadow: 0 6px 0 #070c18, 0 10px 16px rgba(0, 0, 0, 0.65) !important;
-}
-.phase-dusk .bridge-deck {
-  box-shadow: 0 6px 0 #201a35, 0 10px 14px rgba(25, 15, 35, 0.5) !important;
-}
 
 /* Bridge Piers 3D Cylindrical Core Shading */
 .bridge i {
@@ -8208,9 +5174,6 @@ body.phase-day .p10.la-sunset-tower {
 }
 
 /* 9. PROMINENT & CRISP 3D BUILDING SILHOUETTES (BELİRGİN ŞEHİR SİLÜETİ) */
-.mountain-backdrop {
-  display: none !important;
-}
 
 .city-backdrop {
   height: clamp(230px, 42vh, 490px) !important;
@@ -8260,15 +5223,6 @@ body.night .city-backdrop {
 }
 
 /* Distinct Landmark Roof Crowns & Spire Silhouettes */
-.chrysler-sunburst-crown,
-.citigroup-sloped-crown,
-.la-clock-tower,
-.us-bank-halo-crown,
-.woolworth-copper-roof,
-.roof-water-tower,
-.bldg-cornice {
-  filter: none !important;
-}
 
 /* Elevate drifting clouds well above the building rooftops */
 .cloud-five {
@@ -8279,15 +5233,6 @@ body.night .city-backdrop {
 }
 
 /* Architectural Setback Cornices & Canopies */
-.bldg-cornice {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-}
-.entry-canopy {
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
-}
-.roof-helipad {
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.35) !important;
-}
 
 /* 10. REFINED RETRO PIXEL SHADOWS ON UI COMPONENTS */
 .nav-item-wrap a {
@@ -8295,12 +5240,6 @@ body.night .city-backdrop {
 }
 .time-slider-capsule {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 0 var(--ink) !important;
-}
-.project {
-  box-shadow: 6px 6px 0 var(--ink), 8px 10px 24px rgba(0, 0, 0, 0.22) !important;
-}
-.project:hover {
-  box-shadow: 8px 8px 0 var(--ink), 12px 14px 28px rgba(0, 0, 0, 0.32) !important;
 }
 
 /* ==========================================================================
@@ -8381,21 +5320,6 @@ html, body, button, input, textarea, select, a, span, p, h1, h2, h3 {
 }
 
 /* 3. SPEECH BUBBLE DIALOGUE */
-.speech {
-  font-family: "Press Start 2P", monospace !important;
-  font-size: clamp(10.5px, 1.15vw, 13px) !important;
-  line-height: 1.6 !important;
-  letter-spacing: 0.6px !important;
-  color: #0f172a !important;
-}
-.phase-night .speech {
-  background: #162032 !important;
-  border-color: #3b4c6e !important;
-  color: #f8fafc !important;
-}
-.phase-night .speech:after {
-  border-color: #3b4c6e transparent transparent transparent !important;
-}
 
 /* 4. TOPBAR NAVIGATION BUTTONS */
 .nav-item-wrap a {
@@ -8430,5 +5354,321 @@ html, body, button, input, textarea, select, a, span, p, h1, h2, h3 {
   font-weight: 700 !important;
 }
 
+/* ==========================================================================
+   BÖLÜM 1 — PERFORMANS KATMANI (2026-12)
+   Kural: hiçbir animasyon kaldırılmadı ya da azaltılmadı. Hareket eden
+   öğelerdeki `filter` kaldırıldı; aynı görünüm sabit gölgeler, önceden
+   hesaplanmış renkler ve JS renk tonlaması (script.js → initPhaseTint) ile
+   veriliyor. Animasyonlar yalnızca transform/opacity kullanıyor.
+   ========================================================================== */
 
+/* 1. Ağaçlar: sallanan öğede filtre yok; gölge yerde sabit elips */
+.tree-row .tree { filter: none !important; will-change: auto; }
 
+/* Gece/gündüz karartması: kapsayıcı filtresi yerine renk tonlaması (JS).
+   JS yüklenmezse eski filtreler aynen çalışır (.tint-js yalnız JS ile eklenir). */
+.tint-js { filter: none !important; }
+.phase-night .tree-row.tint-js::before { filter: brightness(0.55) saturate(0.85); }
+.phase-dusk .tree-row.tint-js::before { filter: brightness(0.82) sepia(0.2); }
+.phase-dawn .tree-row.tint-js::before { filter: brightness(0.92); }
+
+/* 4. Küçük animasyonlu öğeler: drop-shadow yerine öğeyle birlikte hareket eden sabit gölge */
+.pond-swimmer,
+.koi-swimmer,
+.hakkimda-cat,
+.squirrel-tree,
+.water-lily-cluster,
+.grass-squirrel,
+.leaf i { filter: none !important; }
+
+.pond-swimmer::after,
+.koi-swimmer::after,
+.grass-squirrel::after,
+.water-lily-cluster::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: calc(100% - 3px);
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(15, 35, 75, 0.32), rgba(15, 35, 75, 0) 70%);
+  pointer-events: none;
+}
+.koi-swimmer::after { top: calc(100% + 1px); height: 6px; background: radial-gradient(ellipse at center, rgba(10, 25, 70, 0.4), rgba(10, 25, 70, 0) 70%); }
+.grass-squirrel::after { background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0) 70%); }
+.water-lily-cluster::after { background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 70%); }
+.hakkimda-cat::before {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: -3px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+}
+.squirrel-tree::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 25%;
+  bottom: -4px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.36), rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+}
+
+/* Kayan yıldız: hareket eden öğede filtre yerine sabit ışıma katmanı */
+.shooting-star { filter: none !important; }
+.shooting-star::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 75%;
+  height: 10px;
+  background: radial-gradient(ellipse 70% 50% at 10% 50%, rgba(170, 220, 255, 0.55), rgba(170, 220, 255, 0) 70%);
+  pointer-events: none;
+}
+
+/* 8. Animasyonlar yalnız transform/opacity: filtre ve rx animasyonlarının yerine */
+
+@keyframes wakePulse {
+  0% { transform: scaleX(1); opacity: 0.25; }
+  100% { transform: scaleX(1.5714); opacity: 0.5; }
+}
+.hakkimda-cat.is-licking .cat-head { transform-origin: 33px 24px; }
+@keyframes catHeadLickTilt {
+  0%, 100% { transform: rotate(0deg); }
+  18%, 82% { transform: rotate(4deg); }
+}
+
+/* 6. Sürekli hareket eden büyük gruplar ayrı katmanda */
+.cloud, .veh, .rail-train, .nb-suru, .nb-ucus, .plane { will-change: transform; }
+
+/* 7. Arka plan bulanıklığı: görünüm korunarak daha ucuz yarıçap */
+.time-slider-capsule, .lang-capsule-btn, .lang-dropdown-menu {
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+.status {
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+}
+
+/* Parçacık tuvalleri (yıldız, yaprak, ateş böceği): tek rAF döngüsü, piksel-art */
+.fx-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.stars .fx-canvas { z-index: 0; }
+.life-layer .fx-canvas { z-index: 0; }
+.fx-canvas.fx-fireflies { z-index: 8; }
+
+/* 9. Görünmeyeni durdur: sekme gizli ya da sahne ekran dışındayken */
+.scene-paused .scene,
+.scene-paused .scene *,
+.scene-paused .scene *::before,
+.scene-paused .scene *::after { animation-play-state: paused !important; }
+
+/* Tren yansıması: trenle aynı railRun animasyonu, göl kenarına göre kaydırılmış (JS döngüsü yok) */
+
+/* Renk tonlaması okunurken geçişleri kapat (getComputedStyle eski değeri döndürmesin) */
+.tint-reading .tint-js, .tint-reading .tint-js * { transition: none !important; }
+
+/* ==========================================================================
+   BÖLÜM 1b — RÜZGÂR, DOĞAL HAREKET, PARALLAX, YUMUŞAK GEÇİŞ
+   ========================================================================== */
+/* Rüzgâr eğilmesi: windLean* keyframe'leri script.js (initWind) üretir.
+   "rotate" özelliği treeSway'in transform'una eklenir; ikisi de kompozitörde. */
+html .tree-row .tree {
+  animation: treeSway var(--sw, 4s) ease-in-out var(--sd, 0s) infinite alternate,
+    var(--wn, windLeanTree) 64s linear var(--wl, 0s) infinite backwards !important;
+}
+
+/* Doğal eğriler: düşen huş yaprağı ve meltem çizgileri sabit hızla değil */
+.birch-leaf { animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1) !important; }
+.wind { animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95) !important; }
+
+/* Parallax: yalnız üç büyük katman, yalnız translate */
+.skyline-distant,
+html .city-backdrop .city-track,
+.tree-row {
+  transition: translate 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) !important;
+}
+
+/* Faz değişiminde renkler 1.2 sn'de kaysın (yalnız geçiş anında açık) */
+html.phase-fade :is(.building, .facade, .dist-tower, .cloud, .road, .bridge, .scene-bottom, .bldg-cornice, .sun, .moon) {
+  transition: background-color 1.2s ease, border-color 1.2s ease, color 1.2s ease, box-shadow 1.2s ease, opacity 1.2s ease !important;
+}
+html.tint-fade .tint-js,
+html.tint-fade .tint-js * {
+  transition: fill 1.2s ease, stroke 1.2s ease, stop-color 1.2s ease, flood-color 1.2s ease,
+    background-color 1.2s ease, border-color 1.2s ease, box-shadow 1.2s ease, color 1.2s ease,
+    translate 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) !important;
+}
+
+/* Pencere ışıkları: yanarken/sönerken kısa geçiş; akşam teker teker yanma sırası */
+
+/* ==========================================================================
+   UZAK BİNALAR: öndekiler gibi cepheli ve pencereli (renk ve pencere
+   karoları script.js styleDistTower). Derinlik için hafif pus katmanı.
+   ========================================================================== */
+html .skyline-distant { opacity: 0.95 !important; }
+
+html.phase-night .skyline-distant,
+html.phase-dusk .skyline-distant { opacity: 0.92 !important; }
+
+/* Okuma anında geçiş kesin kapalı (tint-fade'den sonra gelmeli) */
+html.tint-reading .tint-js,
+html.tint-reading .tint-js * { transition: none !important; }
+/* animation kısaltması !important ile play-state'i sıfırlıyordu: duraklatma yeniden */
+html.scene-paused .tree-row .tree { animation-play-state: paused !important; }
+/* Kayan yıldız akşamda da görünsün (oluşturucu akşam ve gece üretir) */
+html.phase-dusk .shooting-star { display: block; }
+
+/* ==========================================================================
+   BÖLÜM 1c — PİKSEL-ART AĞAÇLAR VE ARAÇLAR (çizim: script.js → PXART)
+   Ağaç: gövde + yerdeki gölge sabit; yalnız tepe SVG'si eğilir (skewX:
+   piksel satırları yatay kalır) ve ortak rüzgârla yaslanır (rotate).
+   Araç: tekerlek 3 karelik şerit (steps), gece far konisi/yol ışığı/stop.
+   Hepsi yalnız transform/opacity; hareket eden kısımda filter yok.
+   ========================================================================== */
+html .tree-row .tree.px { animation: none !important; }
+
+.tree-row .tree.px .gs { fill: #000; fill-opacity: .2; }
+
+.veh.px svg { shape-rendering: crispEdges !important; }
+.veh.px::before {
+  left: 6px; right: 5px; bottom: -1px; height: 2px; border-radius: 0;
+  background: rgba(0, 0, 0, .38) !important; box-shadow: none !important;
+}
+.veh.bus.px::before { left: 6px !important; right: 5px !important; bottom: -1px !important; height: 2px !important; background: rgba(0, 0, 0, .38) !important; box-shadow: none !important; }
+.veh.px::after { content: ""; position: absolute; left: 10px; right: 9px; bottom: -2px; height: 1px; background: rgba(0, 0, 0, .22); z-index: 1; pointer-events: none; }
+
+.veh.px .ko { fill: #1b2333; }
+
+.veh.px .kg { fill: #fff; fill-opacity: .75; }
+.veh.px .kdr { fill: #111827; fill-opacity: .8; }
+
+.veh.px .kind { fill: #f59e0b; }
+
+.phase-night .veh.px .kg, .phase-dusk .veh.px .kg { fill-opacity: .2; }
+
+/* steps() kompozitöre gitmiyor: aynı kare atlamayı bekleyen anahtar karelerle (linear) */
+
+html.scene-paused .veh.px .c-tail { animation-play-state: paused !important; }
+  
+.veh.px .wr { fill: #e2e8f0; }  
+.veh.px .c-beam, .veh.px .c-pool, .veh.px .c-tail { position: absolute; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+.veh.px .c-beam {
+  width: 96px; height: 18px; z-index: 4;
+  background: linear-gradient(90deg, rgba(255,250,215,.85), rgba(255,240,170,.4) 30%, rgba(255,230,140,.12) 65%, transparent 95%);
+  clip-path: polygon(0 11%, 16% 11%, 16% 9%, 33% 9%, 33% 7%, 50% 7%, 50% 5%, 66% 5%, 66% 3%, 83% 3%, 83% 0, 100% 0, 100% 100%, 83% 100%, 83% 87%, 66% 87%, 66% 74%, 50% 74%, 50% 61%, 33% 61%, 33% 48%, 16% 48%, 16% 35%, 0 35%);
+}
+.veh.px .c-pool { bottom: -4px; width: 90px; height: 6px; z-index: 1;
+  background: radial-gradient(ellipse at 35% 50%, rgba(255,240,160,.55), rgba(255,230,120,.18) 55%, transparent 75%); }
+.veh.px .c-tail { left: -14px; width: 17px; height: 9px; z-index: 1;
+  background: linear-gradient(270deg, rgba(255,45,45,.8), rgba(255,45,45,0));
+  clip-path: polygon(100% 25%, 50% 25%, 50% 10%, 0 10%, 0 100%, 50% 100%, 50% 80%, 100% 80%); }
+.veh.bus.px .c-beam { width: 120px; height: 20px; }
+.phase-night .veh.px .c-beam, .phase-night .veh.px .c-pool, .phase-dusk .veh.px .c-beam, .phase-dusk .veh.px .c-pool { opacity: 1; }
+.phase-night .veh.px .c-tail, .phase-dusk .veh.px .c-tail { opacity: .45; animation: brake 6s linear var(--bd, 0s) infinite; }
+@keyframes brake { 0%, 79.9% { opacity: .45; } 80%, 92.9% { opacity: 1; } 93%, 100% { opacity: .45; } }
+
+/* ==========================================================================
+   UZAK SİLÜET: agy ile üretilmiş piksel şerit (img/binalar/uzak-*.png, 2x).
+   Eski CSS kuleleri (çatısına kadar pencereli) gizlenir.
+   ========================================================================== */
+html .skyline-distant {
+  background: url("img/binalar/uzak-gunduz.png") left bottom / auto 240px repeat-x !important;
+  image-rendering: pixelated;
+  height: 240px !important;
+  padding: 0 !important;
+  opacity: 0.82 !important;
+}
+html .skyline-distant > * { display: none !important; }
+html.phase-dusk .skyline-distant { filter: brightness(0.78) sepia(0.25) hue-rotate(-12deg) saturate(1.2) !important; opacity: 0.85 !important; }
+html.phase-night .skyline-distant { filter: brightness(0.38) saturate(1.3) hue-rotate(8deg) !important; opacity: 0.9 !important; }
+
+/* ==========================================================================
+   ÖN PLAN BİNALARI: Gemini ile üretilmiş piksel görseller (img/binalar/pN-gunduz|gece.png, 2x).
+   Eski CSS cephe, pencere ve çatı süsleri gizlenir; kutu görselin en-boy oranını alır.
+   Akşam: gündüz görseli + ton; gece: gece görseli.
+   ========================================================================== */
+html:root body .city-backdrop .building.building {
+  background-color: transparent !important;
+  background-position: center bottom !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  flex: 0 1 auto !important;
+  image-rendering: pixelated;
+  filter: none !important;
+  transform: none !important;
+}
+html:root body .city-backdrop .building.building > *,
+html:root body .city-backdrop .building.building::before,
+html:root body .city-backdrop .building.building::after { display: none !important; }
+html:root.phase-dusk body .city-backdrop .building.building { filter: brightness(0.82) sepia(0.3) saturate(1.15) hue-rotate(-10deg) !important; }
+html:root body .city-backdrop .building.building.p1 { aspect-ratio: 58 / 122 !important; background-image: url("img/binalar/p1-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p1 { background-image: url("img/binalar/p1-gece.png") !important; }
+html:root body .city-backdrop .building.building.p2 { aspect-ratio: 54 / 148 !important; background-image: url("img/binalar/p2-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p2 { background-image: url("img/binalar/p2-gece.png") !important; }
+html:root body .city-backdrop .building.building.p3 { aspect-ratio: 48 / 161 !important; background-image: url("img/binalar/p3-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p3 { background-image: url("img/binalar/p3-gece.png") !important; }
+html:root body .city-backdrop .building.building.p4 { aspect-ratio: 53 / 135 !important; background-image: url("img/binalar/p4-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p4 { background-image: url("img/binalar/p4-gece.png") !important; }
+html:root body .city-backdrop .building.building.p5 { aspect-ratio: 51 / 113 !important; background-image: url("img/binalar/p5-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p5 { background-image: url("img/binalar/p5-gece.png") !important; }
+html:root body .city-backdrop .building.building.p6 { aspect-ratio: 62 / 155 !important; background-image: url("img/binalar/p6-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p6 { background-image: url("img/binalar/p6-gece.png") !important; }
+html:root body .city-backdrop .building.building.p7 { aspect-ratio: 73 / 138 !important; background-image: url("img/binalar/p7-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p7 { background-image: url("img/binalar/p7-gece.png") !important; }
+html:root body .city-backdrop .building.building.p8 { aspect-ratio: 37 / 121 !important; background-image: url("img/binalar/p8-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p8 { background-image: url("img/binalar/p8-gece.png") !important; }
+html:root body .city-backdrop .building.building.p9 { aspect-ratio: 116 / 129 !important; background-image: url("img/binalar/p9-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p9 { background-image: url("img/binalar/p9-gece.png") !important; }
+html:root body .city-backdrop .building.building.p10 { aspect-ratio: 71 / 143 !important; background-image: url("img/binalar/p10-gunduz.png") !important; }
+html:root.phase-night body .city-backdrop .building.building.p10 { background-image: url("img/binalar/p10-gece.png") !important; }
+html.phase-night .skyline-distant { background-image: url("img/binalar/uzak-gece.png") !important; filter: brightness(0.62) saturate(0.85) !important; opacity: 0.75 !important; }
+
+/* ==========================================================================
+   EKRAN ÖLÇEĞİ (tüm çözünürlükler)
+   Sahne 1920x985 görüş alanına göre tasarlandı. Daha büyük ekranlarda
+   (2K, 4K, ultra geniş) başlık, şehir ve alt şerit aynı oranda büyür;
+   Katsayıları phase-init.js hesaplar (1 ile 2.4 arası): --sk-ui menü ve
+   başlık için, --sk sahne için (dikey tablette yüksekliğe göre de büyür).
+   ========================================================================== */
+.scene > .topbar,
+.scene .hero {
+  zoom: var(--sk-ui, 1);
+}
+.scene .city-backdrop,
+.scene .scene-bottom,
+.scene > .plane,
+.scene .sky > .sun,
+.scene .sky > .moon,
+.scene .sky > .cloud {
+  zoom: var(--sk, 1);
+}
+
+/* Telefon ve dikey tablet: şehir tam genişlikte, 5 bina (daha büyük görünür) */
+@media (max-width: 760px) {
+  .city-backdrop { transform: none !important; }
+}
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .city-backdrop { height: min(640px, 56vh) !important; }
+  .building.p2, .building.p4, .building.p7, .building.p9, .building.p10 { display: none !important; }
+}

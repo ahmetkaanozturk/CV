@@ -341,7 +341,7 @@ body.is-switching {
 
 .phase-dusk .bar-right .lang-arrow,
 .phase-night .bar-right .lang-arrow {
-  color: #ffd35a;
+  color: inherit;
 }
 
 .phase-dusk .back, .phase-night .back,
@@ -996,3 +996,26 @@ body, .page, .block, h1, h2, h3, p, span, b, a, ul, li {
 }
 
 
+
+/* Telefon (≤560 px): üst çubuk iki satır. Üstte gezinme düğmeleri eşit genişlikte,
+   altta dil ve tema düğmeleri; hiçbiri ekran dışına taşmaz. */
+@media (max-width: 560px) {
+  :root { --bar-h: 92px; }
+  .bar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--bar-h);
+    row-gap: 8px;
+    padding: 8px 10px !important;
+    align-content: center;
+  }
+  .bar-left { width: 100%; gap: 6px; }
+  .bar-left > a { flex: 1 1 0; min-width: 0; }
+  .bar .back, .bar .nav-link, .bar .cv-btn {
+    font-size: 8px !important;
+    letter-spacing: 0.3px !important;
+    padding: 8px 4px !important;
+  }
+  .bar-right { width: 100%; justify-content: flex-end; gap: 8px; }
+  .page { padding-top: 40px !important; }
+}

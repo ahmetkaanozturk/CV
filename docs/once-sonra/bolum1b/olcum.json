@@ -1,0 +1,89 @@
+{
+  "tarih": "2026-12-02T16:01:24.982Z",
+  "ortam": "Başsız Chrome (headless=new), bu bilgisayar",
+  "sonuc": {
+    "masaustu-gece": {
+      "eco": false,
+      "animasyon": 285,
+      "dom": 3146,
+      "jsMsSn": 39,
+      "stilMsSn": 7.3,
+      "layoutMsSn": 0.6,
+      "paintMsSn": 0.5,
+      "katmanMsSn": 1,
+      "rasterMsSn": 0.1,
+      "fps": 94,
+      "dusenKare": 851,
+      "akicilik": 35.6
+    },
+    "masaustu-gunduz": {
+      "eco": false,
+      "animasyon": 285,
+      "dom": 3155,
+      "stilMsSn": 4.4,
+      "jsMsSn": 16,
+      "layoutMsSn": 0.2,
+      "katmanMsSn": 0.1,
+      "paintMsSn": 0.1,
+      "fps": 93.6,
+      "dusenKare": 864,
+      "akicilik": 35.1
+    },
+    "mobil-gece": {
+      "eco": false,
+      "animasyon": 286,
+      "dom": 3169,
+      "jsMsSn": 26.3,
+      "rasterMsSn": 0.3,
+      "stilMsSn": 12.4,
+      "layoutMsSn": 1.4,
+      "katmanMsSn": 2.7,
+      "paintMsSn": 1.8,
+      "fps": 92.2,
+      "dusenKare": 854,
+      "akicilik": 35.1
+    },
+    "mobil-gece-cpu4x": {
+      "eco": false,
+      "animasyon": 286,
+      "dom": 3169,
+      "stilMsSn": 41.3,
+      "jsMsSn": 39.4,
+      "layoutMsSn": 3.1,
+      "katmanMsSn": 4.5,
+      "paintMsSn": 2.5,
+      "rasterMsSn": 0.1,
+      "fps": 94.2,
+      "dusenKare": 858,
+      "akicilik": 35.4
+    },
+    "mobil-gunduz": {
+      "eco": false,
+      "animasyon": 283,
+      "dom": 3155,
+      "stilMsSn": 3.9,
+      "jsMsSn": 16.2,
+      "layoutMsSn": 0.2,
+      "katmanMsSn": 0.1,
+      "rasterMsSn": 0,
+      "paintMsSn": 0.1,
+      "fps": 109,
+      "dusenKare": 775,
+      "akicilik": 41.3
+    },
+    "mobil-gunduz-cpu4x": {
+      "eco": false,
+      "animasyon": 283,
+      "dom": 3155,
+      "stilMsSn": 60.9,
+      "jsMsSn": 28.6,
+      "layoutMsSn": 4.9,
+      "katmanMsSn": 7.5,
+      "paintMsSn": 4.2,
+      "rasterMsSn": 0.1,
+      "fps": 98.6,
+      "dusenKare": 802,
+      "akicilik": 38.1
+    }
+  }
+}

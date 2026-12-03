@@ -18,9 +18,9 @@ Canlı web sitesi: **[ahmetkaanozturk.com](https://ahmetkaanozturk.com)**
 - **Yazdırılabilir CV Şablonları:**
   - Türkçe Yazdırma Görünümü (`cv-print-tr.html`)
   - İngilizce Yazdırma Görünümü (`cv-print.html`)
-  - Doğrudan indirilebilir `cv.pdf` belgesi
+  - İndirilebilir PDF'ler: `cv.pdf` (EN) ve `cv-tr.pdf` (TR) — site dili Türkçe ise Türkçe PDF indirilir
 - **Siber Güvenlik & Web Sıkılaştırma (Hardening):**
-  - Kapsamlı Content-Security-Policy (CSP) başlıkları
+  - Satır içi (inline) script içermeyen katı Content-Security-Policy (CSP) başlıkları (`_headers`)
   - `X-Content-Type-Options: nosniff`
   - `Permissions-Policy` ve katı referans politikaları
 - **SEO & Sosyal Medya Uyumlu (Open Graph):** Dinamik önizleme kartları, zengin meta etiketleri ve optimize edilmiş `sitemap.xml`.
@@ -34,14 +34,20 @@ Canlı web sitesi: **[ahmetkaanozturk.com](https://ahmetkaanozturk.com)**
 CV/
 ├── index.html          <- Ana sayfa ve interaktif portfolyo
 ├── about.html          <- Hakkımda sayfası
-├── contact.html        <- İletişim sayfası (EN)
-├── iletisim.html       <- İletişim sayfası (TR)
+├── contact.html        <- İletişim sayfası (/iletisim adresinden de açılır)
 ├── cv-print.html       <- Yazdırılabilir İngilizce CV
 ├── cv-print-tr.html    <- Yazdırılabilir Türkçe CV
-├── cv.pdf              <- İndirilebilir PDF özgeçmiş
+├── cv.pdf              <- İndirilebilir PDF özgeçmiş (EN)
+├── cv-tr.pdf           <- İndirilebilir PDF özgeçmiş (TR)
+├── build-cv.js         <- CV PDF'lerini HTML'den üreten betik
 ├── cv-photo.jpeg       <- Profil fotoğrafı
 ├── styles.css          <- Ana tasarım ve piksel tema stilleri
 ├── script.js           <- Etkileşim ve animasyon mantığı
+├── phase-init.js       <- Ana sayfa gün evresini ilk çizimden önce ayarlar
+├── theme-init.js       <- Hakkımda/İletişim temasını ilk çizimden önce ayarlar
+├── page.js             <- Hakkımda/İletişim sayfa etkileşimleri
+├── _headers            <- Cloudflare güvenlik ve önbellek başlıkları
+├── _redirects          <- Cloudflare yönlendirmeleri
 ├── lang.js             <- Türkçe / İngilizce dil yöneticisi
 ├── sitemap.xml         <- Arama motoru haritası
 ├── robots.txt          <- Arama motoru direktifleri
@@ -63,6 +69,19 @@ Ardından tarayıcınızdan `http://localhost:8000` adresini açın.
 
 ### Seçenek 2: VS Code Live Server Eklentisi
 `index.html` dosyasına sağ tıklayıp **"Open with Live Server"** seçeneğini seçebilirsiniz.
+
+---
+
+## 📄 CV PDF'lerini Yeniden Oluşturma
+
+`cv-print.html` veya `cv-print-tr.html` değiştiğinde PDF'leri yeniden üretin (Edge, Chrome veya Chromium gerekir):
+
+```bash
+node build-cv.js        # cv.pdf ve cv-tr.pdf
+node build-cv.js tr     # yalnızca cv-tr.pdf
+```
+
+Tarayıcı otomatik bulunamazsa yolunu `CHROME_PATH` ortam değişkeniyle verin.
 
 ---
 

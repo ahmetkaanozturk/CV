@@ -4,11 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <!-- Cybersecurity & Hardening Headers -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self';" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()" />
   <meta name="description" content="Ahmet Kaan Öztürk — YBS Öğrencisi & Geliştirici. Piksel temalı interaktif portfolyo ve CV sitesi." />
   <meta name="theme-color" content="#0f172a" />
   <link rel="canonical" href="https://ahmetkaanozturk.com/" />
@@ -34,14 +30,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=206" />
-  <script>
-    (function(){
-      var m = new Date().getHours() * 60 + new Date().getMinutes();
-      var p = (m < 330 || m >= 1200) ? "night" : (m < 420 ? "dawn" : (m < 1125 ? "day" : "dusk"));
-      document.documentElement.className = "phase-" + p;
-    })();
-  </script>
+    <link rel="stylesheet" href="styles.css?v=219" />
+    <link rel="stylesheet" href="sahne-piksel.css?v=6" />
+  <script src="phase-init.js?v=2"></script>
 </head>
 <body>
   <div class="scene" id="top">
@@ -56,161 +47,52 @@
       <div class="stars"></div>
       <!-- Shooting Star (Gece Gökyüzünde Kayan Yıldız) -->
       <div class="shooting-star" aria-hidden="true"></div>
-      <div class="birds" aria-hidden="true"></div>
     </div>
     <!-- Distant Atmospheric Mountain Ridge (Arka Plandaki Dağ Silüetleri) -->
-    <div class="mountain-backdrop" aria-hidden="true">
-      <svg viewBox="0 0 1440 120" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="mtn-far" d="M0 120 L0 58 Q110 32 220 64 Q360 22 500 70 Q660 16 800 62 Q960 24 1120 68 Q1280 20 1440 58 L1440 120 Z"/>
-        <path class="mtn-near" d="M0 120 L0 80 Q130 52 260 84 Q420 46 580 88 Q740 48 900 84 Q1060 52 1220 80 Q1340 50 1440 78 L1440 120 Z"/>
-      </svg>
-    </div>
     <div class="city-backdrop" aria-hidden="true">
       <!-- 1. NYC SOHO / TRIBECA Cast-Iron Brick Loft with Iconic Fire Escape & Water Tank -->
       <div class="building p1 nyc-soho-brick">
-        <div class="bldg-cornice soho-cornice"></div>
-        <div class="roof-water-tower" title="NYC Ahşap Su Deposu"></div>
         <!-- NYC Iconic Black Wrought-Iron Fire Escape -->
-        <svg class="bldg-fire-escape left-escape" viewBox="0 0 32 170" width="32" height="170" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="24" width="28" height="4" fill="#0f172a"/>
-          <line x1="2" y1="16" x2="30" y2="16" stroke="#0f172a" stroke-width="2"/>
-          <line x1="4" y1="16" x2="4" y2="24" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="16" y1="16" x2="16" y2="24" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="28" y1="16" x2="28" y2="24" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="26" y1="24" x2="6" y2="62" stroke="#0f172a" stroke-width="2.5"/>
-          <rect x="2" y="62" width="28" height="4" fill="#0f172a"/>
-          <line x1="2" y1="54" x2="30" y2="54" stroke="#0f172a" stroke-width="2"/>
-          <line x1="4" y1="54" x2="4" y2="62" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="16" y1="54" x2="16" y2="62" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="28" y1="54" x2="28" y2="62" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="6" y1="62" x2="26" y2="102" stroke="#0f172a" stroke-width="2.5"/>
-          <rect x="2" y="102" width="28" height="4" fill="#0f172a"/>
-          <line x1="2" y1="94" x2="30" y2="94" stroke="#0f172a" stroke-width="2"/>
-          <line x1="4" y1="94" x2="4" y2="102" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="16" y1="94" x2="16" y2="102" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="28" y1="94" x2="28" y2="102" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="26" y1="102" x2="6" y2="142" stroke="#0f172a" stroke-width="2.5"/>
-          <rect x="2" y="142" width="28" height="4" fill="#0f172a"/>
-          <line x1="6" y1="142" x2="6" y2="168" stroke="#0f172a" stroke-width="2"/>
-          <line x1="14" y1="142" x2="14" y2="168" stroke="#0f172a" stroke-width="2"/>
-          <line x1="6" y1="150" x2="14" y2="150" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="6" y1="158" x2="14" y2="158" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="6" y1="166" x2="14" y2="166" stroke="#0f172a" stroke-width="1.5"/>
-        </svg>
-        <div class="facade"></div>
-        <div class="entry"><div class="entry-canopy soho-awning"></div></div>
       </div>
 
       <!-- 2. LA EASTERN COLUMBIA TOWER (Downtown LA Turkuaz Art Deco Landmark & Saat Kulesi) -->
       <div class="building p2 la-eastern-columbia setback-tower">
-        <div class="bldg-cornice la-deco-cornice"></div>
-        <div class="la-clock-tower" title="Eastern Columbia Saat Kulesi">
-          <span class="clock-face"></span>
-          <span class="clock-finial"></span>
-        </div>
-        <div class="facade"></div>
-        <div class="entry"><div class="entry-canopy gold-trim"></div></div>
       </div>
 
       <!-- 3. NYC CHRYSLER / EMPIRE STATE LANDMARK (Paslanmaz Çelik Güneş Tacı & Dev İğne Anten) -->
       <div class="building p3 nyc-chrysler-tower landmark-tower">
-        <div class="chrysler-sunburst-crown" title="Chrysler Art Deco Güneş Tacı">
-          <span class="crown-tier t3"></span>
-          <span class="crown-tier t2"></span>
-          <span class="crown-tier t1"></span>
-          <span class="chrysler-needle"></span>
-        </div>
-        <div class="facade"></div>
-        <div class="entry grand-lobby"><div class="entry-canopy glass-canopy"></div></div>
       </div>
 
       <!-- 4. LA US BANK TOWER (Downtown LA Maze Bank - Silindirik Dairesel Işıklı Cam Taç) -->
       <div class="building p4 la-us-bank-tower">
-        <div class="us-bank-halo-crown" title="US Bank Tower Işıklı Halka Taç">
-          <div class="halo-ring"></div>
-          <div class="roof-helipad">H</div>
-        </div>
-        <div class="roof-hvac"></div>
-        <div class="facade"></div>
-        <div class="entry"><div class="entry-canopy"></div></div>
       </div>
 
       <!-- 5. NYC CITIGROUP CENTER (Manhattan'ın Ünlü 45° Açılı Eğimli Beyaz Cam Çatısı) -->
       <div class="building p5 nyc-citigroup-tower sloped-tower">
-        <div class="citigroup-sloped-crown" title="Citigroup 45° Eğimli Çatı"></div>
-        <div class="roof-satellite"></div>
-        <div class="facade"></div>
-        <div class="entry"><div class="entry-canopy"></div></div>
       </div>
 
       <!-- 6. LA WILSHIRE GRAND / CENTURY CITY (Yelken Formunda Işıklı Kavisli Taç & Anten) -->
       <div class="building p6 la-wilshire-tower">
-        <div class="bldg-cornice wilshire-cornice"></div>
-        <div class="roof-antenna-array"></div>
-        <div class="roof-hvac"></div>
-        <div class="facade"></div>
-        <div class="entry"><div class="entry-canopy"></div></div>
       </div>
 
       <!-- 7. NYC ROCKEFELLER CENTER / 30 ROCK (Kademeli Kireçtaşı Art Deco Geri Çekilmeler) -->
       <div class="building p7 nyc-rockefeller-tower setback-tower">
-        <div class="bldg-cornice rockefeller-cornice"></div>
-        <div class="roof-penthouse rockefeller-setback"></div>
-        <div class="roof-helipad">H</div>
-        <div class="facade"></div>
-        <div class="entry"><div class="entry-canopy"></div></div>
       </div>
 
       <!-- 8. NYC WOOLWORTH BUILDING (Manhattan'ın Tarihi Bakır Patinalı Yeşil Gotik Çatısı) -->
       <div class="building p8 nyc-woolworth-tower">
-        <div class="woolworth-copper-roof" title="Woolworth Gotik Bakır Çatı">
-          <span class="copper-spire"></span>
-        </div>
-        <div class="roof-hvac"></div>
-        <div class="facade"></div>
-        <div class="entry"><div class="entry-canopy"></div></div>
       </div>
 
       <!-- 9. NYC BROOKLYN DUMBO WAREHOUSE (Kırmızı Tuğla, Yangın Merdiveni & Faded Duvar Logosu) -->
       <div class="building p9 nyc-dumbo-brick">
-        <div class="bldg-cornice"></div>
-        <div class="roof-water-tower"></div>
                 <!-- Fire Escape right facade -->
-        <svg class="bldg-fire-escape right-escape" viewBox="0 0 32 170" width="32" height="170" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="30" width="28" height="4" fill="#0f172a"/>
-          <line x1="2" y1="22" x2="30" y2="22" stroke="#0f172a" stroke-width="2"/>
-          <line x1="4" y1="22" x2="4" y2="30" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="28" y1="22" x2="28" y2="30" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="6" y1="30" x2="26" y2="70" stroke="#0f172a" stroke-width="2.5"/>
-          <rect x="2" y="70" width="28" height="4" fill="#0f172a"/>
-          <line x1="2" y1="62" x2="30" y2="62" stroke="#0f172a" stroke-width="2"/>
-          <line x1="4" y1="62" x2="4" y2="70" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="28" y1="62" x2="28" y2="70" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="26" y1="70" x2="6" y2="110" stroke="#0f172a" stroke-width="2.5"/>
-          <rect x="2" y="110" width="28" height="4" fill="#0f172a"/>
-          <line x1="2" y1="102" x2="30" y2="102" stroke="#0f172a" stroke-width="2"/>
-          <line x1="4" y1="102" x2="4" y2="110" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="28" y1="102" x2="28" y2="110" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="26" y1="110" x2="6" y2="142" stroke="#0f172a" stroke-width="2.5"/>
-          <line x1="18" y1="142" x2="18" y2="168" stroke="#0f172a" stroke-width="2"/>
-          <line x1="26" y1="142" x2="26" y2="168" stroke="#0f172a" stroke-width="2"/>
-          <line x1="18" y1="150" x2="26" y2="150" stroke="#0f172a" stroke-width="1.5"/>
-          <line x1="18" y1="158" x2="26" y2="158" stroke="#0f172a" stroke-width="1.5"/>
-        </svg>
-        <div class="facade"></div>
-        <div class="entry"><div class="entry-canopy"></div></div>
       </div>
 
       <!-- 10. LA SUNSET BLVD CORPORATE TOWER (Çatısında Çelik Konstrüksiyon Retro Reklam Panosu) -->
       <div class="building p10 la-sunset-tower">
-        <div class="bldg-cornice"></div>
-        <div class="roof-antenna"></div>
-        <div class="facade"></div>
-        <div class="entry"><div class="entry-canopy"></div></div>
       </div>
     </div>
 
-    <div class="leaf-layer" aria-hidden="true"><span>✦</span><span>◆</span><span>✦</span><span>◆</span><span>✦</span><span>◆</span></div>
     <header class="topbar">
       <nav class="nav-top-buttons">
         <!-- Item 1: Hakkımda with Orange Cat -->
@@ -514,349 +396,47 @@
 
             <!-- Bushes (Çalılar) under the bridge -->
             <div class="bushes-cluster left">
-              <span class="pixel-bush b1"></span>
-              <span class="pixel-bush b2"></span>
-              <span class="pixel-bush b3"></span>
             </div>
 
             <!-- Left Meadow Flora & Shrubs (Ağacın kalktığı sol çimenliği ve yol kenarını süsleyen çalılar ve kır çiçekleri) -->
-            <div class="roadside-flora left-meadow" aria-hidden="true">
-              <div class="flora-flower lm-f1" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-              <div class="flora-flower lm-f2" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-              <div class="flora-flower lm-f3" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-              <div class="flora-flower lm-f4" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-              <div class="flora-flower lm-f5" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-              <span class="pixel-bush lm-b1"></span>
-              <span class="pixel-bush lm-b2"></span>
-              <span class="flora-pebble lm-p1"></span>
-              <span class="flora-pebble lm-p2"></span>
-              <span class="flora-grass lm-g1"></span>
-              <span class="flora-grass lm-g2"></span>
-            </div>
 
             <!-- Left Meadow Street Lamp (Sol Boşluğu Aydınlatan Nostaljik Sokak Feneri) -->
             <div class="meadow-street-lamp left-meadow-lamp" title="Sol Park Feneri 💡" aria-hidden="true">
               <div class="lamp-ground-glow"></div>
-              <svg viewBox="0 0 28 66" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4 64 L24 64 L21 58 L7 58 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
-                <rect x="11.5" y="53" width="5" height="5" fill="#334155"/>
-                <rect x="10" y="51" width="8" height="2" fill="#1e293b"/>
-                <line x1="14" y1="51" x2="14" y2="18" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="13.2" y1="49" x2="13.2" y2="20" stroke="#475569" stroke-width="1.2"/>
-                <path d="M8 24 C10 20 14 20 14 24 C14 20 18 20 20 24" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M9 18 L19 18 L17 15 L11 15 Z" fill="#1e293b"/>
-                <polygon points="10,15 18,15 16,7 12,7" fill="#fef08a" class="park-lantern-glass"/>
-                <ellipse cx="14" cy="11" rx="2.5" ry="3" fill="#fbbf24" class="park-lantern-glow"/>
-                <circle cx="14" cy="11" r="1.2" fill="#ffffff"/>
-                <polygon points="10,15 18,15 16,7 12,7" fill="none" stroke="#0f172a" stroke-width="1.2"/>
-                <line x1="14" y1="15" x2="14" y2="7" stroke="#0f172a" stroke-width="0.8"/>
-                <path d="M11 7 L17 7 L14 2 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
-                <circle cx="14" cy="1.5" r="1.2" fill="#0f172a"/>
-              </svg>
             </div>
 
             <!-- Pier Left Trash Bin (Köprünün Sol Ayağının Solundaki Çöp Kutusu) -->
             <div class="park-trash-bin pier-left-bin" title="Köprü Sol Ayak Çöp Kutusu 🗑️" aria-hidden="true">
-              <svg viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="12" cy="26" rx="9" ry="2" fill="rgba(0,0,0,0.3)"/>
-                <path d="M5 25 L7 20 M19 25 L17 20 M7 24 L17 24" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
-                <rect x="5.5" y="9" width="13" height="11" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="0.8"/>
-                <line x1="8.5" y1="9" x2="8.5" y2="20" stroke="#78350f" stroke-width="0.9"/>
-                <line x1="12" y1="9" x2="12" y2="20" stroke="#92400e" stroke-width="0.9"/>
-                <line x1="15.5" y1="9" x2="15.5" y2="20" stroke="#78350f" stroke-width="0.9"/>
-                <path d="M5.5 14 Q12 15.5 18.5 14" fill="none" stroke="#1e293b" stroke-width="1.2"/>
-                <rect x="6.5" y="6" width="11" height="3" fill="#1e293b"/>
-                <path d="M5 6 C5 3 8 2 12 2 C16 2 19 3 19 6 Z" fill="#334155" stroke="#1e293b" stroke-width="1"/>
-                <circle cx="12" cy="1.5" r="1.2" fill="#1e293b"/>
-                <path d="M11 14 C11 12 13 12 13 14 Z" fill="#22c55e"/>
-              </svg>
             </div>
 
             <!-- Left Park Trash Bin (Sol Park Çöp Kutusu) -->
             <div class="park-trash-bin left-bin" title="Park Çöp Kutusu 🗑️" aria-hidden="true">
-              <svg viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="12" cy="26" rx="9" ry="2" fill="rgba(0,0,0,0.3)"/>
-                <path d="M5 25 L7 20 M19 25 L17 20 M7 24 L17 24" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
-                <rect x="5.5" y="9" width="13" height="11" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="0.8"/>
-                <line x1="8.5" y1="9" x2="8.5" y2="20" stroke="#78350f" stroke-width="0.9"/>
-                <line x1="12" y1="9" x2="12" y2="20" stroke="#92400e" stroke-width="0.9"/>
-                <line x1="15.5" y1="9" x2="15.5" y2="20" stroke="#78350f" stroke-width="0.9"/>
-                <path d="M5.5 14 Q12 15.5 18.5 14" fill="none" stroke="#1e293b" stroke-width="1.2"/>
-                <rect x="6.5" y="6" width="11" height="3" fill="#1e293b"/>
-                <path d="M5 6 C5 3 8 2 12 2 C16 2 19 3 19 6 Z" fill="#334155" stroke="#1e293b" stroke-width="1"/>
-                <circle cx="12" cy="1.5" r="1.2" fill="#1e293b"/>
-                <path d="M11 14 C11 12 13 12 13 14 Z" fill="#22c55e"/>
-              </svg>
             </div>
 
             <!-- Lakeside Park Benches & Vintage Street Lamps (Fıskiyenin Arkasında Ortalanmış Merkez Bank ve Sağına/Soluna Eklenen 2 Bank & Lamba Takımı) -->
             <!-- 1. Left Bench & Lamp Set -->
             <div class="park-bench-spot left-bench" title="Sol Park Bankı & Sokak Feneri 🪑💡" data-i18n-attr="title:benchTooltip" aria-hidden="true">
               <div class="lamp-ground-glow"></div>
-              <svg viewBox="0 0 90 65" xmlns="http://www.w3.org/2000/svg">
-                <!-- Grass & Daisies under the bench -->
-                <g class="bench-grass" transform="translate(14, 56)">
-                  <path d="M2 6 L4 0 M5 6 L7 -2 M8 6 L10 1 M32 6 L34 0 M36 6 L38 -2 M58 6 L60 0 M62 6 L64 -1" stroke="#2e7d32" stroke-width="1.4" stroke-linecap="round"/>
-                  <circle cx="7" cy="-2" r="1.8" fill="#ffffff"/><circle cx="7" cy="-2" r="0.8" fill="#facc15"/>
-                  <circle cx="38" cy="-2" r="1.8" fill="#ffffff"/><circle cx="38" cy="-2" r="0.8" fill="#facc15"/>
-                </g>
-                <!-- Vintage Lamp Post (Left) -->
-                <path d="M5 63 L19 63 L16 57 L8 57 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
-                <rect x="9.5" y="52" width="5" height="5" fill="#334155"/>
-                <rect x="8" y="50" width="8" height="2" fill="#1e293b"/>
-                <line x1="12" y1="50" x2="12" y2="18" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="11.2" y1="48" x2="11.2" y2="20" stroke="#475569" stroke-width="1.2"/>
-                <path d="M6 24 C8 20 12 20 12 24 C12 20 16 20 18 24" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M7 18 L17 18 L15 15 L9 15 Z" fill="#1e293b"/>
-                <polygon points="8,15 16,15 14,7 10,7" fill="#fef08a" class="park-lantern-glass"/>
-                <ellipse cx="12" cy="11" rx="2.5" ry="3" fill="#fbbf24" class="park-lantern-glow"/>
-                <circle cx="12" cy="11" r="1.2" fill="#ffffff"/>
-                <polygon points="8,15 16,15 14,7 10,7" fill="none" stroke="#0f172a" stroke-width="1.2"/>
-                <line x1="12" y1="15" x2="12" y2="7" stroke="#0f172a" stroke-width="0.8"/>
-                <path d="M9 7 L15 7 L12 2 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
-                <circle cx="12" cy="1.5" r="1.2" fill="#0f172a"/>
-
-                <!-- Wooden Park Bench (Centered at x=50) -->
-                <path d="M29 43 L26 62 M35 43 L38 62 M69 43 L66 62 M75 43 L78 62" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
-                <line x1="26.5" y1="56" x2="77.5" y2="56" stroke="#1e293b" stroke-width="1.8"/>
-                <path d="M26 39 C26 34 30 34 32 43" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M76 39 C76 34 72 34 70 43" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-                <rect x="26" y="27" width="48" height="4" rx="1.5" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
-                <rect x="26" y="33" width="48" height="4" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="1.2"/>
-                <rect x="24" y="42" width="52" height="3.5" rx="1.5" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
-                <rect x="24" y="46.5" width="52" height="3.5" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="1.2"/>
-              </svg>
             </div>
 
             <!-- 2. Center Bench & Lamp Set (Fıskiyenin Tam Arkasında, Eksenel Olarak Kusursuz Ortalanmış) -->
             <div class="park-bench-spot center-bench" title="Fıskiye Arkası Park Bankı & Nostaljik Fener 🪑💡" data-i18n-attr="title:benchTooltip" aria-hidden="true">
               <div class="lamp-ground-glow"></div>
-              <svg viewBox="0 0 90 65" xmlns="http://www.w3.org/2000/svg">
-                <!-- Grass & Daisies under the bench -->
-                <g class="bench-grass" transform="translate(14, 56)">
-                  <path d="M2 6 L4 0 M5 6 L7 -2 M8 6 L10 1 M32 6 L34 0 M36 6 L38 -2 M58 6 L60 0 M62 6 L64 -1" stroke="#2e7d32" stroke-width="1.4" stroke-linecap="round"/>
-                  <circle cx="7" cy="-2" r="1.8" fill="#ffffff"/><circle cx="7" cy="-2" r="0.8" fill="#facc15"/>
-                  <circle cx="38" cy="-2" r="1.8" fill="#ffffff"/><circle cx="38" cy="-2" r="0.8" fill="#facc15"/>
-                  <circle cx="60" cy="-1" r="1.6" fill="#ffffff"/><circle cx="60" cy="-1" r="0.7" fill="#facc15"/>
-                </g>
-
-                <!-- Vintage Cast-Iron Lamp Post (Left of Bench) -->
-                <path d="M5 63 L19 63 L16 57 L8 57 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
-                <rect x="9.5" y="52" width="5" height="5" fill="#334155"/>
-                <rect x="8" y="50" width="8" height="2" fill="#1e293b"/>
-                <line x1="12" y1="50" x2="12" y2="18" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="11.2" y1="48" x2="11.2" y2="20" stroke="#475569" stroke-width="1.2"/>
-                <path d="M6 24 C8 20 12 20 12 24 C12 20 16 20 18 24" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M7 18 L17 18 L15 15 L9 15 Z" fill="#1e293b"/>
-                
-                <!-- Glowing Lantern Glass & Warm Core -->
-                <polygon points="8,15 16,15 14,7 10,7" fill="#fef08a" class="park-lantern-glass"/>
-                <ellipse cx="12" cy="11" rx="2.5" ry="3" fill="#fbbf24" class="park-lantern-glow"/>
-                <circle cx="12" cy="11" r="1.2" fill="#ffffff"/>
-                <polygon points="8,15 16,15 14,7 10,7" fill="none" stroke="#0f172a" stroke-width="1.2"/>
-                <line x1="12" y1="15" x2="12" y2="7" stroke="#0f172a" stroke-width="0.8"/>
-                <path d="M9 7 L15 7 L12 2 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
-                <circle cx="12" cy="1.5" r="1.2" fill="#0f172a"/>
-
-                <!-- Lakeside Wooden Park Bench (Bank Tam x=50 Merkezde) -->
-                <path d="M29 43 L26 62 M35 43 L38 62 M69 43 L66 62 M75 43 L78 62" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
-                <line x1="26.5" y1="56" x2="77.5" y2="56" stroke="#1e293b" stroke-width="1.8"/>
-                <path d="M26 39 C26 34 30 34 32 43" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M76 39 C76 34 72 34 70 43" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-                <rect x="26" y="27" width="48" height="4" rx="1.5" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
-                <rect x="26" y="33" width="48" height="4" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="1.2"/>
-                <rect x="24" y="42" width="52" height="3.5" rx="1.5" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
-                <rect x="24" y="46.5" width="52" height="3.5" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="1.2"/>
-
-                <!-- Little Resting Robin Bird on Bench Backrest -->
-                <g class="bench-bird" transform="translate(60, 20)">
-                  <ellipse cx="4" cy="5" rx="3.5" ry="2.6" fill="#78350f"/>
-                  <circle cx="2.5" cy="5.2" r="1.8" fill="#ea580c"/>
-                  <circle cx="6" cy="3.5" r="2" fill="#78350f"/>
-                  <circle cx="6.8" cy="3" r="0.6" fill="#0f172a"/>
-                  <polygon points="7.8,3.2 9.5,3.8 7.8,4.4" fill="#f59e0b"/>
-                  <path d="M1 5.5 L-1.5 7" stroke="#451a03" stroke-width="1" stroke-linecap="round"/>
-                </g>
-              </svg>
             </div>
 
             <!-- Center Park Trash Bin (Ortaya Yakın Park Çöp Kutusu) -->
             <div class="park-trash-bin center-bin" title="Park Çöp Kutusu 🗑️" aria-hidden="true">
-              <svg viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="12" cy="26" rx="9" ry="2" fill="rgba(0,0,0,0.3)"/>
-                <path d="M5 25 L7 20 M19 25 L17 20 M7 24 L17 24" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
-                <rect x="5.5" y="9" width="13" height="11" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="0.8"/>
-                <line x1="8.5" y1="9" x2="8.5" y2="20" stroke="#78350f" stroke-width="0.9"/>
-                <line x1="12" y1="9" x2="12" y2="20" stroke="#92400e" stroke-width="0.9"/>
-                <line x1="15.5" y1="9" x2="15.5" y2="20" stroke="#78350f" stroke-width="0.9"/>
-                <path d="M5.5 14 Q12 15.5 18.5 14" fill="none" stroke="#1e293b" stroke-width="1.2"/>
-                <rect x="6.5" y="6" width="11" height="3" fill="#1e293b"/>
-                <path d="M5 6 C5 3 8 2 12 2 C16 2 19 3 19 6 Z" fill="#334155" stroke="#1e293b" stroke-width="1"/>
-                <circle cx="12" cy="1.5" r="1.2" fill="#1e293b"/>
-                <path d="M11 14 C11 12 13 12 13 14 Z" fill="#22c55e"/>
-              </svg>
             </div>
 
             <!-- 3. Right Bench & Lamp Set -->
             <div class="park-bench-spot right-bench" title="Sağ Park Bankı & Sokak Feneri 🪑💡" data-i18n-attr="title:benchTooltip" aria-hidden="true">
               <div class="lamp-ground-glow"></div>
-              <svg viewBox="0 0 90 65" xmlns="http://www.w3.org/2000/svg">
-                <!-- Grass & Daisies under the bench -->
-                <g class="bench-grass" transform="translate(14, 56)">
-                  <path d="M2 6 L4 0 M5 6 L7 -2 M8 6 L10 1 M32 6 L34 0 M36 6 L38 -2 M58 6 L60 0 M62 6 L64 -1" stroke="#2e7d32" stroke-width="1.4" stroke-linecap="round"/>
-                  <circle cx="7" cy="-2" r="1.8" fill="#ffffff"/><circle cx="7" cy="-2" r="0.8" fill="#facc15"/>
-                  <circle cx="58" cy="-1" r="1.8" fill="#ffffff"/><circle cx="58" cy="-1" r="0.8" fill="#facc15"/>
-                </g>
-
-                <!-- Wooden Park Bench (Centered at x=50) -->
-                <path d="M29 43 L26 62 M35 43 L38 62 M69 43 L66 62 M75 43 L78 62" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
-                <line x1="26.5" y1="56" x2="77.5" y2="56" stroke="#1e293b" stroke-width="1.8"/>
-                <path d="M26 39 C26 34 30 34 32 43" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M76 39 C76 34 72 34 70 43" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-                <rect x="26" y="27" width="48" height="4" rx="1.5" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
-                <rect x="26" y="33" width="48" height="4" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="1.2"/>
-                <rect x="24" y="42" width="52" height="3.5" rx="1.5" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
-                <rect x="24" y="46.5" width="52" height="3.5" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="1.2"/>
-
-                <!-- Vintage Lamp Post (Right of Bench) -->
-                <path d="M73 63 L87 63 L84 57 L76 57 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
-                <rect x="77.5" y="52" width="5" height="5" fill="#334155"/>
-                <rect x="76" y="50" width="8" height="2" fill="#1e293b"/>
-                <line x1="80" y1="50" x2="80" y2="18" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-                <line x1="79.2" y1="48" x2="79.2" y2="20" stroke="#475569" stroke-width="1.2"/>
-                <path d="M74 24 C76 20 80 20 80 24 C80 20 84 20 86 24" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M75 18 L85 18 L83 15 L77 15 Z" fill="#1e293b"/>
-                <polygon points="76,15 84,15 82,7 78,7" fill="#fef08a" class="park-lantern-glass"/>
-                <ellipse cx="80" cy="11" rx="2.5" ry="3" fill="#fbbf24" class="park-lantern-glow"/>
-                <circle cx="80" cy="11" r="1.2" fill="#ffffff"/>
-                <polygon points="76,15 84,15 82,7 78,7" fill="none" stroke="#0f172a" stroke-width="1.2"/>
-                <line x1="80" y1="15" x2="80" y2="7" stroke="#0f172a" stroke-width="0.8"/>
-                <path d="M77 7 L83 7 L80 2 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
-                <circle cx="80" cy="1.5" r="1.2" fill="#0f172a"/>
-              </svg>
             </div>
 
             <!-- Squirrel Habitat (Göl Kıyısındaki Zarif Huş Ağacı, Sincap ve Çevre Detayları) -->
             <div class="squirrel-habitat">
               <!-- Authentic Silver Birch Tree with White Bark, Dark Lenticels & Delicate Canopy -->
               <div class="squirrel-tree birch-sway" title="Zarif Huş Ağacı 🌳" data-i18n-attr="title:squirrelTreeTooltip">
-                <svg viewBox="0 0 120 145" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Single Elegant Organic Silver Birch Trunk (Tek Gövdeli, Asil ve Doğal Huş Ağacı) -->
-                  <path d="M36 141 C41 128 43 106 44 86 C45 68 48 54 51 44 L57 44 C56 54 54 68 55 86 C56 106 59 128 66 141 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
-                  
-                  <!-- 3D Cylindrical Volume Shading -->
-                  <path d="M51 44 L57 44 C56 54 54 68 55 86 C56 106 59 128 66 141 L59 141 C54 128 51 106 50 86 C49 68 49 54 51 44 Z" fill="#cbd5e1" opacity="0.65"/>
-                  <path d="M54 44 L57 44 C56 54 54 68 55 86 C56 106 59 128 66 141 L63 141 C58 128 55 106 53 86 C52 68 52 54 54 44 Z" fill="#94a3b8" opacity="0.45"/>
-
-                  <!-- Natural Flared Root Buttresses into Soil Line -->
-                  <path d="M33 142 C38 138 41 130 42 122 M69 142 C65 138 63 130 61 122" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-                  <path d="M35 141 L67 141" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-
-                  <!-- Characteristic Birch Bark Lenticels & Dark Markings (Huş Ağacına Özgü Yatay Siyah Kabuk Çizgileri) -->
-                  <line x1="41" y1="134" x2="52" y2="135" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-                  <line x1="54" y1="126" x2="63" y2="127" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-                  <ellipse cx="46" cy="118" rx="3.5" ry="1.4" fill="#1e293b"/>
-                  <line x1="48" y1="108" x2="57" y2="108.5" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-                  <line x1="44" y1="99" x2="50" y2="99.5" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-                  <line x1="46" y1="75" x2="53" y2="75.5" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-                  <ellipse cx="53" cy="68" rx="2.5" ry="1.1" fill="#1e293b"/>
-                  <line x1="48" y1="58" x2="54" y2="58.5" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
-
-                  <!-- Birch Tree Hollow with Blinking Creature Eyes (Sincap Ağaç Kovuğu) -->
-                  <ellipse cx="49" cy="88" rx="5.5" ry="7.5" fill="#0f172a" stroke="#334155" stroke-width="1.6"/>
-                  <!-- Blinking creature eyes inside hollow -->
-                  <g class="hollow-eyes">
-                    <circle cx="47.2" cy="86.5" r="0.9" fill="#fde047"/>
-                    <circle cx="47.2" cy="86.5" r="0.4" fill="#0f172a"/>
-                    <circle cx="50.8" cy="86.5" r="0.9" fill="#fde047"/>
-                    <circle cx="50.8" cy="86.5" r="0.4" fill="#0f172a"/>
-                  </g>
-                  <ellipse cx="49" cy="92" rx="3.8" ry="1.8" fill="#78350f"/>
-                  <circle cx="47.5" cy="91.5" r="1" fill="#b45309"/>
-                  <circle cx="50.5" cy="92" r="1" fill="#d97706"/>
-
-                  <!-- Fine Birch Boughs (Zarif Huş Dalları) -->
-                  <path d="M48 48 C40 36 26 30 14 36 C12 40 13 48 14 58" stroke="#1e293b" stroke-width="3.6" stroke-linecap="round" fill="none"/>
-                  <path d="M52 46 C56 32 70 26 86 32 C94 36 100 46 104 60" stroke="#1e293b" stroke-width="3.6" stroke-linecap="round" fill="none"/>
-                  <path d="M51 44 C51 28 58 20 66 18 C72 20 75 30 76 44" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none"/>
-                  <path d="M46 52 C34 44 24 46 18 56" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-                  <path d="M55 50 C68 44 82 48 90 62" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-
-                  <!-- ================= BIRCH FOLIAGE CANOPY ================= -->
-                  <!-- LAYER 1: Deep Canopy Base (Zümrüt Yeşili Derin Gölgeler) -->
-                  <path d="M14 44 C8 30 20 16 38 12 C56 8 74 10 90 16 C106 24 112 40 106 58 C100 72 94 90 88 106 C83 98 80 84 78 72 C70 84 66 96 63 108 C58 94 56 80 54 68 C46 82 40 98 36 110 C30 96 26 82 23 68 C16 80 10 92 6 102 C4 87 6 70 14 44 Z" fill="#166534" opacity="0.95"/>
-
-                  <!-- LAYER 2: Vibrant Midtone Birch Leaves (Canlı Huş Yaprak Kümeleri) -->
-                  <!-- Left side clusters -->
-                  <path d="M14 40 C18 56 16 76 12 96 C10 96 8 85 8 72 C7 58 9 46 14 40 Z" fill="#15803d"/>
-                  <path d="M22 38 C27 55 26 76 22 98 C19 98 18 84 18 70 C18 54 20 42 22 38 Z" fill="#16a34a"/>
-                  <path d="M30 40 C35 58 35 80 32 105 C29 105 28 88 28 72 C28 54 29 44 30 40 Z" fill="#22c55e"/>
-
-                  <!-- Center Crest & Drooping Tendrils -->
-                  <path d="M42 24 C56 18 70 20 80 26 C78 40 74 56 72 76 C68 64 65 54 64 42 C60 56 56 70 54 86 C50 72 48 58 46 44 C44 36 43 29 42 24 Z" fill="#16a34a"/>
-                  <path d="M48 26 C58 20 70 22 78 28 C75 42 70 62 67 84 C64 70 60 58 58 46 C54 60 50 74 48 90 C46 74 46 56 48 26 Z" fill="#22c55e"/>
-
-                  <!-- Right Cascading Canopy over Lake (Gölete Doğru Sarkan Huş Doları) -->
-                  <path d="M72 34 C82 50 88 70 92 94 C90 94 86 80 84 66 C82 54 76 42 72 34 Z" fill="#16a34a"/>
-                  <path d="M82 36 C94 54 102 76 106 100 C103 100 98 86 95 70 C92 54 87 44 82 36 Z" fill="#22c55e"/>
-                  <path d="M92 42 C102 58 110 80 114 104 C111 104 106 88 102 72 C98 58 95 48 92 42 Z" fill="#16a34a"/>
-
-                  <!-- LAYER 3: Delicate Dancing Birch Leaves (Huş Ağacının Narin Titrek Yaprakları) -->
-                  <path d="M26 44 Q28 72 24 104" stroke="#4ade80" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-                  <circle cx="27" cy="56" r="1.6" fill="#86efac"/>
-                  <circle cx="25.5" cy="72" r="1.5" fill="#bbf7d0"/>
-                  <circle cx="26.5" cy="88" r="1.4" fill="#86efac"/>
-                  <circle cx="24" cy="102" r="1.3" fill="#fef08a"/>
-
-                  <path d="M38 38 Q42 70 38 108" stroke="#4ade80" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-                  <circle cx="40" cy="52" r="1.7" fill="#bbf7d0"/>
-                  <circle cx="41.5" cy="70" r="1.6" fill="#fef08a"/>
-                  <circle cx="39.5" cy="90" r="1.5" fill="#86efac"/>
-                  <circle cx="38" cy="106" r="1.3" fill="#4ade80"/>
-
-                  <!-- Right Weeping Vines touching Lake side -->
-                  <path d="M76 38 Q84 70 88 110" stroke="#4ade80" stroke-width="2" fill="none" stroke-linecap="round"/>
-                  <circle cx="79" cy="52" r="1.8" fill="#bbf7d0"/>
-                  <circle cx="82" cy="70" r="1.7" fill="#86efac"/>
-                  <circle cx="85.5" cy="90" r="1.6" fill="#fef08a"/>
-                  <circle cx="88" cy="108" r="1.4" fill="#bbf7d0"/>
-
-                  <path d="M88 42 Q98 74 102 112" stroke="#22c55e" stroke-width="2" fill="none" stroke-linecap="round"/>
-                  <circle cx="91" cy="54" r="1.8" fill="#fef08a"/>
-                  <circle cx="95" cy="74" r="1.7" fill="#86efac"/>
-                  <circle cx="99" cy="94" r="1.6" fill="#4ade80"/>
-                  <circle cx="102" cy="110" r="1.3" fill="#bbf7d0"/>
-
-                  <!-- LAYER 4: Sunlit Golden-Green Canopy Highlights (Güneş Işığında Parlayan Huş Tacı) -->
-                  <path d="M36 26 C44 16 62 14 76 20 C70 28 62 30 54 29 C46 28 40 30 36 26 Z" fill="#4ade80"/>
-                  <ellipse cx="56" cy="18" rx="14" ry="4.5" fill="#86efac" opacity="0.9"/>
-                  <circle cx="50" cy="17" r="2.2" fill="#fef08a"/>
-                  <circle cx="62" cy="18" r="2" fill="#fef08a"/>
-                  <circle cx="42" cy="21" r="1.8" fill="#bbf7d0"/>
-                  <circle cx="70" cy="22" r="1.8" fill="#bbf7d0"/>
-
-                  <!-- Riverbank Flora at Trunk Base (Kök Dibinde Kıyı Sazları ve Kır Mantarı) -->
-                  <g transform="translate(18, 126)">
-                    <!-- Reed Tufts -->
-                    <path d="M2 12 L4 2 M5 12 L7 0 M8 12 L10 3" stroke="#166534" stroke-width="1.3" stroke-linecap="round"/>
-                    <circle cx="7" cy="0" r="0.9" fill="#86efac"/>
-                    <!-- Little Forest Mushrooms & Emerald Moss (Kırmızı Benekli Orman Mantarları & Yosun) -->
-                    <!-- Emerald Moss Cushions at Trunk Base -->
-                    <ellipse cx="6" cy="13" rx="5" ry="2.2" fill="#15803d"/>
-                    <ellipse cx="18" cy="13" rx="6" ry="2.5" fill="#16a34a"/>
-                    <!-- Amanita Mushroom 1 (Big) -->
-                    <rect x="13" y="7" width="2.4" height="6" rx="0.5" fill="#f8fafc"/>
-                    <path d="M9 7 C9 2.5 19 2.5 19 7 Z" fill="#dc2626"/>
-                    <circle cx="11.5" cy="4.8" r="0.6" fill="#ffffff"/>
-                    <circle cx="14" cy="3.8" r="0.7" fill="#ffffff"/>
-                    <circle cx="16.5" cy="5.2" r="0.6" fill="#ffffff"/>
-                    <!-- Amanita Mushroom 2 (Cute Small) -->
-                    <rect x="7" y="9.5" width="1.8" height="4" rx="0.4" fill="#f8fafc"/>
-                    <path d="M4 9.5 C4 6 11 6 11 9.5 Z" fill="#ef4444"/>
-                    <circle cx="6" cy="7.8" r="0.5" fill="#ffffff"/>
-                    <circle cx="8.5" cy="7.5" r="0.5" fill="#ffffff"/>
-                  </g>
-                </svg>
               </div>
 
 
@@ -877,208 +457,41 @@
             </div>
 
             <!-- Scattered Acorns around Tree on the Grass -->
-            <div class="scattered-acorns">
-              <svg class="ground-acorn ga-1" viewBox="0 0 10 10" width="10" height="10">
-                <ellipse cx="5" cy="6.5" rx="3.2" ry="3.2" fill="#b46b28"/><path d="M1.8 4.2 Q5 2 8.2 4.2 Z" fill="#503010"/><line x1="5" y1="2" x2="5" y2="0.5" stroke="#301c08" stroke-width="1"/>
-              </svg>
-              <svg class="ground-acorn ga-2" viewBox="0 0 10 10" width="10" height="10">
-                <ellipse cx="5" cy="6.5" rx="3.2" ry="3.2" fill="#c47a32"/><path d="M1.8 4.2 Q5 2 8.2 4.2 Z" fill="#503010"/><line x1="5" y1="2" x2="5" y2="0.5" stroke="#301c08" stroke-width="1"/>
-              </svg>
-              <svg class="ground-acorn ga-3" viewBox="0 0 10 10" width="10" height="10">
-                <ellipse cx="5" cy="6.5" rx="3.2" ry="3.2" fill="#a05d20"/><path d="M1.8 4.2 Q5 2 8.2 4.2 Z" fill="#503010"/><line x1="5" y1="2" x2="5" y2="0.5" stroke="#301c08" stroke-width="1"/>
-              </svg>
-              <svg class="ground-acorn ga-4" viewBox="0 0 10 10" width="10" height="10">
-                <ellipse cx="5" cy="6.5" rx="3.2" ry="3.2" fill="#b46b28"/><path d="M1.8 4.2 Q5 2 8.2 4.2 Z" fill="#503010"/><line x1="5" y1="2" x2="5" y2="0.5" stroke="#301c08" stroke-width="1"/>
-              </svg>
-              <svg class="ground-acorn ga-5" viewBox="0 0 10 10" width="10" height="10">
-                <ellipse cx="5" cy="6.5" rx="3.2" ry="3.2" fill="#c47a32"/><path d="M1.8 4.2 Q5 2 8.2 4.2 Z" fill="#503010"/><line x1="5" y1="2" x2="5" y2="0.5" stroke="#301c08" stroke-width="1"/>
-              </svg>
-            </div>
 
             <!-- The Squirrel circling around its tree -->
             <div class="grass-squirrel" title="Sincap 🐿️ (Üzerime gel veya tıkla!)" tabindex="0">
-              <svg viewBox="0 0 24 22" width="24" height="22" xmlns="http://www.w3.org/2000/svg">
-                <ellipse class="sq-shadow" cx="13" cy="21" rx="6" ry="1.2" fill="rgba(0,0,0,0.25)"/>
-                <path class="sq-tail" d="M6 19 C3 18 1 14 2 10 C3 5 7 2 10 3 C12 4 12 7 10 8 C8 9 5 11 6 15 C6.5 17 8 18 9 18 Z" fill="#b45309"/>
-                <path class="sq-tail-inner" d="M7 16 C5 14 4 10 5 7 C6 4 8 4 9 5 C8 7 7 10 8 14 Z" fill="#f59e0b"/>
-                <path d="M8 14 C8 12 10 11 13 11 C16 11 17 13 17 16 C17 19 15 20.5 12 20.5 C9 20.5 8 17 8 14 Z" fill="#b45309"/>
-                <path d="M12 13 C14 13 15 14.5 15 17 C15 19 13 19.5 12 19 Z" fill="#fef3c7"/>
-                <ellipse cx="11" cy="20.5" rx="2.5" ry="1" fill="#92400e"/>
-                <ellipse cx="14.5" cy="20.5" rx="2" ry="1" fill="#92400e"/>
-                <circle cx="16" cy="10" r="3.5" fill="#b45309"/>
-                <polygon class="sq-ear-left" points="14,8 15,4.5 16.5,7.5" fill="#92400e"/>
-                <polygon points="14.5,7.5 15.2,5.5 16,7.5" fill="#fef3c7"/>
-                <circle cx="17.2" cy="9.2" r="0.8" fill="#0f172a"/>
-                <circle cx="17.5" cy="8.9" r="0.3" fill="#ffffff"/>
-                <ellipse cx="18.5" cy="11" rx="1.5" ry="1.2" fill="#d97706"/>
-                <circle cx="19.5" cy="10.6" r="0.5" fill="#0f172a"/>
-                <ellipse cx="16" cy="13.5" rx="1.2" ry="0.9" fill="#92400e"/>
-                <ellipse cx="17.5" cy="13.8" rx="1.2" ry="1.5" fill="#78350f"/>
-                <path d="M16.5 12.8 Q17.5 12.2 18.5 12.8 Z" fill="#451a03"/>
-                <!-- Micro-interaction: Munching acorn in paws on hover -->
-                <g class="sq-munch-acorn">
-                  <ellipse cx="18" cy="14" rx="2" ry="2.3" fill="#d97706"/>
-                  <path d="M16.5 12.5 Q18 11.5 19.5 12.5" stroke="#78350f" stroke-width="1.1" fill="#78350f"/>
-                  <line x1="18" y1="11.5" x2="18" y2="10.5" stroke="#451a03" stroke-width="0.8"/>
-                </g>
-                <!-- Micro-interaction: Love hearts / Sparkle -->
-                <g class="sq-love-hearts">
-                  <path d="M15 4 C14 2.5 12 3 13 4.8 L15 6.5 L17 4.8 C18 3 16 2.5 15 4 Z" fill="#ec4899"/>
-                </g>
-              </svg>
             </div>
           </div>
 
           <!-- Foreground Left Bank Lawn & Flora (Göl Kenarı Çimenliği ve Çiçekler) -->
           <!-- Flagstone Stepping Stones from Bench to Pond (Doğal Adım Taşları Patikası) -->
-          <div class="stepping-stones" aria-hidden="true">
-            <span class="step-stone st-1" title="Adım Taşı"></span>
-            <span class="step-stone st-2"></span>
-            <span class="step-stone st-3"></span>
-            <span class="step-stone st-4"></span>
-            <span class="step-stone st-5"></span>
-          </div>
 
           <!-- Fluttering Meadow Butterflies (Uçuşan Kır Kelebekleri) -->
           <div class="meadow-butterflies" aria-hidden="true">
             <!-- Yellow Sulphur Butterfly -->
             <div class="butterfly bf-yellow" title="Sarı Kelebek 🦋">
-              <svg viewBox="0 0 14 12" width="14" height="12">
-                <path class="bf-w-l" d="M7 6 C4 1 0 1 1 6 C2 9 6 8 7 6 Z" fill="#facc15" stroke="#ca8a04" stroke-width="0.5"/>
-                <path class="bf-w-r" d="M7 6 C10 1 14 1 13 6 C12 9 8 8 7 6 Z" fill="#facc15" stroke="#ca8a04" stroke-width="0.5"/>
-                <circle cx="7" cy="6" r="0.9" fill="#1e293b"/>
-              </svg>
             </div>
             <!-- Sky Blue Morpho Butterfly -->
             <div class="butterfly bf-blue" title="Mavi Kelebek 🦋">
-              <svg viewBox="0 0 14 12" width="14" height="12">
-                <path class="bf-w-l" d="M7 6 C4 1 0 1 1 6 C2 9 6 8 7 6 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="0.5"/>
-                <path class="bf-w-r" d="M7 6 C10 1 14 1 13 6 C12 9 8 8 7 6 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="0.5"/>
-                <circle cx="7" cy="6" r="0.9" fill="#1e293b"/>
-              </svg>
             </div>
           </div>
 
-          <div class="bank-flora-cluster" aria-hidden="true">
-            <div class="flora-flower f1" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-            <div class="flora-flower f2" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-            <div class="flora-flower f3" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-            <div class="flora-flower f4" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-            <div class="flora-flower f5" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-            <span class="flora-pebble p1"></span>
-            <span class="flora-pebble p2"></span>
-            <span class="flora-pebble p3"></span>
-            <span class="flora-grass g1"></span>
-            <span class="flora-grass g2"></span>
-            <span class="flora-grass g3"></span>
-          </div>
 
           <div class="water-pond">
-            <div class="pond-reflection"></div>
             <!-- Dynamic Sunlight Water Caustics Shimmer (Güneş Işıltısı ve Su Dalgaları) -->
-            <div class="pond-caustics-layer" aria-hidden="true">
-              <span class="caustic c1"></span>
-              <span class="caustic c2"></span>
-              <span class="caustic c3"></span>
-              <span class="caustic c4"></span>
-              <span class="caustic c5"></span>
-            </div>
             <!-- Night Lamp & Train Water Reflection Shimmer (Suya Lamba & Tren Yansıması) -->
-            <div class="pond-reflections-container" aria-hidden="true">
-              
-              <div class="pond-train-reflection-follower">
-                <svg viewBox="0 0 716 16" width="716" height="16" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                  <g class="pond-train-glow-group">
-                    <!-- Coach 1 Windows -->
-                    <rect x="10" y="2" width="108" height="6" rx="3" fill="#fef08a" opacity="0.8"/>
-                    <rect x="20" y="8" width="88" height="3" rx="1.5" fill="#fbbf24" opacity="0.6"/>
-                    <!-- Coach 2 Windows -->
-                    <rect x="148" y="2" width="108" height="6" rx="3" fill="#fef08a" opacity="0.8"/>
-                    <rect x="158" y="8" width="88" height="3" rx="1.5" fill="#fbbf24" opacity="0.6"/>
-                    <!-- Coach 3 Windows -->
-                    <rect x="286" y="2" width="108" height="6" rx="3" fill="#fef08a" opacity="0.8"/>
-                    <rect x="296" y="8" width="88" height="3" rx="1.5" fill="#fbbf24" opacity="0.6"/>
-                    <!-- Coach 4 Windows -->
-                    <rect x="424" y="2" width="108" height="6" rx="3" fill="#fef08a" opacity="0.8"/>
-                    <rect x="434" y="8" width="88" height="3" rx="1.5" fill="#fbbf24" opacity="0.6"/>
-                    <!-- Coach 5 Windows -->
-                    <rect x="562" y="2" width="108" height="6" rx="3" fill="#fef08a" opacity="0.8"/>
-                    <rect x="572" y="8" width="88" height="3" rx="1.5" fill="#fbbf24" opacity="0.6"/>
-                    <!-- Locomotive Headlight Reflection Beam -->
-                    <ellipse cx="700" cy="4" rx="14" ry="3.5" fill="#fffbeb" opacity="0.85"/>
-                    <ellipse cx="710" cy="6" rx="18" ry="4" fill="#fef08a" opacity="0.9"/>
-                    <ellipse cx="716" cy="7" rx="24" ry="5" fill="#fbbf24" opacity="0.65"/>
-                  </g>
-                </svg>
-              </div>
-            </div>
             <!-- Underwater Life: Swimming Koi Fish & Fountain Air Bubbles (Koi Balıkları & Su Kabarcıkları) -->
             <div class="pond-underwater" aria-hidden="true">
               <!-- Koi 1: Kohaku (White & Crimson-Orange with actively swishing tail) -->
               <div class="koi-swimmer koi-1" title="Yüzen Koi Balığı 🐟">
-                <svg class="koi-svg" viewBox="0 0 28 14" width="24" height="12">
-                  <!-- Pectoral Fins (Fluttering) -->
-                  <path class="koi-fin-t" d="M16 4 C14 1, 11 0.5, 10 2 C11 3.5, 13 4.2, 16 4 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="0.5"/>
-                  <path class="koi-fin-b" d="M16 10 C14 13, 11 13.5, 10 12 C11 10.5, 13 9.8, 16 10 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="0.5"/>
-                  <!-- Tail Fin (Actively Wiggling / Propelling) -->
-                  <g class="koi-tail">
-                    <path d="M7 7 C5 3.5, 1 3, 0 5 C1 6.8, 1 7.2, 0 9 C1 11, 5 10.5, 7 7 Z" fill="#f97316" stroke="#c2410c" stroke-width="0.6"/>
-                    <path d="M6 7 C4 4.5, 2 4.2, 1 5.5 C1.8 6.8, 1.8 7.2, 1 8.5 C2 9.8, 4 9.5, 6 7 Z" fill="#ffedd5" opacity="0.85"/>
-                  </g>
-                  <!-- Main Body & Head -->
-                  <g class="koi-body-group">
-                    <path class="koi-torso" d="M7 7 C10 3.5, 18 3, 23 5.5 C25.5 6.5, 25.5 7.5, 23 8.5 C18 11, 10 10.5, 7 7 Z" fill="#ffffff" stroke="#c2410c" stroke-width="0.7"/>
-                    <!-- Vibrant Kohaku Orange-Red Patterns -->
-                    <path d="M11 4.5 C14 3.5, 18 4, 21 6.2 C18 7.5, 13 7, 11 4.5 Z" fill="#ea580c"/>
-                    <path d="M8 7 C10 5.8, 12 6.2, 13 7.8 C11 8.8, 9 8.2, 8 7 Z" fill="#f97316"/>
-                    <circle cx="16" cy="5.2" r="1.6" fill="#dc2626"/>
-                    <!-- Realistic Eyes -->
-                    <circle cx="22.5" cy="5.2" r="0.9" fill="#0f172a"/>
-                    <circle cx="22.8" cy="5" r="0.35" fill="#ffffff"/>
-                    <circle cx="22.5" cy="8.8" r="0.9" fill="#0f172a"/>
-                    <circle cx="22.8" cy="8.6" r="0.35" fill="#ffffff"/>
-                  </g>
-                </svg>
               </div>
 
               <!-- Koi 2: Yamabuki Ogon (Golden Amber Metallic Koi) -->
               <div class="koi-swimmer koi-2" title="Altın Koi Balığı 🐟">
-                <svg class="koi-svg" viewBox="0 0 24 12" width="20" height="10">
-                  <path class="koi-fin-t" d="M14 3.5 C12 0.8, 9 0.5, 8.5 2 C9.5 3.2, 11 3.8, 14 3.5 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="0.5"/>
-                  <path class="koi-fin-b" d="M14 8.5 C12 11.2, 9 11.5, 8.5 10 C9.5 8.8, 11 8.2, 14 8.5 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="0.5"/>
-                  <g class="koi-tail">
-                    <path d="M6 6 C4 3, 1 2.5, 0 4.5 C1 5.8, 1 6.2, 0 7.5 C1 9.5, 4 9, 6 6 Z" fill="#f59e0b" stroke="#b45309" stroke-width="0.6"/>
-                    <path d="M5 6 C3.5 4, 1.8 3.8, 1 5 C1.6 5.8, 1.6 6.2, 1 7 C1.8 8.2, 3.5 8, 5 6 Z" fill="#fef9c3" opacity="0.85"/>
-                  </g>
-                  <g class="koi-body-group">
-                    <path class="koi-torso" d="M6 6 C8.5 3, 15 2.5, 19.5 4.8 C21.5 5.5, 21.5 6.5, 19.5 7.2 C15 9.5, 8.5 9, 6 6 Z" fill="#facc15" stroke="#b45309" stroke-width="0.6"/>
-                    <path d="M9 4.2 C12 3.2, 16 3.8, 18 5.5 C15 6.5, 11 6, 9 4.2 Z" fill="#f97316"/>
-                    <circle cx="13" cy="5" r="1.4" fill="#d97706"/>
-                    <circle cx="19.2" cy="4.5" r="0.8" fill="#0f172a"/>
-                    <circle cx="19.4" cy="4.3" r="0.3" fill="#ffffff"/>
-                    <circle cx="19.2" cy="7.5" r="0.8" fill="#0f172a"/>
-                    <circle cx="19.4" cy="7.3" r="0.3" fill="#ffffff"/>
-                  </g>
-                </svg>
               </div>
 
               <!-- Koi 3: Tancho Kohaku (Pearl White with Crimson Crown) -->
               <div class="koi-swimmer koi-3" title="Tancho Koi Balığı 🐟">
-                <svg class="koi-svg" viewBox="0 0 20 10" width="17" height="9">
-                  <path class="koi-fin-t" d="M12 3 C10 0.8, 8 0.5, 7.5 1.8 C8.2 2.8, 10 3.2, 12 3 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.4"/>
-                  <path class="koi-fin-b" d="M12 7 C10 9.2, 8 9.5, 7.5 8.2 C8.2 7.2, 10 6.8, 12 7 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="0.4"/>
-                  <g class="koi-tail">
-                    <path d="M5 5 C3 2.5, 0.8 2, 0 3.8 C0.8 4.8, 0.8 5.2, 0 6.2 C0.8 8, 3 7.5, 5 5 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="0.5"/>
-                    <path d="M2.5 4.5 Q1 5 2.5 5.5" stroke="#0f172a" stroke-width="0.8" fill="none"/>
-                  </g>
-                  <g class="koi-body-group">
-                    <path class="koi-torso" d="M5 5 C7 2.5, 13 2, 16.5 4 C18 4.6, 18 5.4, 16.5 6 C13 8, 7 7.5, 5 5 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.6"/>
-                    <circle cx="14" cy="5" r="1.6" fill="#dc2626"/>
-                    <path d="M8 4.5 Q10 4 10 5.5 Q9 6 8 4.5" fill="#1e293b"/>
-                    <circle cx="16.2" cy="3.8" r="0.7" fill="#0f172a"/>
-                    <circle cx="16.2" cy="6.2" r="0.7" fill="#0f172a"/>
-                  </g>
-                </svg>
               </div>
 
               <!-- Air Bubbles from Fountain & Swimming Fish -->
@@ -1088,49 +501,6 @@
               <div class="pond-bubble b-4"></div>
             </div>
             <!-- Floating Water Lilies & Lotus Blossoms (Nilüferler ve Çiçekleri) -->
-            <div class="pond-water-lilies" aria-hidden="true">
-              <div class="water-lily-cluster wl-1" title="Nilüfer">
-                <svg viewBox="0 0 24 16" width="24" height="16">
-                  <path d="M12 14 C6 14 1 11 1 7 C1 3 6 1 12 1 C18 1 23 3 23 7 C23 11 18 14 12 14 Z" fill="#065f46" stroke="#064e3b" stroke-width="0.9"/>
-                  <ellipse cx="12" cy="7" rx="9" ry="4.5" fill="#047857" opacity="0.85"/>
-                  <g class="lotus-bloom" transform="translate(13, 2)">
-                    <ellipse cx="0" cy="3" rx="2" ry="3.5" fill="#f472b6" stroke="#db2777" stroke-width="0.6"/>
-                    <ellipse cx="-2.5" cy="3.5" rx="1.6" ry="3" fill="#fbcfe8"/>
-                    <ellipse cx="2.5" cy="3.5" rx="1.6" ry="3" fill="#fbcfe8"/>
-                    <circle cx="0" cy="2.5" r="1" fill="#fef08a"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="water-lily-cluster wl-2" title="Nilüfer">
-                <svg viewBox="0 0 20 14" width="20" height="14">
-                  <path d="M10 12 C5 12 1 9.5 1 6 C1 2.5 5 1 10 1 C15 1 19 2.5 19 6 C19 9.5 15 12 10 12 Z" fill="#065f46" stroke="#064e3b" stroke-width="0.8"/>
-                  <ellipse cx="10" cy="6" rx="7.5" ry="3.8" fill="#047857" opacity="0.9"/>
-                  <g class="lotus-bloom" transform="translate(8, 2)">
-                    <ellipse cx="0" cy="2.8" rx="1.8" ry="3" fill="#f43f5e" stroke="#be123c" stroke-width="0.5"/>
-                    <ellipse cx="-2" cy="3.2" rx="1.4" ry="2.5" fill="#fecdd3"/>
-                    <ellipse cx="2" cy="3.2" rx="1.4" ry="2.5" fill="#fecdd3"/>
-                    <circle cx="0" cy="2.2" r="0.8" fill="#fde047"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="water-lily-cluster wl-3" title="Nilüfer Yaprağında Kurbağa 🐸">
-                <svg viewBox="0 0 18 14" width="18" height="14">
-                  <!-- Pad -->
-                  <ellipse cx="9" cy="8" rx="8" ry="5" fill="#065f46" stroke="#064e3b" stroke-width="0.7"/>
-                  <ellipse cx="9" cy="8" rx="6" ry="3.5" fill="#047857" opacity="0.85"/>
-                  <!-- Cute Sitting Pixel Frog (Sevimli Yeşil Kurbağa) -->
-                  <g class="lily-frog" transform="translate(6, 2)">
-                    <ellipse cx="3" cy="4" rx="2.8" ry="2.2" fill="#22c55e" stroke="#15803d" stroke-width="0.5"/>
-                    <circle cx="1.8" cy="2" r="1.2" fill="#16a34a"/>
-                    <circle cx="4.2" cy="2" r="1.2" fill="#16a34a"/>
-                    <circle cx="1.8" cy="1.8" r="0.5" fill="#0f172a"/>
-                    <circle cx="4.2" cy="1.8" r="0.5" fill="#0f172a"/>
-                    <ellipse cx="0.8" cy="5" rx="1.2" ry="0.6" fill="#15803d"/>
-                    <ellipse cx="5.2" cy="5" rx="1.2" ry="0.6" fill="#15803d"/>
-                  </g>
-                </svg>
-              </div>
-            </div>
             <div class="water-ripples">
               <span class="ripple r1"></span>
               <span class="ripple r2"></span>
@@ -1138,274 +508,53 @@
             </div>
 
             <!-- Central Pixel Water Fountain on Grassy Islet (Yeşil Adacıklı Büyük Su Fıskiyesi) -->
-            <div class="pond-fountain" title="Su Fıskiyesi ⛲" data-i18n-attr="title:fountainTooltip">
-              <svg viewBox="0 0 96 68" width="96" height="68" xmlns="http://www.w3.org/2000/svg">
-                <!-- Outer Ripple Ring around the Islet in the Lake Water -->
-                <ellipse class="fountain-base-ring" cx="48" cy="62" rx="42" ry="4.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.3"/>
-                <ellipse class="fountain-base-foam" cx="48" cy="62" rx="35" ry="3.5" fill="rgba(224,242,254,0.45)"/>
 
-                <!-- ==================== FOUNTAIN STONE PLINTH ISLAND (DOĞAL TAŞ KAİDE) ==================== -->
-                <!-- Foundation at Water Level -->
-                <path d="M14 60 Q48 65 82 60 L80 63 Q48 68 16 63 Z" fill="#0f172a" stroke="#020617" stroke-width="1"/>
-                <path d="M18 56 Q48 61 78 56 L82 60 Q48 65 14 60 Z" fill="#1e293b"/>
-
-                <!-- Tiered Carved Stone Base -->
-                <path d="M16 57 C16 48 28 44 48 44 C68 44 80 48 80 57 C72 61 24 61 16 57 Z" fill="#334155" stroke="#1e293b" stroke-width="1.2"/>
-                <!-- Upper Stone Shelf Highlights -->
-                <path d="M22 54 C24 48 34 46 48 46 C62 46 72 48 74 54 C66 57 30 57 22 54 Z" fill="#475569"/>
-                <path d="M30 51 C34 48 40 47 48 47 C56 47 62 48 66 51 C58 53 38 53 30 51 Z" fill="#64748b" opacity="0.9"/>
-
-                <!-- Cute Wildflowers on Stone Rim -->
-                <!-- Little White Daisy Left -->
-                <circle cx="28" cy="51" r="1.5" fill="#ffffff"/>
-                <circle cx="28" cy="51" r="0.7" fill="#facc15"/>
-                <!-- Little Yellow Buttercup Right -->
-                <circle cx="68" cy="51" r="1.5" fill="#facc15"/>
-                <circle cx="68" cy="51" r="0.6" fill="#ea580c"/>
-
-                <!-- ==================== GRAND STONE FOUNTAIN ON ISLET ==================== -->
-                <!-- Lower Stone Pedestal on Island -->
-                <path d="M38 46 L58 46 L57 52 L39 52 Z" fill="#334155" stroke="#1e293b" stroke-width="1.2"/>
-                <!-- Column Stem -->
-                <path d="M43 36 L53 36 L54 46 L42 46 Z" fill="#475569" stroke="#1e293b" stroke-width="1.2"/>
-                <rect x="44" y="37" width="2" height="7" fill="#64748b"/>
-                <!-- Middle Basin Rim -->
-                <path d="M32 30 L64 30 L60 37 L36 37 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.3"/>
-                <path d="M34 31 L62 31" stroke="#94a3b8" stroke-width="1.3"/>
-                <!-- Water Pooled inside Basin -->
-                <ellipse cx="48" cy="31" rx="13" ry="2" fill="#38bdf8"/>
-                <ellipse cx="48" cy="31" rx="9" ry="1.2" fill="#bae6fd"/>
-
-                <!-- Central Spout Nozzle -->
-                <rect x="46.5" y="27" width="3" height="4" fill="#1e293b"/>
-
-                <!-- ==================== WATER FLOWING BEYOND ISLET INTO LAKE ==================== -->
-                <!-- LEFT CASCADE: OVERFLOWS ACROSS THE ISLET AND SPLASHES INTO THE LAKE -->
-                <path class="fountain-spray-left" d="M46 27 C34 8, 16 10, 8 60" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round"/>
-                <path class="fountain-spray-left-inner" d="M46 26 C36 12, 20 14, 10 59" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
-                <path class="fountain-spray-left-outer" d="M45 28 C30 14, 12 18, 6 62" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/>
-
-                <!-- RIGHT CASCADE: OVERFLOWS ACROSS THE ISLET AND SPLASHES INTO THE LAKE -->
-                <path class="fountain-spray-right" d="M50 27 C62 8, 80 10, 88 60" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-linecap="round"/>
-                <path class="fountain-spray-right-inner" d="M50 26 C60 12, 76 14, 86 59" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
-                <path class="fountain-spray-right-outer" d="M51 28 C66 14, 84 18, 90 62" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/>
-
-                <!-- Mini Trickles Over Basin Rim onto Island Grass -->
-                <path class="fountain-trickle-left" d="M35 34 C33 40, 31 46, 30 50" fill="none" stroke="#bae6fd" stroke-width="1.2" opacity="0.75"/>
-                <path class="fountain-trickle-right" d="M61 34 C63 40, 65 46, 66 50" fill="none" stroke="#bae6fd" stroke-width="1.2" opacity="0.75"/>
-
-                <!-- ==================== CENTRAL PLUME SKYWARD ==================== -->
-                <path class="fountain-spout-glow" d="M44 27 C44 14, 46 6, 48 3 C50 6, 52 14, 52 27 Z" fill="rgba(56,189,248,0.5)"/>
-                <path class="fountain-spout-core" d="M46 27 C46 15, 47 8, 48 5 C49 8, 50 15, 50 27 Z" fill="#e0f2fe"/>
-                <line class="fountain-spout-center" x1="48" y1="27" x2="48" y2="4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-
-                <!-- Aerial Dancing Droplets -->
-                <circle class="fountain-drop d-top" cx="48" cy="2.5" r="2.2" fill="#ffffff"/>
-                <circle class="fountain-drop d-left-1" cx="36" cy="11" r="1.6" fill="#e0f2fe"/>
-                <circle class="fountain-drop d-left-2" cx="24" cy="18" r="1.4" fill="#bae6fd"/>
-                <circle class="fountain-drop d-left-3" cx="14" cy="34" r="1.3" fill="#ffffff"/>
-                <circle class="fountain-drop d-right-1" cx="60" cy="11" r="1.6" fill="#e0f2fe"/>
-                <circle class="fountain-drop d-right-2" cx="72" cy="18" r="1.4" fill="#bae6fd"/>
-                <circle class="fountain-drop d-right-3" cx="82" cy="34" r="1.3" fill="#ffffff"/>
-
-                <!-- ==================== WATER ENTRY IMPACT SPLASHES (GÖLE DÖKÜLME NOKTALARI) ==================== -->
-                <!-- Left Lake Water Impact Splashes -->
-                <ellipse class="fountain-water-splash-ring left" cx="8" cy="61" rx="6.5" ry="2" fill="none" stroke="#ffffff" stroke-width="1.2"/>
-                <ellipse class="fountain-water-splash-foam left" cx="8" cy="60" rx="4.5" ry="1.4" fill="#e0f2fe"/>
-                <circle class="fountain-water-splash-droplet sl1" cx="6" cy="56" r="1.2" fill="#ffffff"/>
-                <circle class="fountain-water-splash-droplet sl2" cx="11" cy="55" r="1" fill="#bae6fd"/>
-
-                <!-- Right Lake Water Impact Splashes -->
-                <ellipse class="fountain-water-splash-ring right" cx="88" cy="61" rx="6.5" ry="2" fill="none" stroke="#ffffff" stroke-width="1.2"/>
-                <ellipse class="fountain-water-splash-foam right" cx="88" cy="60" rx="4.5" ry="1.4" fill="#e0f2fe"/>
-                <circle class="fountain-water-splash-droplet sr1" cx="90" cy="56" r="1.2" fill="#ffffff"/>
-                <circle class="fountain-water-splash-droplet sr2" cx="85" cy="55" r="1" fill="#bae6fd"/>
-              </svg>
-            </div>
-
-            <div class="water-reeds left"><i></i><i></i><i></i></div>
-            <div class="water-reeds right"><i></i><i></i></div>
 
             <!-- Pond Wildlife: Swans (Kuğular) & Ducks (Ördekler) -->
             <div class="pond-swimmer swan-1" title="Kuğu">
-              <svg viewBox="0 0 26 22" width="26" height="22" xmlns="http://www.w3.org/2000/svg">
-                <ellipse class="swim-wake" cx="13" cy="20" rx="10" ry="2" fill="rgba(255,255,255,0.4)"/>
-                <path d="M4 14 Q2 12 5 11 Q10 11 15 13 Q20 14 22 17 Q20 20 12 20 Q5 20 4 14 Z" fill="#ffffff" stroke="#cdd5df" stroke-width="0.8"/>
-                <path d="M7 14 Q11 12 16 15 Q12 17 7 16 Z" fill="#e2e8f0"/>
-                <path d="M17 14 C18 10 17 6 20 4 C21 3 23 4 23 5 C23 7 20 8 19 12 Z" fill="#ffffff" stroke="#cdd5df" stroke-width="0.8"/>
-                <circle cx="21" cy="5" r="2.5" fill="#ffffff"/>
-                <circle cx="21.5" cy="4.5" r="0.8" fill="#0f172a"/>
-                <path d="M22 4.5 L24 5.5 L22 6 Z" fill="#0f172a"/>
-                <polygon points="23.5,4.8 26,5.8 23.5,6.5" fill="#ea580c"/>
-                <circle cx="22.5" cy="4.5" r="0.6" fill="#0f172a"/>
-              </svg>
             </div>
 
             <div class="pond-swimmer swan-2" title="Kuğu">
-              <svg viewBox="0 0 22 19" width="22" height="19" xmlns="http://www.w3.org/2000/svg">
-                <ellipse class="swim-wake" cx="11" cy="17.5" rx="8" ry="1.8" fill="rgba(255,255,255,0.35)"/>
-                <path d="M3.5 12 Q2 10.5 4.5 9.5 Q9 9.5 13 11.5 Q17 12.5 19 15 Q17 17.5 10 17.5 Q4.5 17.5 3.5 12 Z" fill="#ffffff" stroke="#cdd5df" stroke-width="0.7"/>
-                <path d="M6 12 Q9.5 10.5 14 13 Q10.5 14.8 6 13.8 Z" fill="#e2e8f0"/>
-                <path d="M15 12 C16 8.5 15 5 17.5 3.5 C18.5 2.5 20 3.5 20 4.5 C20 6 17.5 7 16.5 10.5 Z" fill="#ffffff" stroke="#cdd5df" stroke-width="0.7"/>
-                <circle cx="18" cy="4.5" r="2.2" fill="#ffffff"/>
-                <circle cx="18.5" cy="4.5" r="0.7" fill="#0f172a"/>
-                <polygon points="20,4.2 22,5.2 20,5.8" fill="#ea580c"/>
-              </svg>
             </div>
 
             <!-- Canada Goose (Yaban Kazı) -->
             <div class="pond-swimmer goose-1" title="Yaban Kazı 🪿">
-              <svg viewBox="0 0 28 24" width="28" height="24" xmlns="http://www.w3.org/2000/svg">
-                <ellipse class="swim-wake" cx="14" cy="21" rx="10" ry="2" fill="rgba(255,255,255,0.4)"/>
-                <path d="M4 15 Q2 13 6 12 Q12 12 18 14 Q22 15 24 18 Q22 21 14 21 Q6 21 4 15 Z" fill="#78716c" stroke="#44403c" stroke-width="0.8"/>
-                <path d="M8 15 Q13 13 18 16 Q14 18 8 17 Z" fill="#a8a29e"/>
-                <!-- Long Black Neck & White Cheek Patch -->
-                <path d="M18 15 C19 10 18 5 21 3 C22.5 2 24.5 3 24 5 C23.5 7 20 8 19 13 Z" fill="#1c1917"/>
-                <circle cx="22" cy="4" r="2.2" fill="#1c1917"/>
-                <polygon points="20.5,3.8 22.5,3 22,5" fill="#ffffff"/> <!-- White Cheek Patch -->
-                <circle cx="22.8" cy="3.8" r="0.6" fill="#ffffff"/>
-                <polygon points="23.8,4.2 27,5 23.8,5.8" fill="#0f172a"/> <!-- Black Bill -->
-              </svg>
             </div>
 
             <!-- Mama Mallard Duck (Yeşilbaş Anne Ördek) -->
             <div class="pond-swimmer duck-1" title="Yeşilbaş Anne Ördek 🦆">
-              <svg viewBox="0 0 22 18" width="22" height="18" xmlns="http://www.w3.org/2000/svg">
-                <ellipse class="swim-wake" cx="10" cy="16" rx="8" ry="1.5" fill="rgba(255,255,255,0.4)"/>
-                <path d="M3 11 C2 9 4 8 8 9 C12 9 16 11 17 14 C15 16 10 16.5 5 16 C3 15 2 13 3 11 Z" fill="#64748b"/>
-                <path d="M12 11 C14 11 16 12 17 14 C15 15.5 13 15.5 12 14 Z" fill="#854d0e"/>
-                <path d="M6 11 Q10 10 13 13 Q9 14 6 13 Z" fill="#3b82f6"/>
-                <rect x="7" y="11.5" width="4" height="1.5" fill="#ffffff"/>
-                <rect x="14" y="8" width="2.5" height="1.5" fill="#ffffff"/>
-                <circle cx="15.5" cy="6.5" r="3.2" fill="#047857"/>
-                <circle cx="16.5" cy="5.8" r="0.7" fill="#0f172a"/>
-                <polygon points="17.5,6.2 21.5,7 17.5,7.8" fill="#eab308"/>
-              </svg>
             </div>
 
             <!-- 3 Cute Yellow Ducklings Following Mama (Anne Ördeği Takip Eden 3 Minik Yavru) -->
             <div class="pond-swimmer duckling d-1" title="Yavru Ördek 🐥">
-              <svg viewBox="0 0 12 10" width="12" height="10">
-                <ellipse class="swim-wake" cx="5" cy="9" rx="4" ry="1" fill="rgba(255,255,255,0.35)"/>
-                <ellipse cx="5" cy="6.8" rx="3.5" ry="2.2" fill="#facc15"/>
-                <circle cx="8" cy="4.2" r="2" fill="#facc15"/>
-                <circle cx="8.8" cy="3.8" r="0.5" fill="#0f172a"/>
-                <polygon points="9.5,4 11.5,4.6 9.5,5.1" fill="#ea580c"/>
-              </svg>
             </div>
             <div class="pond-swimmer duckling d-2" title="Yavru Ördek 🐥">
-              <svg viewBox="0 0 12 10" width="12" height="10">
-                <ellipse class="swim-wake" cx="5" cy="9" rx="4" ry="1" fill="rgba(255,255,255,0.35)"/>
-                <ellipse cx="5" cy="6.8" rx="3.5" ry="2.2" fill="#facc15"/>
-                <circle cx="8" cy="4.2" r="2" fill="#facc15"/>
-                <circle cx="8.8" cy="3.8" r="0.5" fill="#0f172a"/>
-                <polygon points="9.5,4 11.5,4.6 9.5,5.1" fill="#ea580c"/>
-              </svg>
             </div>
             <div class="pond-swimmer duckling d-3" title="Yavru Ördek 🐥">
-              <svg viewBox="0 0 12 10" width="12" height="10">
-                <ellipse class="swim-wake" cx="5" cy="9" rx="4" ry="1" fill="rgba(255,255,255,0.35)"/>
-                <ellipse cx="5" cy="6.8" rx="3.5" ry="2.2" fill="#facc15"/>
-                <circle cx="8" cy="4.2" r="2" fill="#facc15"/>
-                <circle cx="8.8" cy="3.8" r="0.5" fill="#0f172a"/>
-                <polygon points="9.5,4 11.5,4.6 9.5,5.1" fill="#ea580c"/>
-              </svg>
             </div>
 
             <!-- Dabbling Duck with Bottom Up in the Air (Popo Havada Suya Dalan Ördek) -->
             <div class="pond-swimmer duck-2 dabble-duck" title="Suya Dalan Ördek 🦆">
-              <svg viewBox="0 0 16 14" width="16" height="14" xmlns="http://www.w3.org/2000/svg">
-                <ellipse class="swim-wake" cx="7" cy="12.5" rx="5" ry="1.2" fill="rgba(255,255,255,0.4)"/>
-                <ellipse cx="7" cy="10" rx="5" ry="3" fill="#f59e0b"/>
-                <path d="M2 9 Q5 7 8 10 Q5 11 2 9 Z" fill="#d97706"/>
-                <circle cx="11.5" cy="6.5" r="2.8" fill="#f59e0b"/>
-                <circle cx="12.5" cy="5.8" r="0.6" fill="#1e293b"/>
-                <polygon points="13.5,6.2 16,6.8 13.5,7.4" fill="#ea580c"/>
-              </svg>
             </div>
           </div>
                     <!-- Bushes in the right empty space of the pond (Göletin sağındaki çalılar) -->
           <div class="bushes-cluster right-gap">
-            <span class="pixel-bush bg1"></span>
-            <span class="pixel-bush bg2"></span>
-            <span class="pixel-bush bg3"></span>
-            <span class="pixel-bush bg4"></span>
-            <span class="pixel-bush bg5"></span>
           </div>
           <div class="bushes-cluster right">
-            <span class="pixel-bush b1"></span>
-            <span class="pixel-bush b2"></span>
-            <span class="pixel-bush b3"></span>
-            <span class="pixel-bush b4"></span>
           </div>
           <!-- Right Meadow Flora (Göletin sağ tarafındaki boşluğu canlandıran kır çiçekleri ve çalılar) -->
-          <div class="roadside-flora right-meadow" aria-hidden="true">
-            <div class="flora-flower rm-f1" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-            <div class="flora-flower rm-f2" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-            <div class="flora-flower rm-f3" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-            <div class="flora-flower rm-f4" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-            <div class="flora-flower rm-f5" title="Kır Çiçeği 🌼"><i class="fl-petal"></i></div>
-            <span class="pixel-bush rm-b1"></span>
-            <span class="pixel-bush rm-b2"></span>
-            <span class="flora-pebble rm-p1"></span>
-            <span class="flora-pebble rm-p2"></span>
-            <span class="flora-grass rm-g1"></span>
-            <span class="flora-grass rm-g2"></span>
-          </div>
 
           <!-- Right Meadow Street Lamp (Sağ Boşluğu Aydınlatan Nostaljik Sokak Feneri) -->
           <div class="meadow-street-lamp right-meadow-lamp" title="Sağ Park Feneri 💡" aria-hidden="true">
             <div class="lamp-ground-glow"></div>
-            <svg viewBox="0 0 28 66" xmlns="http://www.w3.org/2000/svg">
-              <path d="M4 64 L24 64 L21 58 L7 58 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
-              <rect x="11.5" y="53" width="5" height="5" fill="#334155"/>
-              <rect x="10" y="51" width="8" height="2" fill="#1e293b"/>
-              <line x1="14" y1="51" x2="14" y2="18" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
-              <line x1="13.2" y1="49" x2="13.2" y2="20" stroke="#475569" stroke-width="1.2"/>
-              <path d="M8 24 C10 20 14 20 14 24 C14 20 18 20 20 24" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M9 18 L19 18 L17 15 L11 15 Z" fill="#1e293b"/>
-              <polygon points="10,15 18,15 16,7 12,7" fill="#fef08a" class="park-lantern-glass"/>
-              <ellipse cx="14" cy="11" rx="2.5" ry="3" fill="#fbbf24" class="park-lantern-glow"/>
-              <circle cx="14" cy="11" r="1.2" fill="#ffffff"/>
-              <polygon points="10,15 18,15 16,7 12,7" fill="none" stroke="#0f172a" stroke-width="1.2"/>
-              <line x1="14" y1="15" x2="14" y2="7" stroke="#0f172a" stroke-width="0.8"/>
-              <path d="M11 7 L17 7 L14 2 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.2"/>
-              <circle cx="14" cy="1.5" r="1.2" fill="#0f172a"/>
-            </svg>
           </div>
 
           <!-- Right Park Trash Bin (Sağ Park Çöp Kutusu) -->
           <div class="park-trash-bin right-bin" title="Park Çöp Kutusu 🗑️" aria-hidden="true">
-            <svg viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="12" cy="26" rx="9" ry="2" fill="rgba(0,0,0,0.3)"/>
-              <path d="M5 25 L7 20 M19 25 L17 20 M7 24 L17 24" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
-              <rect x="5.5" y="9" width="13" height="11" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="0.8"/>
-              <line x1="8.5" y1="9" x2="8.5" y2="20" stroke="#78350f" stroke-width="0.9"/>
-              <line x1="12" y1="9" x2="12" y2="20" stroke="#92400e" stroke-width="0.9"/>
-              <line x1="15.5" y1="9" x2="15.5" y2="20" stroke="#78350f" stroke-width="0.9"/>
-              <path d="M5.5 14 Q12 15.5 18.5 14" fill="none" stroke="#1e293b" stroke-width="1.2"/>
-              <rect x="6.5" y="6" width="11" height="3" fill="#1e293b"/>
-              <path d="M5 6 C5 3 8 2 12 2 C16 2 19 3 19 6 Z" fill="#334155" stroke="#1e293b" stroke-width="1"/>
-              <circle cx="12" cy="1.5" r="1.2" fill="#1e293b"/>
-              <path d="M11 14 C11 12 13 12 13 14 Z" fill="#22c55e"/>
-            </svg>
           </div>
 
           <!-- Pier Right Trash Bin (Köprünün Sağ Ayağının Sağındaki Çöp Kutusu) -->
           <div class="park-trash-bin pier-right-bin" title="Köprü Sağ Ayak Çöp Kutusu 🗑️" aria-hidden="true">
-            <svg viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="12" cy="26" rx="9" ry="2" fill="rgba(0,0,0,0.3)"/>
-              <path d="M5 25 L7 20 M19 25 L17 20 M7 24 L17 24" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
-              <rect x="5.5" y="9" width="13" height="11" rx="1.5" fill="#b45309" stroke="#78350f" stroke-width="0.8"/>
-              <line x1="8.5" y1="9" x2="8.5" y2="20" stroke="#78350f" stroke-width="0.9"/>
-              <line x1="12" y1="9" x2="12" y2="20" stroke="#92400e" stroke-width="0.9"/>
-              <line x1="15.5" y1="9" x2="15.5" y2="20" stroke="#78350f" stroke-width="0.9"/>
-              <path d="M5.5 14 Q12 15.5 18.5 14" fill="none" stroke="#1e293b" stroke-width="1.2"/>
-              <rect x="6.5" y="6" width="11" height="3" fill="#1e293b"/>
-              <path d="M5 6 C5 3 8 2 12 2 C16 2 19 3 19 6 Z" fill="#334155" stroke="#1e293b" stroke-width="1"/>
-              <circle cx="12" cy="1.5" r="1.2" fill="#1e293b"/>
-              <path d="M11 14 C11 12 13 12 13 14 Z" fill="#22c55e"/>
-            </svg>
           </div>
           <div class="grass-bank right"></div>
         </div>
@@ -1422,14 +571,6 @@
 
         <div class="bridge">
           <!-- Rear Railway Barrier (Binalara bakan arka taraftaki alçak demiryolu bariyeri) -->
-          <div class="railway-barrier-rear" aria-hidden="true"></div>
-          <div class="railway-ties"></div>
-          <div class="railway-tracks">
-            <span class="rail top-rail"></span>
-            <span class="rail bottom-rail"></span>
-          </div>
-          <span class="bridge-deck"></span>
-          <i></i><i></i><i></i><i></i>
         </div>
         <!-- Railway Overhead Catenary Electric Line (Tren Yolu Havai Elektrik Hattı & Çelik Direkleri) -->
         <div class="railway-catenary" aria-hidden="true">
@@ -1467,953 +608,29 @@
           </svg>
           
           <!-- Steel Lattice Catenary Masts with Bracket Arms & Insulators (Kullanıcının beğendiği 5 adet sağlam çelik direk) -->
-          <div class="catenary-mast mast-1"><div class="mast-bracket"></div><div class="mast-insulator"></div></div>
-          <div class="catenary-mast mast-2"><div class="mast-bracket"></div><div class="mast-insulator"></div></div>
-          <div class="catenary-mast mast-3"><div class="mast-bracket"></div><div class="mast-insulator"></div></div>
-          <div class="catenary-mast mast-4"><div class="mast-bracket"></div><div class="mast-insulator"></div></div>
-          <div class="catenary-mast mast-5"><div class="mast-bracket"></div><div class="mast-insulator"></div></div>
+          <div class="catenary-mast mast-1"></div>
+          <div class="catenary-mast mast-2"></div>
+          <div class="catenary-mast mast-3"></div>
+          <div class="catenary-mast mast-4"></div>
+          <div class="catenary-mast mast-5"></div>
         </div>
-        <div class="rail-train"><svg viewBox="0 0 800 60" width="800" height="60" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-  <defs>
-    <!-- 1. Headlight Conical Beam Gradient -->
-    <linearGradient id="tHeadlightBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="15%" stop-color="#fef08a" stop-opacity="0.75"/>
-      <stop offset="60%" stop-color="#fde047" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
-    </linearGradient>
-    <!-- Headlight Track Surface Illumination Pool -->
-    <radialGradient id="tTrackGlowGrad" cx="30%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.65"/>
-      <stop offset="60%" stop-color="#facc15" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
-    </radialGradient>
-    <!-- 2. Tail Light Red Aura Gradient -->
-    <linearGradient id="tTailBeamGrad" x1="100%" y1="0%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
-    </linearGradient>
-
-    <!-- 3. Metallic Body Facet & 3D Shading (Gövde Derinlik Gradyanı) -->
-    <linearGradient id="tBodyFacet" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="12%" stop-color="#e2e8f0"/>
-      <stop offset="65%" stop-color="#cbd5e1"/>
-      <stop offset="100%" stop-color="#94a3b8"/>
-    </linearGradient>
-    <!-- Livery Stripe 3D Gradient -->
-    <linearGradient id="tStripeGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f87171"/>
-      <stop offset="45%" stop-color="#e25d4e"/>
-      <stop offset="100%" stop-color="#991b1b"/>
-    </linearGradient>
-    <!-- Locomotive Nose Gradient -->
-    <linearGradient id="tLocoNose" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="50%" stop-color="#cbd5e1"/>
-      <stop offset="100%" stop-color="#64748b"/>
-    </linearGradient>
-  </defs>
-
-  <!-- 1. Headlight Forward Beam (Işık Demeti) -->
-  <g class="t-headlight-group">
-    <polygon class="t-headlight-beam" points="714,37 798,14 798,58 714,42" fill="url(#tHeadlightBeamGrad)"/>
-    <ellipse class="t-headlight-pool" cx="758" cy="53" rx="38" ry="4.5" fill="url(#tTrackGlowGrad)"/>
-  </g>
-
-  <g class="t-cars">
-    <!-- ==================== COACH 1 (REAR / KUYRUK VAGONU) ==================== -->
-    <g class="t-coach-1">
-      <!-- Tail Light Aura & Red Dual LEDs -->
-      <g class="t-tail-group">
-        <polygon class="t-tail-aura" points="2,32 -18,26 -18,44 2,39" fill="url(#tTailBeamGrad)"/>
-        <circle cx="2" cy="33" r="2.5" class="t-tail-light" fill="#ef4444"/>
-        <circle cx="2" cy="39" r="2.5" class="t-tail-light" fill="#ef4444"/>
-        <circle cx="2" cy="33" r="1.2" fill="#fca5a5"/>
-        <circle cx="2" cy="39" r="1.2" fill="#fca5a5"/>
-      </g>
-
-      <!-- Rooftop HVAC units -->
-      
-    <g class="t-hvac">
-      <rect x="44" y="2" width="26" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="46" y="3" width="22" height="2" fill="#64748b"/>
-      <line x1="48" y1="4" x2="66" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-      
-    <g class="t-hvac">
-      <rect x="86" y="2" width="26" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="88" y="3" width="22" height="2" fill="#64748b"/>
-      <line x1="90" y1="4" x2="108" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-
-      <!-- Car Body with 3D Shading -->
-      <rect x="2" y="6" width="130" height="40" rx="3.5" fill="url(#tBodyFacet)" stroke="#1b2333" stroke-width="2.5"/>
-      <!-- Roof Top Bevel Highlight (Çatı Pahı Işıltısı) -->
-      <line x1="3" y1="6.8" x2="131" y2="6.8" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>
-      <line x1="3" y1="8" x2="131" y2="8" stroke="#f1f5f9" stroke-width="0.8" opacity="0.6"/>
-
-      <!-- 3D Livery Stripe -->
-      <rect x="2" y="30" width="130" height="8" fill="url(#tStripeGrad)"/>
-      <line x1="2" y1="30" x2="132" y2="30" stroke="#fca5a5" stroke-width="0.8"/>
-      <line x1="2" y1="38" x2="132" y2="38" stroke="#7f1d1d" stroke-width="0.8"/>
-
-      <!-- Corrugation Ribs -->
-      
-    <!-- Stainless Steel Corrugation Ribs (Pres Oluk Çizgileri) -->
-    <g class="t-fluting" opacity="0.65">
-      <line x1="4" y1="27" x2="130" y2="27" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="4" y1="28" x2="130" y2="28" stroke="#64748b" stroke-width="0.7"/>
-      <line x1="4" y1="39.5" x2="130" y2="39.5" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="4" y1="40.5" x2="130" y2="40.5" stroke="#64748b" stroke-width="0.7"/>
-      <line x1="4" y1="42" x2="130" y2="42" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="4" y1="43" x2="130" y2="43" stroke="#64748b" stroke-width="0.7"/>
-    </g>
-  
-
-      <!-- Sliding Passenger Doors with Rubber Gaskets -->
-      <g class="t-doors" stroke="#1b2333" stroke-width="1.4">
-        <line x1="25" y1="6" x2="25" y2="46"/>
-        <rect x="26.5" y="15" width="4" height="10" rx="0.5" class="t-win t-door-win" fill="#8fd3e8"/>
-        <line x1="32" y1="6" x2="32" y2="46"/>
-        <line x1="115" y1="6" x2="115" y2="46"/>
-        <rect x="116.5" y="15" width="4" height="10" rx="0.5" class="t-win t-door-win" fill="#8fd3e8"/>
-        <line x1="122" y1="6" x2="122" y2="46"/>
-      </g>
-      <!-- Door Glass Sheen -->
-      
-    <polygon points="28.5,16 33.5,16 28.5,24 27.5,24" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="35.5,16 39.5,16 32.5,24 30.5,24" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="118.5,16 123.5,16 118.5,24 117.5,24" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="125.5,16 129.5,16 122.5,24 120.5,24" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-
-      <!-- Passenger Windows with Gaskets -->
-      <g class="t-win" stroke="#0f172a" stroke-width="2">
-        <rect x="38" y="12" width="20" height="14" rx="1"/>
-        <rect x="64" y="12" width="20" height="14" rx="1"/>
-        <rect x="90" y="12" width="20" height="14" rx="1"/>
-      </g>
-      <!-- Glass Glare Highlights -->
-      
-    <polygon points="40,13 45,13 40,25 39,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="47,13 51,13 44,25 42,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="66,13 71,13 66,25 65,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="73,13 77,13 70,25 68,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="92,13 97,13 92,25 91,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="99,13 103,13 96,25 94,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-
-      <!-- Pixel Passengers -->
-      <g class="t-passengers">
-        <g class="t-passenger"><circle cx="48" cy="18" r="2.6"/><path d="M44 26 C44 22 52 22 52 26 Z"/></g>
-        <g class="t-passenger"><circle cx="70" cy="18" r="2.3"/><path d="M67 26 C67 22.5 73 22.5 73 26 Z"/><circle cx="78" cy="18" r="2.3"/><path d="M75 26 C75 22.5 81 22.5 81 26 Z"/></g>
-        <g class="t-passenger"><circle cx="100" cy="18" r="2.6"/><path d="M96 26 C96 22 104 22 104 26 Z"/></g>
-      </g>
-
-      <!-- Underbody Skirt & Details -->
-      <rect x="12" y="46" width="110" height="3" fill="#1e293b"/>
-      
-    <g class="t-underbox">
-      <rect x="54" y="46" width="28" height="6" rx="0.8" fill="#1e2633" stroke="#0f172a" stroke-width="0.8"/>
-      <rect x="56" y="47" width="24" height="4" fill="#0f172a" opacity="0.4"/>
-      <line x1="59" y1="48" x2="59" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="64" y1="48" x2="64" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="69" y1="48" x2="69" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="74" y1="48" x2="74" y2="51" stroke="#334155" stroke-width="0.8"/>
-    </g>
-  
-      
-    <!-- Bogie Truck Assembly (24, 46) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="17" y="49" width="36" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="31.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="32.5" y1="49" x2="37.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="32.5" y1="50.5" x2="37.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="24" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="24" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="24" cy="53" r="3" fill="#334155"/>
-      <circle cx="24" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="46" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="46" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="46" cy="53" r="3" fill="#334155"/>
-      <circle cx="46" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-      
-    <!-- Bogie Truck Assembly (90, 112) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="83" y="49" width="36" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="97.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="98.5" y1="49" x2="103.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="98.5" y1="50.5" x2="103.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="90" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="90" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="90" cy="53" r="3" fill="#334155"/>
-      <circle cx="90" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="112" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="112" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="112" cy="53" r="3" fill="#334155"/>
-      <circle cx="112" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-    </g>
-
-    <!-- Accordion Gangway 1-2 -->
-    <g class="t-gangway">
-      <rect x="130" y="8" width="10" height="38" fill="#1e2633" stroke="#0f172a" stroke-width="1.2"/>
-      <line x1="133" y1="8" x2="133" y2="46" stroke="#475569" stroke-width="1"/>
-      <line x1="135" y1="8" x2="135" y2="46" stroke="#0f172a" stroke-width="1"/>
-      <line x1="137" y1="8" x2="137" y2="46" stroke="#475569" stroke-width="1"/>
-    </g>
-
-
-    <!-- ==================== COACH 2 (WITH PANTOGRAPH & SPARK) ==================== -->
-    <g class="t-coach-2">
-      <!-- Pantograph Assembly & Electric Spark -->
-      <g class="t-pantograph-assembly">
-        <rect x="194" y="3" width="30" height="3" rx="1" fill="#2a3446" stroke="#1b2333" stroke-width="1.2"/>
-        <rect x="200" y="1.5" width="18" height="2" rx="1" fill="#e25d4e"/>
-        <path d="M198 3 L205 -5 L221 -5 L214 3" fill="none" stroke="#d9dee8" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M198 3 L205 -5 L221 -5 L214 3" fill="none" stroke="#1b2333" stroke-width="1.2" stroke-linecap="round"/>
-        <circle cx="205" cy="-5" r="1.5" fill="#e25d4e"/>
-        <circle cx="221" cy="-5" r="1.5" fill="#e25d4e"/>
-        <path d="M205 -5 L213 -13 L221 -5" fill="none" stroke="#d9dee8" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M205 -5 L213 -13 L221 -5" fill="none" stroke="#1b2333" stroke-width="1.2" stroke-linecap="round"/>
-        <rect x="202" y="-15" width="24" height="3.5" rx="1.2" fill="#e25d4e" stroke="#1b2333" stroke-width="1.2"/>
-        <rect x="205" y="-14" width="18" height="1.5" fill="#d9dee8"/>
-        <line x1="200" y1="-13" x2="203" y2="-15" stroke="#e25d4e" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="228" y1="-13" x2="225" y2="-15" stroke="#e25d4e" stroke-width="1.5" stroke-linecap="round"/>
-        <!-- Electric Arc Spark -->
-        <g class="t-pantograph-spark spark-c2">
-          <circle cx="213" cy="-15" r="4.5" class="spark-core" fill="#ffffff"/>
-          <polygon points="213,-21 216,-13 210,-15 218,-18 211,-16 219,-14 213,-15" class="spark-burst" fill="#38bdf8"/>
-        </g>
-      </g>
-
-      <!-- Rooftop HVAC pods flanking pantograph -->
-      
-    <g class="t-hvac">
-      <rect x="156" y="2" width="24" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="158" y="3" width="20" height="2" fill="#64748b"/>
-      <line x1="160" y1="4" x2="176" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-      
-    <g class="t-hvac">
-      <rect x="238" y="2" width="24" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="240" y="3" width="20" height="2" fill="#64748b"/>
-      <line x1="242" y1="4" x2="258" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-
-      <!-- Car Body with 3D Shading -->
-      <rect x="140" y="6" width="130" height="40" rx="3.5" fill="url(#tBodyFacet)" stroke="#1b2333" stroke-width="2.5"/>
-      <line x1="141" y1="6.8" x2="269" y2="6.8" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>
-      <line x1="141" y1="8" x2="269" y2="8" stroke="#f1f5f9" stroke-width="0.8" opacity="0.6"/>
-
-      <!-- 3D Livery Stripe -->
-      <rect x="140" y="30" width="130" height="8" fill="url(#tStripeGrad)"/>
-      <line x1="140" y1="30" x2="270" y2="30" stroke="#fca5a5" stroke-width="0.8"/>
-      <line x1="140" y1="38" x2="270" y2="38" stroke="#7f1d1d" stroke-width="0.8"/>
-
-      <!-- Corrugation Ribs -->
-      
-    <!-- Stainless Steel Corrugation Ribs (Pres Oluk Çizgileri) -->
-    <g class="t-fluting" opacity="0.65">
-      <line x1="142" y1="27" x2="268" y2="27" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="142" y1="28" x2="268" y2="28" stroke="#64748b" stroke-width="0.7"/>
-      <line x1="142" y1="39.5" x2="268" y2="39.5" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="142" y1="40.5" x2="268" y2="40.5" stroke="#64748b" stroke-width="0.7"/>
-      <line x1="142" y1="42" x2="268" y2="42" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="142" y1="43" x2="268" y2="43" stroke="#64748b" stroke-width="0.7"/>
-    </g>
-  
-
-      <!-- Sliding Doors -->
-      <g class="t-doors" stroke="#1b2333" stroke-width="1.4">
-        <line x1="148" y1="6" x2="148" y2="46"/>
-        <rect x="149.5" y="15" width="4" height="10" rx="0.5" class="t-win t-door-win" fill="#8fd3e8"/>
-        <line x1="154" y1="6" x2="154" y2="46"/>
-        <line x1="254" y1="6" x2="254" y2="46"/>
-        <rect x="255.5" y="15" width="4" height="10" rx="0.5" class="t-win t-door-win" fill="#8fd3e8"/>
-        <line x1="260" y1="6" x2="260" y2="46"/>
-      </g>
-      
-    <polygon points="151.5,16 156.5,16 151.5,24 150.5,24" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="158.5,16 162.5,16 155.5,24 153.5,24" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="257.5,16 262.5,16 257.5,24 256.5,24" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="264.5,16 268.5,16 261.5,24 259.5,24" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-
-      <!-- Windows -->
-      <g class="t-win" stroke="#0f172a" stroke-width="2">
-        <rect x="162" y="12" width="20" height="14" rx="1"/>
-        <rect x="188" y="12" width="20" height="14" rx="1"/>
-        <rect x="214" y="12" width="20" height="14" rx="1"/>
-      </g>
-      
-    <polygon points="164,13 169,13 164,25 163,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="171,13 175,13 168,25 166,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="190,13 195,13 190,25 189,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="197,13 201,13 194,25 192,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="216,13 221,13 216,25 215,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="223,13 227,13 220,25 218,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-
-      <!-- Passengers -->
-      <g class="t-passengers">
-        <g class="t-passenger"><circle cx="172" cy="18" r="2.6"/><path d="M168 26 C168 22 176 22 176 26 Z"/></g>
-        <g class="t-passenger"><circle cx="194" cy="18" r="2.3"/><path d="M191 26 C191 22.5 197 22.5 197 26 Z"/><circle cx="202" cy="18" r="2.3"/><path d="M199 26 C199 22.5 205 22.5 205 26 Z"/></g>
-        <g class="t-passenger"><circle cx="224" cy="18" r="2.6"/><path d="M220 26 C220 22 228 22 228 26 Z"/></g>
-      </g>
-
-      <!-- Underbody & Bogies -->
-      <rect x="150" y="46" width="110" height="3" fill="#1e293b"/>
-      
-    <g class="t-underbox">
-      <rect x="192" y="46" width="28" height="6" rx="0.8" fill="#1e2633" stroke="#0f172a" stroke-width="0.8"/>
-      <rect x="194" y="47" width="24" height="4" fill="#0f172a" opacity="0.4"/>
-      <line x1="197" y1="48" x2="197" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="202" y1="48" x2="202" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="207" y1="48" x2="207" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="212" y1="48" x2="212" y2="51" stroke="#334155" stroke-width="0.8"/>
-    </g>
-  
-      
-    <!-- Bogie Truck Assembly (162, 184) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="155" y="49" width="36" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="169.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="170.5" y1="49" x2="175.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="170.5" y1="50.5" x2="175.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="162" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="162" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="162" cy="53" r="3" fill="#334155"/>
-      <circle cx="162" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="184" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="184" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="184" cy="53" r="3" fill="#334155"/>
-      <circle cx="184" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-      
-    <!-- Bogie Truck Assembly (228, 250) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="221" y="49" width="36" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="235.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="236.5" y1="49" x2="241.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="236.5" y1="50.5" x2="241.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="228" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="228" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="228" cy="53" r="3" fill="#334155"/>
-      <circle cx="228" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="250" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="250" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="250" cy="53" r="3" fill="#334155"/>
-      <circle cx="250" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-    </g>
-
-    <!-- Accordion Gangway 2-3 -->
-    <g class="t-gangway">
-      <rect x="268" y="8" width="10" height="38" fill="#1e2633" stroke="#0f172a" stroke-width="1.2"/>
-      <line x1="271" y1="8" x2="271" y2="46" stroke="#475569" stroke-width="1"/>
-      <line x1="273" y1="8" x2="273" y2="46" stroke="#0f172a" stroke-width="1"/>
-      <line x1="275" y1="8" x2="275" y2="46" stroke="#475569" stroke-width="1"/>
-    </g>
-
-
-    <!-- ==================== COACH 3 (MIDDLE COACH) ==================== -->
-    <g class="t-coach-3">
-      <!-- Rooftop HVAC units -->
-      
-    <g class="t-hvac">
-      <rect x="312" y="2" width="28" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="314" y="3" width="24" height="2" fill="#64748b"/>
-      <line x1="316" y1="4" x2="336" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-      
-    <g class="t-hvac">
-      <rect x="360" y="2" width="28" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="362" y="3" width="24" height="2" fill="#64748b"/>
-      <line x1="364" y1="4" x2="384" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-
-      <!-- Car Body with 3D Shading -->
-      <rect x="278" y="6" width="130" height="40" rx="3.5" fill="url(#tBodyFacet)" stroke="#1b2333" stroke-width="2.5"/>
-      <line x1="279" y1="6.8" x2="407" y2="6.8" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>
-      <line x1="279" y1="8" x2="407" y2="8" stroke="#f1f5f9" stroke-width="0.8" opacity="0.6"/>
-
-      <!-- 3D Livery Stripe -->
-      <rect x="278" y="30" width="130" height="8" fill="url(#tStripeGrad)"/>
-      <line x1="278" y1="30" x2="408" y2="30" stroke="#fca5a5" stroke-width="0.8"/>
-      <line x1="278" y1="38" x2="408" y2="38" stroke="#7f1d1d" stroke-width="0.8"/>
-
-      <!-- Corrugation Ribs -->
-      
-    <!-- Stainless Steel Corrugation Ribs (Pres Oluk Çizgileri) -->
-    <g class="t-fluting" opacity="0.65">
-      <line x1="280" y1="27" x2="406" y2="27" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="280" y1="28" x2="406" y2="28" stroke="#64748b" stroke-width="0.7"/>
-      <line x1="280" y1="39.5" x2="406" y2="39.5" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="280" y1="40.5" x2="406" y2="40.5" stroke="#64748b" stroke-width="0.7"/>
-      <line x1="280" y1="42" x2="406" y2="42" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="280" y1="43" x2="406" y2="43" stroke="#64748b" stroke-width="0.7"/>
-    </g>
-  
-
-      <!-- Doors -->
-      <g class="t-doors" stroke="#1b2333" stroke-width="1.4">
-        <line x1="286" y1="6" x2="286" y2="46"/>
-        <rect x="287.5" y="15" width="4" height="10" rx="0.5" class="t-win t-door-win" fill="#8fd3e8"/>
-        <line x1="292" y1="6" x2="292" y2="46"/>
-        <line x1="392" y1="6" x2="392" y2="46"/>
-        <rect x="393.5" y="15" width="4" height="10" rx="0.5" class="t-win t-door-win" fill="#8fd3e8"/>
-        <line x1="398" y1="6" x2="398" y2="46"/>
-      </g>
-      
-    <polygon points="289.5,16 294.5,16 289.5,24 288.5,24" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="296.5,16 300.5,16 293.5,24 291.5,24" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="395.5,16 400.5,16 395.5,24 394.5,24" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="402.5,16 406.5,16 399.5,24 397.5,24" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-
-      <!-- Windows -->
-      <g class="t-win" stroke="#0f172a" stroke-width="2">
-        <rect x="300" y="12" width="20" height="14" rx="1"/>
-        <rect x="326" y="12" width="20" height="14" rx="1"/>
-        <rect x="352" y="12" width="20" height="14" rx="1"/>
-      </g>
-      
-    <polygon points="302,13 307,13 302,25 301,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="309,13 313,13 306,25 304,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="328,13 333,13 328,25 327,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="335,13 339,13 332,25 330,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="354,13 359,13 354,25 353,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="361,13 365,13 358,25 356,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-
-      <!-- Passengers -->
-      <g class="t-passengers">
-        <g class="t-passenger"><circle cx="310" cy="18" r="2.6"/><path d="M306 26 C306 22 314 22 314 26 Z"/></g>
-        <g class="t-passenger"><circle cx="336" cy="18" r="2.6"/><path d="M332 26 C332 22 340 22 340 26 Z"/></g>
-        <g class="t-passenger"><circle cx="358" cy="18" r="2.3"/><path d="M355 26 C355 22.5 361 22.5 361 26 Z"/><circle cx="366" cy="18" r="2.3"/><path d="M363 26 C363 22.5 369 22.5 369 26 Z"/></g>
-      </g>
-
-      <!-- Underbody & Bogies -->
-      <rect x="288" y="46" width="110" height="3" fill="#1e293b"/>
-      
-    <g class="t-underbox">
-      <rect x="330" y="46" width="28" height="6" rx="0.8" fill="#1e2633" stroke="#0f172a" stroke-width="0.8"/>
-      <rect x="332" y="47" width="24" height="4" fill="#0f172a" opacity="0.4"/>
-      <line x1="335" y1="48" x2="335" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="340" y1="48" x2="340" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="345" y1="48" x2="345" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="350" y1="48" x2="350" y2="51" stroke="#334155" stroke-width="0.8"/>
-    </g>
-  
-      
-    <!-- Bogie Truck Assembly (300, 322) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="293" y="49" width="36" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="307.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="308.5" y1="49" x2="313.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="308.5" y1="50.5" x2="313.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="300" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="300" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="300" cy="53" r="3" fill="#334155"/>
-      <circle cx="300" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="322" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="322" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="322" cy="53" r="3" fill="#334155"/>
-      <circle cx="322" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-      
-    <!-- Bogie Truck Assembly (366, 388) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="359" y="49" width="36" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="373.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="374.5" y1="49" x2="379.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="374.5" y1="50.5" x2="379.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="366" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="366" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="366" cy="53" r="3" fill="#334155"/>
-      <circle cx="366" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="388" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="388" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="388" cy="53" r="3" fill="#334155"/>
-      <circle cx="388" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-    </g>
-
-    <!-- Accordion Gangway 3-4 -->
-    <g class="t-gangway">
-      <rect x="406" y="8" width="10" height="38" fill="#1e2633" stroke="#0f172a" stroke-width="1.2"/>
-      <line x1="409" y1="8" x2="409" y2="46" stroke="#475569" stroke-width="1"/>
-      <line x1="411" y1="8" x2="411" y2="46" stroke="#0f172a" stroke-width="1"/>
-      <line x1="413" y1="8" x2="413" y2="46" stroke="#475569" stroke-width="1"/>
-    </g>
-
-
-    <!-- ==================== COACH 4 ==================== -->
-    <g class="t-coach-4">
-      <!-- Rooftop HVAC units -->
-      
-    <g class="t-hvac">
-      <rect x="450" y="2" width="28" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="452" y="3" width="24" height="2" fill="#64748b"/>
-      <line x1="454" y1="4" x2="474" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-      
-    <g class="t-hvac">
-      <rect x="498" y="2" width="28" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="500" y="3" width="24" height="2" fill="#64748b"/>
-      <line x1="502" y1="4" x2="522" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-
-      <!-- Car Body with 3D Shading -->
-      <rect x="416" y="6" width="130" height="40" rx="3.5" fill="url(#tBodyFacet)" stroke="#1b2333" stroke-width="2.5"/>
-      <line x1="417" y1="6.8" x2="545" y2="6.8" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>
-      <line x1="417" y1="8" x2="545" y2="8" stroke="#f1f5f9" stroke-width="0.8" opacity="0.6"/>
-
-      <!-- 3D Livery Stripe -->
-      <rect x="416" y="30" width="130" height="8" fill="url(#tStripeGrad)"/>
-      <line x1="416" y1="30" x2="546" y2="30" stroke="#fca5a5" stroke-width="0.8"/>
-      <line x1="416" y1="38" x2="546" y2="38" stroke="#7f1d1d" stroke-width="0.8"/>
-
-      <!-- Corrugation Ribs -->
-      
-    <!-- Stainless Steel Corrugation Ribs (Pres Oluk Çizgileri) -->
-    <g class="t-fluting" opacity="0.65">
-      <line x1="418" y1="27" x2="544" y2="27" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="418" y1="28" x2="544" y2="28" stroke="#64748b" stroke-width="0.7"/>
-      <line x1="418" y1="39.5" x2="544" y2="39.5" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="418" y1="40.5" x2="544" y2="40.5" stroke="#64748b" stroke-width="0.7"/>
-      <line x1="418" y1="42" x2="544" y2="42" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="418" y1="43" x2="544" y2="43" stroke="#64748b" stroke-width="0.7"/>
-    </g>
-  
-
-      <!-- Doors -->
-      <g class="t-doors" stroke="#1b2333" stroke-width="1.4">
-        <line x1="424" y1="6" x2="424" y2="46"/>
-        <rect x="425.5" y="15" width="4" height="10" rx="0.5" class="t-win t-door-win" fill="#8fd3e8"/>
-        <line x1="430" y1="6" x2="430" y2="46"/>
-        <line x1="530" y1="6" x2="530" y2="46"/>
-        <rect x="531.5" y="15" width="4" height="10" rx="0.5" class="t-win t-door-win" fill="#8fd3e8"/>
-        <line x1="536" y1="6" x2="536" y2="46"/>
-      </g>
-      
-    <polygon points="427.5,16 432.5,16 427.5,24 426.5,24" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="434.5,16 438.5,16 431.5,24 429.5,24" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="533.5,16 538.5,16 533.5,24 532.5,24" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="540.5,16 544.5,16 537.5,24 535.5,24" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-
-      <!-- Windows -->
-      <g class="t-win" stroke="#0f172a" stroke-width="2">
-        <rect x="438" y="12" width="20" height="14" rx="1"/>
-        <rect x="464" y="12" width="20" height="14" rx="1"/>
-        <rect x="490" y="12" width="20" height="14" rx="1"/>
-      </g>
-      
-    <polygon points="440,13 445,13 440,25 439,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="447,13 451,13 444,25 442,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="466,13 471,13 466,25 465,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="473,13 477,13 470,25 468,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="492,13 497,13 492,25 491,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="499,13 503,13 496,25 494,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-
-      <!-- Passengers -->
-      <g class="t-passengers">
-        <g class="t-passenger"><circle cx="444" cy="18" r="2.3"/><path d="M441 26 C441 22.5 447 22.5 447 26 Z"/><circle cx="452" cy="18" r="2.3"/><path d="M449 26 C449 22.5 455 22.5 455 26 Z"/></g>
-        <g class="t-passenger"><circle cx="474" cy="18" r="2.6"/><path d="M470 26 C470 22 478 22 478 26 Z"/></g>
-        <g class="t-passenger"><circle cx="500" cy="18" r="2.6"/><path d="M496 26 C496 22 504 22 504 26 Z"/></g>
-      </g>
-
-      <!-- Underbody & Bogies -->
-      <rect x="426" y="46" width="110" height="3" fill="#1e293b"/>
-      
-    <g class="t-underbox">
-      <rect x="468" y="46" width="28" height="6" rx="0.8" fill="#1e2633" stroke="#0f172a" stroke-width="0.8"/>
-      <rect x="470" y="47" width="24" height="4" fill="#0f172a" opacity="0.4"/>
-      <line x1="473" y1="48" x2="473" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="478" y1="48" x2="478" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="483" y1="48" x2="483" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="488" y1="48" x2="488" y2="51" stroke="#334155" stroke-width="0.8"/>
-    </g>
-  
-      
-    <!-- Bogie Truck Assembly (438, 460) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="431" y="49" width="36" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="445.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="446.5" y1="49" x2="451.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="446.5" y1="50.5" x2="451.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="438" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="438" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="438" cy="53" r="3" fill="#334155"/>
-      <circle cx="438" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="460" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="460" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="460" cy="53" r="3" fill="#334155"/>
-      <circle cx="460" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-      
-    <!-- Bogie Truck Assembly (504, 526) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="497" y="49" width="36" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="511.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="512.5" y1="49" x2="517.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="512.5" y1="50.5" x2="517.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="504" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="504" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="504" cy="53" r="3" fill="#334155"/>
-      <circle cx="504" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="526" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="526" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="526" cy="53" r="3" fill="#334155"/>
-      <circle cx="526" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-    </g>
-
-    <!-- Accordion Gangway 4-5 -->
-    <g class="t-gangway">
-      <rect x="544" y="8" width="10" height="38" fill="#1e2633" stroke="#0f172a" stroke-width="1.2"/>
-      <line x1="547" y1="8" x2="547" y2="46" stroke="#475569" stroke-width="1"/>
-      <line x1="549" y1="8" x2="549" y2="46" stroke="#0f172a" stroke-width="1"/>
-      <line x1="551" y1="8" x2="551" y2="46" stroke="#475569" stroke-width="1"/>
-    </g>
-
-
-    <!-- ==================== COACH 5 (WITH PANTOGRAPH & SPARK) ==================== -->
-    <g class="t-coach-5">
-      <!-- Pantograph Assembly & Electric Spark -->
-      <g class="t-pantograph-assembly">
-        <rect x="608" y="3" width="30" height="3" rx="1" fill="#2a3446" stroke="#1b2333" stroke-width="1.2"/>
-        <rect x="614" y="1.5" width="18" height="2" rx="1" fill="#e25d4e"/>
-        <path d="M612 3 L619 -5 L635 -5 L628 3" fill="none" stroke="#d9dee8" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M612 3 L619 -5 L635 -5 L628 3" fill="none" stroke="#1b2333" stroke-width="1.2" stroke-linecap="round"/>
-        <circle cx="619" cy="-5" r="1.5" fill="#e25d4e"/>
-        <circle cx="635" cy="-5" r="1.5" fill="#e25d4e"/>
-        <path d="M619 -5 L627 -13 L635 -5" fill="none" stroke="#d9dee8" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M619 -5 L627 -13 L635 -5" fill="none" stroke="#1b2333" stroke-width="1.2" stroke-linecap="round"/>
-        <rect x="616" y="-15" width="24" height="3.5" rx="1.2" fill="#e25d4e" stroke="#1b2333" stroke-width="1.2"/>
-        <rect x="619" y="-14" width="18" height="1.5" fill="#d9dee8"/>
-        <line x1="614" y1="-13" x2="617" y2="-15" stroke="#e25d4e" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="642" y1="-13" x2="639" y2="-15" stroke="#e25d4e" stroke-width="1.5" stroke-linecap="round"/>
-        <!-- Electric Arc Spark -->
-        <g class="t-pantograph-spark spark-c5">
-          <circle cx="627" cy="-15" r="4.5" class="spark-core" fill="#ffffff"/>
-          <polygon points="627,-21 630,-13 624,-15 632,-18 625,-16 633,-14 627,-15" class="spark-burst" fill="#38bdf8"/>
-        </g>
-      </g>
-
-      <!-- Rooftop HVAC pods flanking pantograph -->
-      
-    <g class="t-hvac">
-      <rect x="570" y="2" width="24" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="572" y="3" width="20" height="2" fill="#64748b"/>
-      <line x1="574" y1="4" x2="590" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-      
-    <g class="t-hvac">
-      <rect x="648" y="2" width="24" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="650" y="3" width="20" height="2" fill="#64748b"/>
-      <line x1="652" y1="4" x2="668" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-
-      <!-- Car Body with 3D Shading -->
-      <rect x="554" y="6" width="130" height="40" rx="3.5" fill="url(#tBodyFacet)" stroke="#1b2333" stroke-width="2.5"/>
-      <line x1="555" y1="6.8" x2="683" y2="6.8" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>
-      <line x1="555" y1="8" x2="683" y2="8" stroke="#f1f5f9" stroke-width="0.8" opacity="0.6"/>
-
-      <!-- 3D Livery Stripe -->
-      <rect x="554" y="30" width="130" height="8" fill="url(#tStripeGrad)"/>
-      <line x1="554" y1="30" x2="684" y2="30" stroke="#fca5a5" stroke-width="0.8"/>
-      <line x1="554" y1="38" x2="684" y2="38" stroke="#7f1d1d" stroke-width="0.8"/>
-
-      <!-- Corrugation Ribs -->
-      
-    <!-- Stainless Steel Corrugation Ribs (Pres Oluk Çizgileri) -->
-    <g class="t-fluting" opacity="0.65">
-      <line x1="556" y1="27" x2="682" y2="27" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="556" y1="28" x2="682" y2="28" stroke="#64748b" stroke-width="0.7"/>
-      <line x1="556" y1="39.5" x2="682" y2="39.5" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="556" y1="40.5" x2="682" y2="40.5" stroke="#64748b" stroke-width="0.7"/>
-      <line x1="556" y1="42" x2="682" y2="42" stroke="#ffffff" stroke-width="0.7"/>
-      <line x1="556" y1="43" x2="682" y2="43" stroke="#64748b" stroke-width="0.7"/>
-    </g>
-  
-
-      <!-- Doors -->
-      <g class="t-doors" stroke="#1b2333" stroke-width="1.4">
-        <line x1="562" y1="6" x2="562" y2="46"/>
-        <rect x="563.5" y="15" width="4" height="10" rx="0.5" class="t-win t-door-win" fill="#8fd3e8"/>
-        <line x1="568" y1="6" x2="568" y2="46"/>
-      </g>
-      
-    <polygon points="565.5,16 570.5,16 565.5,24 564.5,24" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="572.5,16 576.5,16 569.5,24 567.5,24" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-
-      <!-- Windows -->
-      <g class="t-win" stroke="#0f172a" stroke-width="2">
-        <rect x="576" y="12" width="20" height="14" rx="1"/>
-        <rect x="602" y="12" width="20" height="14" rx="1"/>
-        <rect x="628" y="12" width="20" height="14" rx="1"/>
-        <rect x="654" y="12" width="20" height="14" rx="1"/>
-      </g>
-      
-    <polygon points="578,13 583,13 578,25 577,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="585,13 589,13 582,25 580,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="604,13 609,13 604,25 603,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="611,13 615,13 608,25 606,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="630,13 635,13 630,25 629,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="637,13 641,13 634,25 632,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-      
-    <polygon points="656,13 661,13 656,25 655,25" fill="#ffffff" class="t-glass-glare"/>
-    <polygon points="663,13 667,13 660,25 658,25" fill="#ffffff" class="t-glass-glare-soft"/>
-  
-
-      <!-- Passengers -->
-      <g class="t-passengers">
-        <g class="t-passenger"><circle cx="586" cy="18" r="2.6"/><path d="M582 26 C582 22 590 22 590 26 Z"/></g>
-        <g class="t-passenger"><circle cx="612" cy="18" r="2.6"/><path d="M608 26 C608 22 616 22 616 26 Z"/></g>
-        <g class="t-passenger"><circle cx="634" cy="18" r="2.3"/><path d="M631 26 C631 22.5 637 22.5 637 26 Z"/><circle cx="642" cy="18" r="2.3"/><path d="M639 26 C639 22.5 645 22.5 645 26 Z"/></g>
-        <g class="t-passenger"><circle cx="664" cy="18" r="2.6"/><path d="M660 26 C660 22 668 22 668 26 Z"/></g>
-      </g>
-
-      <!-- Coupler/Connection to Loco -->
-      <rect x="682" y="20" width="5" height="18" fill="#1e2633" stroke="#0f172a" stroke-width="1"/>
-
-      <!-- Underbody & Bogies -->
-      <rect x="564" y="46" width="110" height="3" fill="#1e293b"/>
-      
-    <g class="t-underbox">
-      <rect x="606" y="46" width="28" height="6" rx="0.8" fill="#1e2633" stroke="#0f172a" stroke-width="0.8"/>
-      <rect x="608" y="47" width="24" height="4" fill="#0f172a" opacity="0.4"/>
-      <line x1="611" y1="48" x2="611" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="616" y1="48" x2="616" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="621" y1="48" x2="621" y2="51" stroke="#334155" stroke-width="0.8"/><line x1="626" y1="48" x2="626" y2="51" stroke="#334155" stroke-width="0.8"/>
-    </g>
-  
-      
-    <!-- Bogie Truck Assembly (576, 598) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="569" y="49" width="36" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="583.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="584.5" y1="49" x2="589.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="584.5" y1="50.5" x2="589.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="576" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="576" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="576" cy="53" r="3" fill="#334155"/>
-      <circle cx="576" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="598" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="598" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="598" cy="53" r="3" fill="#334155"/>
-      <circle cx="598" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-      
-    <!-- Bogie Truck Assembly (642, 664) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="635" y="49" width="36" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="649.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="650.5" y1="49" x2="655.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="650.5" y1="50.5" x2="655.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="642" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="642" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="642" cy="53" r="3" fill="#334155"/>
-      <circle cx="642" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="664" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="664" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="664" cy="53" r="3" fill="#334155"/>
-      <circle cx="664" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-    </g>
-
-
-    <!-- ==================== LOCOMOTIVE HEAD & CAB ==================== -->
-    <g class="t-locomotive">
-      <!-- Rooftop Cab HVAC Pod -->
-      
-    <g class="t-hvac">
-      <rect x="684" y="2" width="16" height="4.5" rx="1.2" fill="#94a3b8" stroke="#1b2333" stroke-width="1"/>
-      <rect x="686" y="3" width="12" height="2" fill="#64748b"/>
-      <line x1="688" y1="4" x2="696" y2="4" stroke="#0f172a" stroke-width="0.8" stroke-dasharray="2,1.5"/>
-    </g>
-  
-
-      <!-- Aerodynamic Front Body Silhouette -->
-      <path d="M680 6h14q14 0 20 18l2 18q0 4-4 4h-32z" fill="url(#tLocoNose)" stroke="#1b2333" stroke-width="2.5"/>
-      <!-- Nose Upper Chamfer Highlight Line -->
-      <path d="M681 6.8 h13 q13 0 18.5 16.5 l1.8 17" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/>
-
-      <!-- 3D Red Livery Band Wrapping Around Nose -->
-      <path d="M684 30 h26 l1.5 8 h-27.5 z" fill="url(#tStripeGrad)"/>
-      <line x1="684" y1="30" x2="710" y2="30" stroke="#fca5a5" stroke-width="0.8"/>
-      <line x1="684" y1="38" x2="711.5" y2="38" stroke="#7f1d1d" stroke-width="0.8"/>
-
-      <!-- Fluting Line on Locomotive Side -->
-      <line x1="684" y1="27" x2="696" y2="27" stroke="#ffffff" stroke-width="0.7" opacity="0.65"/>
-      <line x1="684" y1="28" x2="696" y2="28" stroke="#64748b" stroke-width="0.7" opacity="0.65"/>
-      <line x1="684" y1="41" x2="713" y2="41" stroke="#ffffff" stroke-width="0.7" opacity="0.65"/>
-      <line x1="684" y1="42" x2="713" y2="42" stroke="#64748b" stroke-width="0.7" opacity="0.65"/>
-
-      <!-- Destination Board (LED Hat Tabelası) -->
-      <rect x="686" y="8" width="16" height="3" rx="0.8" class="t-dest-board" fill="#22c55e" stroke="#0f172a" stroke-width="0.8"/>
-
-      <!-- Driver Cabin Windshield & Gasket -->
-      <path d="M690 12h6q8 0 12 12h-18z" class="t-win" stroke="#0f172a" stroke-width="2"/>
-      <!-- Windshield Diagonal Sheen -->
-      <polygon points="692,13 695,13 700,23 697,23" fill="#ffffff" class="t-glass-glare"/>
-      <!-- Windshield Wiper (Silecek) -->
-      <line class="t-wiper" x1="701" y1="22" x2="706" y2="16" stroke="#0f172a" stroke-width="1.3" stroke-linecap="round"/>
-
-      <!-- Driver Silhouette -->
-      <g class="t-driver">
-        <circle cx="698" cy="18" r="2.6"/>
-        <rect x="695" y="14.5" width="7" height="1.8" rx="0.5" fill="#0f172a"/>
-        <path d="M694 24 C694 21 702 21 702 24 Z"/>
-      </g>
-
-      <!-- 6. Steel Cowcatcher / Track Pilot (Ray Süpürgeliği & Emniyet Şeridi) -->
-      <g class="t-pilot">
-        <polygon points="706,47 722,51 720,56 706,56" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
-        <line x1="708" y1="52" x2="718" y2="54" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/>
-        <line x1="711" y1="50" x2="713" y2="55" stroke="#0f172a" stroke-width="1"/>
-        <line x1="715" y1="51" x2="717" y2="56" stroke="#0f172a" stroke-width="1"/>
-      </g>
-
-      <!-- Dual Xenon Projector Headlight with Chrome Ring -->
-      <circle cx="710" cy="38" r="4.6" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <circle cx="710" cy="38" r="3.6" class="t-lamp" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
-      <circle cx="710" cy="38" r="1.8" fill="#fef08a"/>
-
-      <!-- Locomotive Bogie Wheels -->
-      
-    <!-- Bogie Truck Assembly (690, 706) -->
-    <g class="t-bogie">
-      <!-- Cast Steel Truck Frame -->
-      <rect x="683" y="49" width="30" height="3" rx="1" fill="#334155" stroke="#0f172a" stroke-width="0.8"/>
-      <!-- Coil Suspension Springs -->
-      <rect x="694.5" y="47.5" width="7" height="4.5" rx="0.8" fill="#475569" stroke="#0f172a" stroke-width="0.7"/>
-      <line x1="695.5" y1="49" x2="700.5" y2="49" stroke="#94a3b8" stroke-width="0.8"/>
-      <line x1="695.5" y1="50.5" x2="700.5" y2="50.5" stroke="#94a3b8" stroke-width="0.8"/>
-      <!-- Wheel 1 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="690" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="690" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="690" cy="53" r="3" fill="#334155"/>
-      <circle cx="690" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-      <!-- Wheel 2 (Steel Rim, Hub & Axle Cap) -->
-      <circle cx="706" cy="53" r="5.5" fill="#0f172a"/>
-      <circle cx="706" cy="53" r="4.2" fill="none" stroke="#94a3b8" stroke-width="1.1"/>
-      <circle cx="706" cy="53" r="3" fill="#334155"/>
-      <circle cx="706" cy="53" r="1.3" fill="#f8fafc" stroke="#0f172a" stroke-width="0.5"/>
-    </g>
-  
-    </g>
-  </g>
-</svg></div>
+        <div class="rail-train"></div>
         <!-- Front Railway Barrier (Trenin ÖNÜNDEKİ Emniyet Korkuluğu - Tren bu bariyerin ARKASINDAN akar) -->
         <div class="railway-barrier-front" aria-hidden="true">
-          <div class="barrier-end-light-right" aria-hidden="true"></div>
         </div>
         <!-- Highway Steel Guardrail (Otoyol Çelik Bariyeri) -->
         <div class="highway-guardrail" aria-hidden="true">
-          <div class="guardrail-posts"></div>
-          <div class="guardrail-beam"></div>
-          <div class="guardrail-reflectors"></div>
-          <div class="guardrail-terminal-light left" aria-hidden="true"></div>
-          <div class="guardrail-terminal-light right" aria-hidden="true"></div>
         </div>
         <div class="road">
         </div>
         <!-- Lower Highway Guardrail (Asfalt Yolun Alt Tarafındaki Çelik Bariyer) -->
         <div class="highway-guardrail lower-guardrail" aria-hidden="true">
-          <div class="guardrail-posts"></div>
-          <div class="guardrail-beam"></div>
-          <div class="guardrail-reflectors"></div>
-          <div class="guardrail-terminal-light left" aria-hidden="true"></div>
-          <div class="guardrail-terminal-light right" aria-hidden="true"></div>
         </div>
         
       </div>
     </main>
   </div>
-  <script src="lang.js?v=136"></script>
-  <script src="script.js?v=166"></script>
+  <script src="lang.js?v=137"></script>
+  <script src="script.js?v=173"></script>
 </body>
 </html>

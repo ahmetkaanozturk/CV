@@ -414,6 +414,11 @@
       });
     });
 
+    // CV indirme bağlantısı: Türkçe için cv-tr.pdf, diğer diller için İngilizce cv.pdf
+    document.querySelectorAll('a[href="cv.pdf"], a[href="cv-tr.pdf"]').forEach((a) => {
+      a.setAttribute("href", lang === "tr" ? "cv-tr.pdf" : "cv.pdf");
+    });
+
     if (document.querySelector(".hero")) {
       document.title = t("metaTitleIndex");
     } else if (window.location.pathname.includes("about") || document.querySelector(".page .col") || document.querySelector(".id-block")) {
