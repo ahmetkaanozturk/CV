@@ -18,11 +18,12 @@
 /*.png
   Cache-Control: public, max-age=2592000, immutable
 
+# CSS/JS her değişiklikte HTML'de ?v= ile sürümlenir (fx-worker.js: script.js içinde); bu yüzden uzun süre önbellekte kalabilir.
 /*.css
-  Cache-Control: public, max-age=604800, must-revalidate
+  Cache-Control: public, max-age=31536000, immutable
 
 /*.js
-  Cache-Control: public, max-age=604800, must-revalidate
+  Cache-Control: public, max-age=31536000, immutable
 
 /*.pdf
   Cache-Control: public, max-age=86400
