@@ -1350,11 +1350,12 @@ body {
   position: absolute !important;
   width: 140px !important;
   height: 2px !important;
-  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.7) 25%, transparent) !important;
+  /* Parlak baş sağda (gidiş yönünde), kuyruk solda */
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7) 75%, #ffffff) !important;
   border-radius: 2px !important;
   filter: drop-shadow(0 0 5px #ffffff) drop-shadow(0 0 8px rgba(140, 210, 255, 0.9)) !important;
   /* !important animasyonu eziyordu: yıldız hiç görünmüyor, ana iş parçacığı boşuna çalışıyordu */
-  transform: rotate(28deg);
+  transform: rotate(10deg);
   transform-origin: left center !important;
   pointer-events: none !important;
   z-index: 3 !important;
@@ -1364,7 +1365,8 @@ body {
 .shooting-star:before {
   content: "";
   position: absolute;
-  left: 0;
+  left: auto;
+  right: 0;
   top: -1.5px;
   width: 5px;
   height: 5px;
@@ -1374,7 +1376,7 @@ body {
 }
 @keyframes meteorFlySmooth {
   0% {
-    transform: rotate(28deg) translate(0, 0);
+    transform: rotate(10deg) translate(0, 0);
     opacity: 0;
   }
   15% {
@@ -1384,7 +1386,7 @@ body {
     opacity: 0.85;
   }
   100% {
-    transform: rotate(28deg) translate(320px, 0);
+    transform: rotate(10deg) translate(320px, 0);
     opacity: 0;
   }
 }
@@ -5360,11 +5362,12 @@ html, body, button, input, textarea, select, a, span, p, h1, h2, h3 {
 .shooting-star::after {
   content: "";
   position: absolute;
-  left: -4px;
+  left: auto;
+  right: -4px;
   top: -4px;
   width: 75%;
   height: 10px;
-  background: radial-gradient(ellipse 70% 50% at 10% 50%, rgba(170, 220, 255, 0.55), rgba(170, 220, 255, 0) 70%);
+  background: radial-gradient(ellipse 70% 50% at 90% 50%, rgba(170, 220, 255, 0.55), rgba(170, 220, 255, 0) 70%);
   pointer-events: none;
 }
 
