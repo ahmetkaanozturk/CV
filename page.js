@@ -3,24 +3,32 @@
   const body = document.body;
   const m = new Date().getHours() * 60 + new Date().getMinutes();
   const autoTheme = m < 360 || m >= 1155 ? "night" : "day";
-  let theme = localStorage.getItem("about-theme") || autoTheme;
+  let theme = autoTheme;
+  try { theme = localStorage.getItem("about-theme") || autoTheme; } catch (_) {}
   const btn = document.getElementById("themeBtn");
   const apply = () => {
     body.classList.remove("phase-night", "phase-day");
     body.classList.add("phase-" + theme);
-    document.documentElement.className = "phase-" + theme;
+    document.documentElement.classList.remove("phase-night", "phase-day");
+    document.documentElement.classList.add("phase-" + theme);
     const dayText = window.SiteLang ? window.SiteLang.t("themeDay") : "☀ GÜNDÜZ";
     const nightText = window.SiteLang ? window.SiteLang.t("themeNight") : "☾ GECE";
     btn.textContent = theme === "night" ? nightText : dayText;
-    btn.title = theme === "night" ? (window.SiteLang && window.SiteLang.currentLang === "en" ? "Switch to Day" : "Gündüz Moduna Geç") : (window.SiteLang && window.SiteLang.currentLang === "en" ? "Switch to Night" : "Gece Moduna Geç");
+    btn.title = theme === "night" ? (window.SiteLang && window.SiteLang.current === "en" ? "Switch to Day" : "Gündüz Moduna Geç") : (window.SiteLang && window.SiteLang.current === "en" ? "Switch to Night" : "Gece Moduna Geç");
   };
+  let switchTimer = null;
   window.addEventListener("languagechange", apply);
   btn.addEventListener("click", () => {
     body.classList.add("is-switching");
     document.documentElement.classList.add("is-switching");
     theme = theme === "night" ? "day" : "night";
-    localStorage.setItem("about-theme", theme);
+    try { localStorage.setItem("about-theme", theme); } catch (_) {}
     apply();
+    clearTimeout(switchTimer);
+    switchTimer = setTimeout(() => {
+      body.classList.remove("is-switching");
+      document.documentElement.classList.remove("is-switching");
+    }, 400);
   });
   apply();
   const clock = document.getElementById("clock");
