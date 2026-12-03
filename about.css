@@ -379,7 +379,8 @@ body.is-switching {
   grid-template-columns: 1fr 1fr;
   gap: clamp(16px, 2vw, 26px);
   overflow: visible !important;
-  align-content: stretch;
+  /* Kartlar içerik kadar yer kaplar; ızgara dikeyde ortalanır (boş kart alanı kalmaz). */
+  align-content: center;
   box-sizing: border-box;
 }
 
@@ -387,9 +388,8 @@ body.is-switching {
   display: flex;
   flex-direction: column;
   gap: clamp(14px, 1.8vh, 22px);
-  height: 100%;
   min-height: 0;
-  justify-content: space-between;
+  justify-content: flex-start;
   overflow: visible;
 }
 
@@ -403,7 +403,7 @@ body.is-switching {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
   position: relative;
   transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -657,6 +657,7 @@ body.is-switching {
    CAT PERCHED ON ID CARD (SCALED & OVERFLOW-SAFE)
    ========================================================================== */
 .block.id-block {
+  justify-content: center;
   overflow: visible !important;
   position: relative;
 }
