@@ -91,7 +91,17 @@
     }, { passive: true });
 
     // Periodic Paw Licking
+    // SVG animasyonları her karede stil+yerleşim hesaplatır: kedi ekranda değilse dursun
+    let catVisible = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        catVisible = e.isIntersecting;
+        catEl.classList.toggle("cat-off", !catVisible);
+      }).observe(catEl);
+    }
+
     function triggerPawLick() {
+      if (!catVisible) { setTimeout(triggerPawLick, 4000); return; }
       if (catEl.classList.contains("is-licking")) return;
       catEl.classList.add("is-licking");
       updateCatEyes();

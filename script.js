@@ -688,8 +688,9 @@ setInterval(updateLiveClock, 1000);
     meteor.className = "shooting-star";
     
     // High sky coordinates (between 8% and 30% from the top)
-    const startX = 15 + Math.random() * 65; 
-    const startY = 8 + Math.random() * 22;
+    // Sağa doğru ~320 px gider: dar ekranda solda doğsun ki ekranda görünsün
+    const startX = innerWidth < 768 ? Math.random() * 30 : 8 + Math.random() * 55;
+    const startY = 6 + Math.random() * 14; // binalara inmesin: yüksek gökte kalır
     meteor.style.left = `${startX}%`;
     meteor.style.top = `${startY}%`;
 
