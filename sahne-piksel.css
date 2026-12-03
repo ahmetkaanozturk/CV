@@ -73,12 +73,12 @@ html:root.phase-night body .scene .railway-catenary .catenary-mast { background-
 html:root body .scene .railway-catenary .catenary-mast::before,
 html:root body .scene .railway-catenary .catenary-mast::after { display: none !important; }
 html:root body .scene .rail-train {
-  background: url("img/sahne/tren-gunduz.png?v=2") left bottom / auto 100% no-repeat !important;
-  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; width: 938px !important; height: 60px !important;
+  background: url("img/sahne/tren-gunduz.png?v=3") left bottom / auto 100% no-repeat !important;
+  image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; width: 1654px !important; height: 60px !important;
 }
-html:root.phase-dusk body .scene .rail-train { background-image: url("img/sahne/tren-aksam.png?v=2") !important; }
-html:root.phase-dawn body .scene .rail-train { background-image: url("img/sahne/tren-aksam.png?v=2") !important; }
-html:root.phase-night body .scene .rail-train { background-image: url("img/sahne/tren-gece.png?v=2") !important; }
+html:root.phase-dusk body .scene .rail-train { background-image: url("img/sahne/tren-aksam.png?v=3") !important; }
+html:root.phase-dawn body .scene .rail-train { background-image: url("img/sahne/tren-aksam.png?v=3") !important; }
+html:root.phase-night body .scene .rail-train { background-image: url("img/sahne/tren-gece.png?v=3") !important; }
 html:root body .scene .bridge-landscape .grass-bank {
   background: url("img/sahne/serit-cimen-gunduz.png") left bottom / auto 48px repeat-x !important;
   image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
@@ -101,12 +101,12 @@ html:root.phase-dusk body .scene .bridge-landscape .bushes-cluster { background-
 html:root.phase-dawn body .scene .bridge-landscape .bushes-cluster { background-image: url("img/sahne/agac-cali-aksam.png") !important; }
 html:root.phase-night body .scene .bridge-landscape .bushes-cluster { background-image: url("img/sahne/agac-cali-gece.png") !important; }
 html:root body .scene .meadow-street-lamp {
-  background: url("img/sahne/lamba-gunduz.png?v=2") center bottom / auto 100% no-repeat !important;
+  background: url("img/sahne/lamba-gunduz.png?v=3") center bottom / auto 100% no-repeat !important;
   image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
 }
-html:root.phase-dusk body .scene .meadow-street-lamp { background-image: url("img/sahne/lamba-aksam.png?v=2") !important; }
-html:root.phase-dawn body .scene .meadow-street-lamp { background-image: url("img/sahne/lamba-aksam.png?v=2") !important; }
-html:root.phase-night body .scene .meadow-street-lamp { background-image: url("img/sahne/lamba-gece.png?v=2") !important; }
+html:root.phase-dusk body .scene .meadow-street-lamp { background-image: url("img/sahne/lamba-aksam.png?v=3") !important; }
+html:root.phase-dawn body .scene .meadow-street-lamp { background-image: url("img/sahne/lamba-aksam.png?v=3") !important; }
+html:root.phase-night body .scene .meadow-street-lamp { background-image: url("img/sahne/lamba-gece.png?v=3") !important; }
 html:root body .scene .park-trash-bin {
   background: url("img/sahne/cop-gunduz.png") center bottom / auto 100% no-repeat !important;
   image-rendering: pixelated; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
@@ -115,12 +115,12 @@ html:root.phase-dusk body .scene .park-trash-bin { background-image: url("img/sa
 html:root.phase-dawn body .scene .park-trash-bin { background-image: url("img/sahne/cop-aksam.png") !important; }
 html:root.phase-night body .scene .park-trash-bin { background-image: url("img/sahne/cop-gece.png") !important; }
 html:root body .scene .park-bench-spot {
-  background: url("img/sahne/lamba-gunduz.png?v=2") right bottom / auto 100% no-repeat, url("img/sahne/bank-gunduz.png") 30% bottom / 54px 28px no-repeat !important;
+  background: url("img/sahne/lamba-gunduz.png?v=3") right bottom / auto 100% no-repeat, url("img/sahne/bank-gunduz.png") 30% bottom / 54px 28px no-repeat !important;
   image-rendering: pixelated;
 }
-html:root.phase-dusk body .scene .park-bench-spot { background-image: url("img/sahne/lamba-aksam.png?v=2"), url("img/sahne/bank-aksam.png") !important; }
-html:root.phase-dawn body .scene .park-bench-spot { background-image: url("img/sahne/lamba-aksam.png?v=2"), url("img/sahne/bank-aksam.png") !important; }
-html:root.phase-night body .scene .park-bench-spot { background-image: url("img/sahne/lamba-gece.png?v=2"), url("img/sahne/bank-gece.png") !important; }
+html:root.phase-dusk body .scene .park-bench-spot { background-image: url("img/sahne/lamba-aksam.png?v=3"), url("img/sahne/bank-aksam.png") !important; }
+html:root.phase-dawn body .scene .park-bench-spot { background-image: url("img/sahne/lamba-aksam.png?v=3"), url("img/sahne/bank-aksam.png") !important; }
+html:root.phase-night body .scene .park-bench-spot { background-image: url("img/sahne/lamba-gece.png?v=3"), url("img/sahne/bank-gece.png") !important; }
 html:root body .scene .water-pond { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
 html:root body .scene .water-pond::before {
   content: "" !important; display: block !important; position: absolute !important; left: 50% !important; bottom: -6px !important; top: auto !important;
@@ -337,7 +337,7 @@ html:root body .scene .veh.px.bus { scale: 1.12; }
 html:root body .scene .veh.px.ltr { bottom: 41px !important; }
 html:root body .scene .veh.px.rtl { bottom: 1px !important; }
 /* Dar ekranda yol daha alçak: üst şerit yolun üstüne taşmasın */
-@media (max-width: 767px) {
+@media (max-width: 760px) {
   html:root body .scene .veh.px.ltr { bottom: 33px !important; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
@@ -541,3 +541,38 @@ html.scene-paused:root body .scene .water-pond :is(.pond-swimmer, .koi-swimmer, 
   html:root body .scene .plane .pf::before,
   html:root body .scene .plane .pf::after { animation: none !important; }
 }
+
+/* --- Fener halesi: gece/akşam cam başlığın çevresinde halka biçimli yumuşak ışık. Ortası boş
+   olduğu için cam ve çerçeve üstünde kalmaz, fener net görünür. Baş, görsel yüksekliğinin üstten ~%22'sinde. --- */
+html:root.phase-night body .scene .meadow-street-lamp,
+html:root.phase-dusk body .scene .meadow-street-lamp { overflow: visible !important; }
+html:root.phase-night body .scene .meadow-street-lamp::before,
+html:root.phase-dusk body .scene .meadow-street-lamp::before,
+html:root.phase-night body .scene .park-bench-spot::before,
+html:root.phase-dusk body .scene .park-bench-spot::before {
+  content: "" !important; display: block !important; position: absolute !important; pointer-events: none;
+  width: 50px !important; height: 46px !important; top: 22% !important; z-index: 1 !important;
+  background: radial-gradient(closest-side, transparent 30%, rgba(255, 214, 130, .2) 50%, rgba(255, 190, 90, .08) 74%, transparent) !important;
+  border: 0 !important; box-shadow: none !important; transform: translate(-50%, -50%) !important; animation: none !important;
+}
+html:root.phase-night body .scene .meadow-street-lamp::before,
+html:root.phase-dusk body .scene .meadow-street-lamp::before { left: 50% !important; }
+html:root.phase-night body .scene .park-bench-spot::before,
+html:root.phase-dusk body .scene .park-bench-spot::before { left: auto !important; right: -13px !important; transform: translate(0, -50%) !important; }
+html:root.phase-dusk body .scene .meadow-street-lamp::before,
+html:root.phase-dusk body .scene .park-bench-spot::before { opacity: .6; }
+
+/* --- Orta fenerin göletteki ışığı: arka kayalara düşen sıcak leke + suda dikey yansıma.
+   Kutu göl görseliyle (364x92) aynı; fener göl ortasının ~clamp(39,4vw,54)-12 px sağında. --- */
+html:root body .scene .water-pond .fener-golet {
+  position: absolute; left: 50%; bottom: -6px; width: 364px; height: 92px; transform: translateX(-50%);
+  z-index: 1; pointer-events: none; opacity: 0; transition: opacity .8s ease;
+  --fx: calc(182px + clamp(39px, 4vw, 54px) - 12px);
+  background: radial-gradient(28px 9px at var(--fx) 30px, rgba(255, 200, 110, .42), rgba(255, 180, 90, .14) 60%, transparent);
+}
+html:root body .scene .water-pond .fener-golet::after {
+  content: ""; position: absolute; inset: 0; clip-path: ellipse(128px 19px at 182px 55px);
+  background: radial-gradient(4px 15px at var(--fx) 46px, rgba(255, 226, 150, .7), rgba(255, 200, 110, .25) 60%, transparent);
+}
+html:root.phase-night body .scene .water-pond .fener-golet { opacity: 1; }
+html:root.phase-dusk body .scene .water-pond .fener-golet { opacity: .55; }
