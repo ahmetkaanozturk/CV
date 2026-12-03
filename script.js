@@ -233,19 +233,41 @@ const onPhaseChange = (prev, next, source) => {
 };
 let lastTop = "", lastBottom = "", lastGround = "", lastStarsOpacity = "";
 
-// Güneş/ay yörüngesi. Masaüstünde 35-190 px. Telefonda (≤760 px) üst menü ve dil
+// Güneş/ay yörüngesi. Masaüstünde tepe 35 px, ufuk şehir silüetinin hemen üstü. Telefonda (≤760 px) üst menü ve dil
 // düğmesiyle çakışmasın diye başlığın altı ile şehir silüeti arasındaki boşlukta döner.
 let arcCache = null;
+// Görünen silüetin tepesi: bina görselleri kutunun altına "contain" ile oturur, kutu tepesi değil
+const skylineTop = () => {
+  let top = Infinity;
+  document.querySelectorAll(".city-backdrop .building").forEach((b) => {
+    const r = b.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const ar = getComputedStyle(b).aspectRatio.split("/").map(Number);
+    const h = ar.length === 2 && ar[0] > 0 ? Math.min(r.height, (r.width * ar[1]) / ar[0]) : r.height;
+    top = Math.min(top, r.bottom - h);
+  });
+  if (top === Infinity) {
+    const c = document.querySelector(".city-backdrop");
+    top = c ? c.getBoundingClientRect().top : 400;
+  }
+  return top;
+};
 const celestialArc = () => {
   if (arcCache) return arcCache;
   arcCache = { peak: 35, base: 190 };
+  const cityEl = document.querySelector(".city-backdrop");
+  if (window.innerWidth > 760 && cityEl) {
+    // Masaüstü: güneş/ay şehrin arkasından doğup batar (eskiden başlığın üstünden doğuyordu)
+    const size = sun ? sun.offsetHeight || 82 : 82;
+    arcCache = { peak: 35, base: Math.max(190, skylineTop() - size * 0.5) };
+  }
   if (window.innerWidth <= 760) {
     const hero = document.querySelector(".hero-copy");
     const city = document.querySelector(".city-backdrop");
     const size = sun ? sun.offsetHeight || 82 : 82;
     if (hero && city) {
       const h = hero.getBoundingClientRect();
-      const cityTop = city.getBoundingClientRect().top;
+      const cityTop = skylineTop();
       // Kısa ekranda (ör. 375x667) başlık ile şehir arasında yer yok: tepe noktası
       // şehrin üstüne çekilir, ama başlığın üst kenarından yukarı çıkmaz.
       const peak = Math.max(h.top, Math.min(h.bottom + 12, cityTop - size - 10));
@@ -256,6 +278,29 @@ const celestialArc = () => {
   return arcCache;
 };
 window.addEventListener("resize", () => { arcCache = null; }, { passive: true });
+// İlk boyama yazı tipi ve görseller yüklenmeden olur; ölçüler değişince yörüngeyi yeniden hesapla
+window.addEventListener("load", () => { arcCache = null; });
+if (document.fonts) document.fonts.ready.then(() => { arcCache = null; });
+
+// Bina pencere ışıkları (gece): 5 grup akşam 20:00-21:15 arasında sırayla yanar, gecenin ilk
+// saatlerinde hepsi yanık (her binada birkaç pencere hiç yanmaz), gece yarısından sonra sırayla söner.
+// t: gece yarısına göre dakika (20:00 = -240, 05:30 = 330). Görseller: img/binalar/pN-isik-0..4.png.
+const LIGHT_ON = [-240, -225, -205, -185, -165];
+const LIGHT_OFF = [330, 180, 90, 30, -30];
+let lightKey = "";
+const paintWindowLights = (minutes) => {
+  const t = minutes >= 720 ? minutes - 1440 : minutes;
+  let key = "";
+  for (let k = 0; k < 5; k++) key += t >= LIGHT_ON[k] && t < LIGHT_OFF[k] ? "1" : "0";
+  if (key === lightKey) return;
+  lightKey = key;
+  const root = document.querySelector(".city-backdrop");
+  if (!root) return;
+  for (let k = 0; k < 5; k++) {
+    if (key[k] === "1") root.style.setProperty("--ls" + k, "contain");
+    else root.style.removeProperty("--ls" + k);
+  }
+};
 
 const paintWorld = (minutes, source = "live") => {
   const phase = getPhase(minutes);
@@ -272,7 +317,8 @@ const paintWorld = (minutes, source = "live") => {
       return;
     }
     const t = Math.max(0, Math.min(1, arcProgress));
-    const x = 4 + t * 92;
+    // Masaüstünde yörünge başlığın sağından başlar; ufka yakın güneş/ay ada binmez
+    const x = window.innerWidth > 760 ? 26 + t * 70 : 4 + t * 92;
     const arc = celestialArc();
     const y = arc.base - Math.sin(t * Math.PI) * (arc.base - arc.peak);
     element.style.left = `${x.toFixed(2)}%`;
@@ -281,6 +327,7 @@ const paintWorld = (minutes, source = "live") => {
   };
   placeCelestial(sun, dayProgress, sunVisible);
   placeCelestial(moon, nightProgress, moonVisible);
+  paintWindowLights(minutes);
 
   if (lastTop !== sky.top) {
     scene.style.setProperty("--sky-top", sky.top);
