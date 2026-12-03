@@ -233,6 +233,30 @@ const onPhaseChange = (prev, next, source) => {
 };
 let lastTop = "", lastBottom = "", lastGround = "", lastStarsOpacity = "";
 
+// Güneş/ay yörüngesi. Masaüstünde 35-190 px. Telefonda (≤760 px) üst menü ve dil
+// düğmesiyle çakışmasın diye başlığın altı ile şehir silüeti arasındaki boşlukta döner.
+let arcCache = null;
+const celestialArc = () => {
+  if (arcCache) return arcCache;
+  arcCache = { peak: 35, base: 190 };
+  if (window.innerWidth <= 760) {
+    const hero = document.querySelector(".hero-copy");
+    const city = document.querySelector(".city-backdrop");
+    const size = sun ? sun.offsetHeight || 82 : 82;
+    if (hero && city) {
+      const h = hero.getBoundingClientRect();
+      const cityTop = city.getBoundingClientRect().top;
+      // Kısa ekranda (ör. 375x667) başlık ile şehir arasında yer yok: tepe noktası
+      // şehrin üstüne çekilir, ama başlığın üst kenarından yukarı çıkmaz.
+      const peak = Math.max(h.top, Math.min(h.bottom + 12, cityTop - size - 10));
+      const base = Math.max(peak + 30, cityTop - size * 0.6);
+      arcCache = { peak, base };
+    }
+  }
+  return arcCache;
+};
+window.addEventListener("resize", () => { arcCache = null; }, { passive: true });
+
 const paintWorld = (minutes, source = "live") => {
   const phase = getPhase(minutes);
   const sky = getInterpolatedSky(minutes);
@@ -247,8 +271,10 @@ const paintWorld = (minutes, source = "live") => {
       if (element.style.opacity !== "0") element.style.opacity = "0";
       return;
     }
-    const x = 4 + Math.max(0, Math.min(1, arcProgress)) * 92;
-    const y = 190 - Math.sin(Math.max(0, Math.min(1, arcProgress)) * Math.PI) * 155;
+    const t = Math.max(0, Math.min(1, arcProgress));
+    const x = 4 + t * 92;
+    const arc = celestialArc();
+    const y = arc.base - Math.sin(t * Math.PI) * (arc.base - arc.peak);
     element.style.left = `${x.toFixed(2)}%`;
     element.style.top = `${y.toFixed(1)}px`;
     if (element.style.opacity !== "1") element.style.opacity = "1";
