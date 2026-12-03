@@ -5567,8 +5567,10 @@ html.scene-paused .veh.px .c-tail { animation-play-state: paused !important; }
   
 .veh.px .wr { fill: #e2e8f0; }  
 .veh.px .c-beam, .veh.px .c-pool, .veh.px .c-tail { position: absolute; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
-.veh.px .c-beam {
-  width: 96px; height: 18px; z-index: 4;
+/* Huzme kırpması ::after katmanında: far noktası (::before) ve ışıltısı kırpılmasın */
+.veh.px .c-beam { width: 96px; height: 18px; z-index: 4; }
+.veh.px .c-beam::after {
+  content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgba(255,250,215,.85), rgba(255,240,170,.4) 30%, rgba(255,230,140,.12) 65%, transparent 95%);
   clip-path: polygon(0 11%, 16% 11%, 16% 9%, 33% 9%, 33% 7%, 50% 7%, 50% 5%, 66% 5%, 66% 3%, 83% 3%, 83% 0, 100% 0, 100% 100%, 83% 100%, 83% 87%, 66% 87%, 66% 74%, 50% 74%, 50% 61%, 33% 61%, 33% 48%, 16% 48%, 16% 35%, 0 35%);
 }

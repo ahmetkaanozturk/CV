@@ -387,7 +387,7 @@
   function applyLanguage(lang) {
     if (!SUPPORTED_LANGS.includes(lang)) lang = "tr";
     currentLang = lang;
-    localStorage.setItem("site-lang", lang);
+    try { localStorage.setItem("site-lang", lang); } catch (_) {}
     document.documentElement.lang = lang;
     document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
 

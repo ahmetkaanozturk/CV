@@ -336,9 +336,20 @@ html:root body .scene .veh.px { scale: 1.25; transform-origin: 50% 100%; }
 html:root body .scene .veh.px.bus { scale: 1.12; }
 html:root body .scene .veh.px.ltr { bottom: 41px !important; }
 html:root body .scene .veh.px.rtl { bottom: 1px !important; }
+/* Dar ekranda yol daha alçak: üst şerit yolun üstüne taşmasın */
+@media (max-width: 767px) {
+  html:root body .scene .veh.px.ltr { bottom: 33px !important; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  html:root body .scene .veh.px { scale: 1; }
+  html:root body .scene .veh.px.bus { scale: .92; }
+  html:root body .scene .veh.px.ltr { bottom: 27px !important; }
+  /* İsim başlığı ağaç sırasının (scene-bottom, z 3) üstünde kalsın */
+  html:root body .hero { z-index: 4; }
+}
 /* Far lambasının kendisi: ışık huzmesinin başında parlak nokta */
 html:root body .scene .veh.px .c-beam::before {
-  content: ""; position: absolute; left: 0; top: 30%; width: 5px; height: 5px;
+  content: ""; position: absolute; left: -1px; top: 2px; width: 4px; height: 4px; z-index: 1;
   background: #fffbe0; box-shadow: 0 0 6px 2px rgba(255, 244, 190, .9);
 }
 /* Otobüs iç aydınlatması (gece camlar sarı yanar) */

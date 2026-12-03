@@ -262,7 +262,10 @@ const celestialArc = () => {
   if (window.innerWidth > 760 && cityEl) {
     // Masaüstü: güneş/ay şehrin arkasından doğup batar (eskiden başlığın üstünden doğuyordu)
     const size = sun ? sun.offsetHeight || 82 : 82;
-    arcCache = { peak: 35, base: Math.max(190, skylineTop() / z - size * 0.5) };
+    // Tepe noktası üst çubuğun (dil düğmesi, saat kapsülü) altında: öğlen güneşi düğmelerin arkasına girmesin
+    const bar = document.querySelector(".topbar");
+    const peak = Math.max(35, bar ? bar.getBoundingClientRect().bottom / z + 10 : 35);
+    arcCache = { peak, base: Math.max(peak + 60, 190, skylineTop() / z - size * 0.5) };
   }
   if (window.innerWidth <= 760) {
     const hero = document.querySelector(".hero-copy");
@@ -281,7 +284,12 @@ const celestialArc = () => {
   }
   return arcCache;
 };
-window.addEventListener("resize", () => { arcCache = null; }, { passive: true });
+let arcResizeTimer = null;
+window.addEventListener("resize", () => {
+  arcCache = null;
+  clearTimeout(arcResizeTimer);
+  arcResizeTimer = setTimeout(() => resetArc(), 150);
+}, { passive: true });
 // İlk boyama yazı tipi ve görseller yüklenmeden olur; ölçüler değişince yörüngeyi yeniden hesapla
 const resetArc = () => {
   arcCache = null;
@@ -404,7 +412,8 @@ slider.addEventListener("input", () => {
   document.documentElement.classList.add("manual-mode");
   if (sliderRaf) cancelAnimationFrame(sliderRaf);
   sliderRaf = requestAnimationFrame(() => {
-    paintWorld(Number(slider.value), "manual");
+    sliderRaf = null;
+    if (manualCycle) paintWorld(Number(slider.value), "manual");
   });
   if (sliderIdleTimer) clearTimeout(sliderIdleTimer);
   sliderIdleTimer = setTimeout(() => {
@@ -421,6 +430,7 @@ slider.addEventListener("change", () => {
 
 liveMode.addEventListener("click", () => {
   manualCycle = false;
+  if (sliderRaf) { cancelAnimationFrame(sliderRaf); sliderRaf = null; }
   if (sliderIdleTimer) clearTimeout(sliderIdleTimer);
   document.body.classList.remove("manual-mode");
   document.documentElement.classList.remove("manual-mode");
@@ -617,6 +627,7 @@ setInterval(updateLiveClock, 1000);
   const sceneEl = $(".scene");
   let dirRight = true;
   const fly = () => {
+    if (document.hidden) return;
     if (!sceneEl) return;
     const plane = document.createElement("div");
     plane.className = "plane";
@@ -1042,10 +1053,10 @@ setInterval(updateLiveClock, 1000);
   ].filter((d) => d.host);
 
   const measure = (d) => {
-    const r = d.host.getBoundingClientRect();
+    // Düzen ölçüsü (offsetWidth): .scene-bottom zoom'u tuvale bir kez daha uygulanmasın
     return {
-      w: Math.max(1, Math.round(r.width + d.pad * 2)),
-      h: Math.max(1, Math.round(r.height + d.pad * 2)),
+      w: Math.max(1, Math.round(d.host.offsetWidth + d.pad * 2)),
+      h: Math.max(1, Math.round(d.host.offsetHeight + d.pad * 2)),
       pad: d.pad,
       scale: Math.min(2, window.devicePixelRatio || 1)
     };
