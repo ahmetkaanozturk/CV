@@ -262,7 +262,10 @@ const celestialArc = () => {
   if (window.innerWidth > 760 && cityEl) {
     // Masaüstü: güneş/ay şehrin arkasından doğup batar (eskiden başlığın üstünden doğuyordu)
     const size = sun ? sun.offsetHeight || 82 : 82;
-    arcCache = { peak: 35, base: Math.max(190, skylineTop() / z - size * 0.5) };
+    // Tepe noktası üst çubuğun (dil düğmesi, saat kapsülü) altında: öğlen güneşi düğmelerin arkasına girmesin
+    const bar = document.querySelector(".topbar");
+    const peak = Math.max(35, bar ? bar.getBoundingClientRect().bottom / z + 10 : 35);
+    arcCache = { peak, base: Math.max(peak + 60, 190, skylineTop() / z - size * 0.5) };
   }
   if (window.innerWidth <= 760) {
     const hero = document.querySelector(".hero-copy");
