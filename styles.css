@@ -8,7 +8,7 @@
 }
 :root{--ink:#111827;--cream:#fff9e9;--blue:#8ed8ef;--purple:#7658d7;--yellow:#ffd35a;--orange:#f27d4b;--green:#7ebc89;--line:#d7cdaa;--pixel:4px;color-scheme:light dark}
 html.phase-night, body.phase-night { color-scheme: dark; }
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Space Mono",monospace}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.scene{min-height:780px;position:relative;overflow:hidden;background:linear-gradient(var(--sky-top,#7ccce5),var(--sky-bottom,#b9eced) 65%,var(--sky-ground,#f8d997));transition:background .6s}.sky{height:100%;position:absolute;inset:0;pointer-events:none}.cloud{position:absolute;width:100px;height:22px;background:#f7ffff;border-radius:20px;opacity:.8}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:44px;height:44px;left:17px;bottom:0}.cloud:after{width:58px;height:58px;right:10px;bottom:0}.cloud-one{top:150px;left:10%;transform:scale(.75)}.cloud-two{top:245px;right:28%;transform:scale(.55);opacity:.5}.stars{display:none}.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:27px 28px;border-bottom:2px solid #ffffff55}nav{display:flex;gap:29px;font-size:11px;font-weight:bold;color:#1e536b}nav a:hover{color:#fff}.top-actions{display:flex;gap:10px;align-items:center}.hero{position:relative;z-index:2;max-width:1180px;margin:0 auto;min-height:470px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:58px 28px 40px}.status{display:inline-flex;align-items:center;gap:9px;border:2px solid #4b8d9f;background:#dff8ed99;padding:8px 11px;font-size:9px;font-weight:bold;margin-bottom:24px}.status span{width:8px;height:8px;background:#47a75b;border-radius:50%;box-shadow:0 0 0 3px #47a75b44}.kicker{font-size:10px;letter-spacing:1px;font-weight:bold;color:#3c7687}.hero h1{font:26px/1.35 "Press Start 2P";margin:0;text-shadow:4px 4px #ffffff99}.hero h1 em,h2 em{font-style:normal;color:var(--purple)}.primary{background:var(--yellow);color:var(--ink)}.body{position:absolute;top:87px;left:1px;width:76px;height:67px;background:var(--purple);border:4px solid var(--ink)}.city-backdrop{position:absolute;bottom:135px;left:0;right:0;height:235px;display:flex;align-items:end;justify-content:center;gap:8px;opacity:.9}.building{position:relative;background:#637e9b;width:90px;border:3px solid #31536e;display:flex;flex-wrap:wrap;align-content:flex-start;gap:9px;padding:12px}.building i{width:13px;height:18px;background:#d7ecce}.b1{height:150px}.b2{height:205px;background:#556b8e}.b3{height:178px;background:#9d6e85}.b4{height:120px}.b1 i:nth-child(3n),.b2 i:nth-child(2n){background:#f6c85c}.scene-bottom{position:absolute;z-index:3;bottom:0;left:0;right:0;height:165px;background:#efca84;border-top:4px solid var(--ink)}.road{position:absolute;left:0;right:0;bottom:0;height:78px;background:#4c5765;border-top:4px solid var(--ink)}.road:after{content:"";position:absolute;left:0;right:0;top:36px;border-top:4px dashed #f8e5a4}.train{position:absolute;z-index:2;left:-250px;bottom:84px;width:245px;height:54px;background:var(--orange);border:4px solid var(--ink);animation:train 17s linear infinite}.train:after{content:"";position:absolute;bottom:-20px;left:20px;width:196px;border-top:12px double var(--ink)}.train b{float:right;margin:16px 10px 0 0;font-size:11px}.car{position:absolute;z-index:4;bottom:28px;width:72px;height:25px;background:var(--purple);border:3px solid var(--ink);animation:drive 11s linear infinite}.car:before{content:"";position:absolute;width:33px;height:16px;top:-15px;left:13px;background:inherit;border:3px solid var(--ink)}.car i{position:absolute;bottom:-10px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:3px solid #f8e5a4}.car i:first-child{left:7px}.car i:last-child{right:7px}@keyframes train{to{transform:translate3d(calc(100vw + 500px),0,0)}}@keyframes drive{to{transform:translate3d(calc(100vw + 220px),0,0)}}@keyframes leaf{0%{transform:translate3d(-40px,-20px,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(260px,430px,0) rotate(660deg);opacity:0}}h2{font:20px "Press Start 2P";line-height:1.5;margin:0}h3{font-size:16px;margin:0 0 6px}.projects{padding-bottom:100px}dialog{border:3px solid var(--ink);padding:0;background:var(--cream);color:var(--ink);width:min(500px,calc(100% - 30px));box-shadow:10px 10px var(--purple)}dialog::backdrop{background:#183044aa;backdrop-filter:blur(3px)}label{display:block;font-size:10px;font-weight:bold;margin:15px 0}input,textarea{display:block;width:100%;margin-top:7px;border:2px solid var(--ink);background:#fffdf4;padding:10px;font-size:11px;resize:vertical;outline:0}input:focus,textarea:focus{border-color:var(--purple)}@media(max-width:760px){.topbar{padding:18px 17px}nav{display:none}.hero{display:block;padding:48px 20px 0}.hero h1{font-size:20px}.city-backdrop{bottom:132px;transform:scale(.8);transform-origin:bottom}.building{width:70px}}body.night .scene{background:linear-gradient(180deg,#030611 0%,#070c20 65%,#0c132c 100%)}.night .cloud {display:none}.night .stars{display:block;position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:73px 67px;opacity:.7}.night .city-backdrop{opacity:.72}.night .building i{background:#ffd35a}.night .building i:nth-child(3n){background:#8ce0f1}.night .scene-bottom{background:#2d3d5a}.night .road{background:#202737}.night .road:after{border-color:#d8b865}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Space Mono",monospace}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.scene{min-height:780px;position:relative;overflow:hidden;background:linear-gradient(var(--sky-top,#7ccce5),var(--sky-bottom,#b9eced) 65%,var(--sky-ground,#f8d997));transition:background .6s}.sky{height:100%;position:absolute;inset:0;pointer-events:none}.cloud{position:absolute;width:100px;height:22px;background:#f7ffff;border-radius:20px;opacity:.8}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}.cloud:before{width:44px;height:44px;left:17px;bottom:0}.cloud:after{width:58px;height:58px;right:10px;bottom:0}.cloud-one{top:150px;left:10%;transform:scale(.75)}.cloud-two{top:245px;right:28%;transform:scale(.55);opacity:.5}.stars{display:none}.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:27px 28px;border-bottom:2px solid #ffffff55}nav{display:flex;gap:29px;font-size:11px;font-weight:bold;color:#1e536b}nav a:hover{color:#fff}.top-actions{display:flex;gap:10px;align-items:center}.hero{position:relative;z-index:2;max-width:1180px;margin:0 auto;min-height:470px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:58px 28px 40px}.status{display:inline-flex;align-items:center;gap:9px;border:2px solid #4b8d9f;background:#dff8ed99;padding:8px 11px;font-size:9px;font-weight:bold;margin-bottom:24px}.status span{width:8px;height:8px;background:#47a75b;border-radius:50%;box-shadow:0 0 0 3px #47a75b44}.kicker{font-size:10px;letter-spacing:1px;font-weight:bold;color:#3c7687}.hero h1{font:26px/1.35 "Press Start 2P";margin:0;text-shadow:4px 4px #ffffff99}.hero h1 em,h2 em{font-style:normal;color:var(--purple)}.primary{background:var(--yellow);color:var(--ink)}.body{position:absolute;top:87px;left:1px;width:76px;height:67px;background:var(--purple);border:4px solid var(--ink)}.city-backdrop{position:absolute;bottom:135px;left:0;right:0;height:235px;display:flex;align-items:end;justify-content:center;gap:8px;opacity:.9}.building{position:relative;background:#637e9b;width:90px;border:3px solid #31536e;display:flex;flex-wrap:wrap;align-content:flex-start;gap:9px;padding:12px}.building i{width:13px;height:18px;background:#d7ecce}.b1{height:150px}.b2{height:205px;background:#556b8e}.b1 i:nth-child(3n),.b2 i:nth-child(2n){background:#f6c85c}.scene-bottom{position:absolute;z-index:3;bottom:0;left:0;right:0;height:165px;background:#efca84;border-top:4px solid var(--ink)}.road{position:absolute;left:0;right:0;bottom:0;height:78px;background:#4c5765;border-top:4px solid var(--ink)}.road:after{content:"";position:absolute;left:0;right:0;top:36px;border-top:4px dashed #f8e5a4}.train{position:absolute;z-index:2;left:-250px;bottom:84px;width:245px;height:54px;background:var(--orange);border:4px solid var(--ink);animation:train 17s linear infinite}.train:after{content:"";position:absolute;bottom:-20px;left:20px;width:196px;border-top:12px double var(--ink)}.train b{float:right;margin:16px 10px 0 0;font-size:11px}.car{position:absolute;z-index:4;bottom:28px;width:72px;height:25px;background:var(--purple);border:3px solid var(--ink);animation:drive 11s linear infinite}.car:before{content:"";position:absolute;width:33px;height:16px;top:-15px;left:13px;background:inherit;border:3px solid var(--ink)}.car i{position:absolute;bottom:-10px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:3px solid #f8e5a4}.car i:first-child{left:7px}.car i:last-child{right:7px}@keyframes train{to{transform:translate3d(calc(100vw + 500px),0,0)}}@keyframes drive{to{transform:translate3d(calc(100vw + 220px),0,0)}}@keyframes leaf{0%{transform:translate3d(-40px,-20px,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(260px,430px,0) rotate(660deg);opacity:0}}h2{font:20px "Press Start 2P";line-height:1.5;margin:0}h3{font-size:16px;margin:0 0 6px}.projects{padding-bottom:100px}dialog{border:3px solid var(--ink);padding:0;background:var(--cream);color:var(--ink);width:min(500px,calc(100% - 30px));box-shadow:10px 10px var(--purple)}dialog::backdrop{background:#183044aa;backdrop-filter:blur(3px)}label{display:block;font-size:10px;font-weight:bold;margin:15px 0}input,textarea{display:block;width:100%;margin-top:7px;border:2px solid var(--ink);background:#fffdf4;padding:10px;font-size:11px;resize:vertical;outline:0}input:focus,textarea:focus{border-color:var(--purple)}@media(max-width:760px){.topbar{padding:18px 17px}nav{display:none}.hero{display:block;padding:48px 20px 0}.hero h1{font-size:20px}.city-backdrop{bottom:132px;transform:scale(.8);transform-origin:bottom}.building{width:70px}}body.night .scene{background:linear-gradient(180deg,#030611 0%,#070c20 65%,#0c132c 100%)}.night .cloud {display:none}.night .stars{display:block;position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:73px 67px;opacity:.7}.night .city-backdrop{opacity:.72}.night .building i{background:#ffd35a}.night .building i:nth-child(3n){background:#8ce0f1}.night .scene-bottom{background:#2d3d5a}.night .road{background:#202737}.night .road:after{border-color:#d8b865}
 /* Block-world clock and day-cycle controls */
 .scene{background:linear-gradient(var(--sky-top,#7ccce5),var(--sky-bottom,#b9eced) 65%,var(--sky-ground,#f8d997));transition:none!important}
 .phase-night .scene{background:linear-gradient(180deg,var(--sky-top,#030611) 0%,var(--sky-bottom,#070c20) 65%,var(--sky-ground,#0c132c) 100%)!important}
@@ -35,8 +35,7 @@ html.phase-night, body.phase-night { color-scheme: dark; }
 .building:after{content:"";position:absolute;top:-22px;left:18%;width:64%;height:10px;background:#31536e;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .building i{flex:0 0 13px;margin:0;width:13px;height:17px;animation:windowFlicker 5s steps(1,end) infinite}
 .building i:nth-child(2n){animation-delay:-2s}.building i:nth-child(3n){animation-delay:-4s}
-.b1{height:150px}.b2{height:205px}.b3{height:178px}.b4{height:120px}
-.b3:before{background:#754f6d}.b4:before{background:#456c87}
+.b1{height:150px}.b2{height:205px}
 .scene-bottom:before{content:"";position:absolute;left:0;right:0;top:-19px;height:15px;background:repeating-linear-gradient(90deg,#668b7b 0 22px,transparent 22px 44px);opacity:.8}
 .road:before{content:"";position:absolute;left:-100%;right:0;top:13px;border-top:3px dotted #8793a2;animation:roadFlow 4s linear infinite}
 .train{animation-duration:14s}
@@ -91,8 +90,6 @@ html.phase-night, body.phase-night { color-scheme: dark; }
 /* Ambient life */
 
 .life-layer{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-.leaf{position:absolute;left:0;top:var(--y,200px);animation:leafBlow var(--dur,12s) linear var(--delay,0s) infinite}
-.leaf i{display:block;width:var(--s,9px);height:var(--s,9px);background:var(--c,#d57452);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:leafSway var(--sway,2.4s) ease-in-out infinite alternate,leafSpin var(--spin,3s) linear infinite}
 @keyframes leafBlow{from{transform:translate3d(-5vw,0,0);opacity:0}8%{opacity:1}92%{opacity:1}to{transform:translate3d(108vw,var(--fall,260px),0);opacity:0}}
 @keyframes leafSway{from{transform:translate3d(0,-22px,0)}to{transform:translate3d(0,22px,0)}}
 @keyframes leafSpin{to{rotate:360deg}}
@@ -144,8 +141,7 @@ body{transition:background .5s ease,color .5s ease}
 /* Train rides on top of the bridge deck (deck top = 129px above road base) */
 .rail-train{position:absolute;z-index:3;left:0;bottom:129px;width:440px;height:60px;animation:railRun 18s linear infinite;will-change:transform}
 .rail-train svg{display:block;overflow:visible}
-@keyframes railRun{from{transform:translate3d(-920px,0,0)}to{transform:translate3d(calc(100vw + 160px),0,0)}}
-.t-lamp{fill:#fff2a8}
+@keyframes railRun{from{transform:translate3d(-1680px,0,0)}to{transform:translate3d(calc(100vw + 160px),0,0)}}
 
 .phase-night .rail-train svg{filter:none!important}
 .bridge{z-index:2}
@@ -157,9 +153,6 @@ body{transition:background .5s ease,color .5s ease}
 .veh svg{display:block;overflow:visible}
 .veh.ltr{bottom:44px;animation:driveRight var(--dur,12s) linear var(--delay,0s) infinite}
 .veh.rtl{bottom:10px;animation:driveLeft var(--dur,12s) linear var(--delay,0s) infinite}
-.veh .cb{fill:var(--c,#7658d7);stroke:#1b2333;stroke-width:2}
-
-.veh .wh { pointer-events: none; }
 .veh .hl{fill:#fff2a8}.veh .tl{fill:#e0453a}
 
 /* Buildings: clean roofline, tidy window grid, lights follow the time of day */
@@ -167,7 +160,6 @@ body{transition:background .5s ease,color .5s ease}
 .building:before{content:"";position:absolute;top:-14px;left:-3px;right:-3px;height:11px;background:inherit;border:3px solid #2b3f57;filter:brightness(.88)}
 .building:after{content:"";position:absolute;top:-30px;left:55%;width:10px;height:14px;clip-path:none;background:#2b3f57;border:0;box-shadow:-24px 6px 0 #2b3f57}
 .b2:after{width:3px;height:24px;top:-38px;box-shadow:none}
-.b4:after{display:none}
 .building i{flex:0 0 12px;width:12px;height:16px;animation:none!important;background:#a9d3e6;border:2px solid #2b3f57;box-shadow:inset 3px 0 #ffffff55}
 .phase-night .building i{background:#1b2740;box-shadow:none}
 .phase-night .building i:nth-child(3n+1),.phase-night .building i:nth-child(5n){background:#ffd978;box-shadow:0 0 7px #ffd35a}
@@ -182,7 +174,6 @@ body{transition:background .5s ease,color .5s ease}
 .tree-row{position:absolute;left:0;right:0;bottom:185px;height:90px;z-index:1;pointer-events:none}
 .tree-row .tree{position:absolute;bottom:0;transform-origin:50% 100%;animation:treeSway var(--sw,5s) ease-in-out var(--sd,0s) infinite alternate}
 .tree svg{display:block;overflow:visible}
-.tree .tk{fill:#6b4a33}
 .phase-night .tree, .phase-dusk .tree, .phase-dawn .tree { filter: none !important; }
 @keyframes treeSway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.6deg)}}
 
@@ -190,12 +181,8 @@ body{transition:background .5s ease,color .5s ease}
 .plane{position:absolute;left:0;width:80px;height:28px;pointer-events:none;will-change:transform}
 .plane .pf{position:absolute;inset:0}
 .plane .trail{position:absolute;right:74px;top:12px;width:260px;height:3px;background:linear-gradient(270deg,#ffffffcc,#ffffff66 35%,transparent);border-radius:2px;filter:blur(.4px);animation:trailFade 1s linear infinite alternate;animation:none}
-.plane svg{position:absolute;right:0;top:0;display:block;overflow:visible}
-.plane .pb{fill:#f4f6fa;stroke:#4a5a70;stroke-width:1.5}
-.phase-night .plane .pb{fill:#aebbd4}.phase-night .plane .trail{background:linear-gradient(270deg,#cfd8f088,#cfd8f044 35%,transparent)}
+.plane svg{position:absolute;right:0;top:0;display:block;overflow:visible}.phase-night .plane .trail{background:linear-gradient(270deg,#cfd8f088,#cfd8f044 35%,transparent)}
 .phase-dusk .plane .trail{background:linear-gradient(270deg,#ffd9c0cc,#ffd9c066 35%,transparent)}
-
-.plane .pb{stroke-linejoin:round}
 
 .scene{min-height:max(780px,100vh)}.hero{align-items:start;padding-top:100px}
 body{background:#4c5765}
@@ -676,7 +663,7 @@ body {
   bottom: clamp(120px, 19.8vh, 175px) !important;
   width: 716px !important;
   height: clamp(48px, 8vh, 64px) !important;
-  animation: railRun 22s linear infinite !important;
+  animation: railRun 27s linear infinite !important;
   will-change: transform;
 }
 .rail-train svg {
@@ -686,7 +673,7 @@ body {
   overflow: visible;
 }
 @keyframes railRun {
-  from { transform: translate3d(-920px, 0, 0); }
+  from { transform: translate3d(-1680px, 0, 0); }
   to { transform: translate3d(calc(100vw + 160px), 0, 0); }
 }
 
@@ -1686,7 +1673,7 @@ body {
   bottom: 185px !important; /* 70px road + 117px rails - 2px wheel offset = 185px */
   width: 716px !important;
   height: 60px !important;
-  animation: railRun 22s linear infinite !important;
+  animation: railRun 27s linear infinite !important;
   will-change: transform;
   filter: none !important;
 }
@@ -2206,7 +2193,6 @@ body {
 }
 
 /* Tree Palette */
-.tree-row .tk { fill: #4a2d18; }
 
 .phase-night .tree-row {
   filter: brightness(0.55) saturate(0.85);
@@ -3327,8 +3313,7 @@ body {
 .duckling,
 .dabble-duck,
 .goose-1,
-.grass-squirrel,
-.leaf {
+.grass-squirrel {
   will-change: transform;
   transform: translateZ(0);
   backface-visibility: hidden;
@@ -4408,11 +4393,6 @@ select,
 
 /* 5. Dijital Rota Tabelası & Ön Far */
 
-.phase-night .t-lamp {
-  fill: #ffffff !important;
-  filter: none !important;
-}
-
 /* ===== TRAIN VISUAL REVAMP (3D BODY, GLASS REFLECTION & MECHANICAL ACCENTS) ===== */
 
 /* ===== VEHICLES VISUAL REVAMP (3D BODY, INTERIOR LIGHTING & PASSENGERS) ===== */
@@ -4491,7 +4471,6 @@ select,
 .nb-suru.dag .nb-uye { transform: scale(.72); transform-origin: 0 0; }
 .nb-suru.dag .nb-s { animation-duration: 4.4s; }
 .nb-konar { z-index: 8; animation: kusKonTel var(--dur, 30s) linear var(--delay, 0s) infinite; }
-.nb-konar.cati { animation-name: kusKonCati; }
 .nb-konar .nb-f { animation: kusCirp 3.6s linear infinite, kusGorF var(--dur, 30s) linear var(--delay, 0s) infinite; }
 .nb-konar .nb-p { opacity: 0; transform: translateX(-210px); animation: kusTunek 5s linear infinite, kusGorP var(--dur, 30s) linear var(--delay, 0s) infinite; }
 .nb-konar.k2 .nb-p { animation-delay: -2.3s, var(--delay, 0s); }
@@ -4548,28 +4527,6 @@ select,
 .phase-night .nb .bf { fill: #3f3c3a; }
 
 /* 2. 3D SWIRLING & TUMBLING AUTUMN LEAVES */
-.leaf {
-  position: absolute;
-  left: 0;
-  top: var(--y, 200px);
-  width: var(--s, 11px);
-  height: var(--s, 11px);
-  animation: leafBlow var(--dur, 12s) linear var(--delay, 0s) infinite;
-  pointer-events: none;
-  perspective: 200px;
-}
-.leaf i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  animation: leaf3DTumble var(--spin, 3.5s) ease-in-out infinite alternate, leafSway var(--sway, 2.4s) ease-in-out infinite alternate;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
-}
-.leaf svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 @keyframes leafBlow {
   0% { transform: translate3d(-6vw, 0, 0); opacity: 0; }
   6% { opacity: 1; }
@@ -4826,13 +4783,6 @@ body:not(.phase-night):not(.phase-dusk) .veh .tl {
 }
 
 /* Tren Farları & Ray Işık Konisi (Gündüz Kesinlikle Kapalı) */
-.phase-day .t-lamp,
-.phase-dawn .t-lamp,
-html:not(.phase-night):not(.phase-dusk) body .t-lamp,
-body:not(.phase-night):not(.phase-dusk) .t-lamp {
-  fill: #475569 !important;
-  filter: none !important;
-}
 
 /* Sokak & Park Fenerleri (Gündüz Kesinlikle Kapalı) */
 
@@ -4865,13 +4815,6 @@ body.phase-dusk .veh .tl {
 }
 
 /* Tren Farları & Ray Işık Konisi (Gece & Alacakaranlık) */
-html.phase-night .t-lamp,
-html.phase-dusk .t-lamp,
-body.phase-night .t-lamp,
-body.phase-dusk .t-lamp {
-  fill: #ffffff !important;
-  filter: none !important;
-}
 
 /* Sokak & Park Fenerleri (Gece & Alacakaranlık - GPU-Friendly) */
 
@@ -5178,7 +5121,7 @@ body.phase-day .p10.la-sunset-tower {
 /* 9. PROMINENT & CRISP 3D BUILDING SILHOUETTES (BELİRGİN ŞEHİR SİLÜETİ) */
 
 .city-backdrop {
-  height: clamp(230px, 42vh, 490px) !important;
+  height: clamp(265px, 49vh, 570px) !important;
   background: none !important;
   background-color: transparent !important;
   opacity: 1 !important;
@@ -5380,8 +5323,7 @@ html, body, button, input, textarea, select, a, span, p, h1, h2, h3 {
 .hakkimda-cat,
 .squirrel-tree,
 .water-lily-cluster,
-.grass-squirrel,
-.leaf i { filter: none !important; }
+.grass-squirrel { filter: none !important; }
 
 .pond-swimmer::after,
 .koi-swimmer::after,
@@ -5554,14 +5496,7 @@ html .tree-row .tree.px { animation: none !important; }
 .veh.bus.px::before { left: 6px !important; right: 5px !important; bottom: -1px !important; height: 2px !important; background: rgba(0, 0, 0, .38) !important; box-shadow: none !important; }
 .veh.px::after { content: ""; position: absolute; left: 10px; right: 9px; bottom: -2px; height: 1px; background: rgba(0, 0, 0, .22); z-index: 1; pointer-events: none; }
 
-.veh.px .ko { fill: #1b2333; }
-
-.veh.px .kg { fill: #fff; fill-opacity: .75; }
-.veh.px .kdr { fill: #111827; fill-opacity: .8; }
-
 .veh.px .kind { fill: #f59e0b; }
-
-.phase-night .veh.px .kg, .phase-dusk .veh.px .kg { fill-opacity: .2; }
 
 /* steps() kompozitöre gitmiyor: aynı kare atlamayı bekleyen anahtar karelerle (linear) */
 
@@ -5616,6 +5551,7 @@ html:root body .city-backdrop .building.building {
   outline: 0 !important;
   padding: 0 !important;
   min-width: 0 !important;
+  max-width: 123px !important;
   width: auto !important;
   flex: 0 1 auto !important;
   image-rendering: pixelated;
