@@ -1365,3 +1365,61 @@ setInterval(updateLiveClock, 1000);
     }, { passive: true });
   }
 })();
+
+// ==========================================================================
+// TREN YANSIMASI: gece trenin yanan pencereleri gölün suyunda trenle birlikte kayar.
+// Şerit, trenin railRun animasyonuyla aynı başlangıç zamanını paylaşan bir WAAPI
+// animasyonudur (kare başına JS yok); konumlar yalnız boyut değişince yeniden ölçülür.
+// ==========================================================================
+(function initTrainReflection() {
+  const train = document.querySelector(".rail-train");
+  const pond = document.querySelector(".water-pond");
+  if (!train || !pond || !train.getAnimations) return;
+  const root = document.documentElement;
+  const box = document.createElement("div");
+  box.className = "train-yansima";
+  box.setAttribute("aria-hidden", "true");
+  const strip = document.createElement("span");
+  box.appendChild(strip);
+  pond.appendChild(box);
+  let refAnim = null;
+  const sync = () => {
+    const a = train.getAnimations().find((x) => x.animationName === "railRun");
+    if (!a) return;
+    const timing = a.effect.getComputedTiming();
+    const delay = timing.delay || 0;
+    const dur = Number(timing.duration) || 0;
+    if (!dur) return;
+    const keep = a.currentTime;
+    // Başlangıç ve bitiş konumu: animasyon kısa süre o anlara alınıp ölçülür (aynı görevde, kare çizilmez)
+    a.currentTime = delay;
+    const x0 = train.getBoundingClientRect().left;
+    a.currentTime = delay + dur * 0.9999;
+    const x1 = train.getBoundingClientRect().left;
+    a.currentTime = keep;
+    const br = box.getBoundingClientRect();
+    const z = box.offsetWidth ? br.width / box.offsetWidth : 1;
+    strip.style.width = (train.getBoundingClientRect().width / z).toFixed(1) + "px";
+    if (refAnim) refAnim.cancel();
+    refAnim = strip.animate(
+      [{ transform: `translateX(${((x0 - br.left) / z).toFixed(1)}px)` },
+        { transform: `translateX(${((x1 - br.left) / z).toFixed(1)}px)` }],
+      { duration: dur, delay, iterations: Infinity, easing: "linear" }
+    );
+    if (a.playState === "running" && a.startTime != null) refAnim.startTime = a.startTime;
+    else { refAnim.currentTime = a.currentTime; refAnim.pause(); }
+  };
+  const later = () => setTimeout(sync, 60);
+  later();
+  window.addEventListener("load", later);
+  let rt = null;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(sync, 200); }, { passive: true });
+  let wasPaused = root.classList.contains("scene-paused");
+  new MutationObserver(() => {
+    const p = root.classList.contains("scene-paused");
+    if (p && !wasPaused && refAnim) refAnim.pause();
+    if (!p && wasPaused) later();
+    wasPaused = p;
+  }).observe(root, { attributes: true, attributeFilter: ["class"] });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) later(); });
+})();
