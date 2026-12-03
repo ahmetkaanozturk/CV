@@ -576,3 +576,9 @@ html:root body .scene .water-pond .fener-golet::after {
 }
 html:root.phase-night body .scene .water-pond .fener-golet { opacity: 1; }
 html:root.phase-dusk body .scene .water-pond .fener-golet { opacity: .55; }
+
+/* --- Telefonda binalar: şehir katmanı ekrandan %24 geniş, kenarlar sahnede kırpılır;
+   böylece genişlik sınırına takılan binalar ~%24 büyür --- */
+@media (max-width: 760px) and (min-height: 521px) {
+  html:root body .scene .city-backdrop { left: -12% !important; right: -12% !important; width: auto !important; }
+}
