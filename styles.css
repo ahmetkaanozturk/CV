@@ -5580,7 +5580,7 @@ html.scene-paused .veh.px .c-tail { animation-play-state: paused !important; }
 .veh.bus.px .c-beam { width: 120px; height: 20px; }
 .phase-night .veh.px .c-beam, .phase-night .veh.px .c-pool, .phase-dusk .veh.px .c-beam, .phase-dusk .veh.px .c-pool { opacity: 1; }
 .phase-night .veh.px .c-tail, .phase-dusk .veh.px .c-tail { opacity: .45; animation: brake 6s linear var(--bd, 0s) infinite; }
-@keyframes brake { 0%, 79.9% { opacity: .45; } 80%, 92.9% { opacity: 1; } 93%, 100% { opacity: .45; } }
+@keyframes brake { 0%, 79.9% { opacity: var(--tail, .45); } 80%, 92.9% { opacity: 1; } 93%, 100% { opacity: var(--tail, .45); } }
 
 /* ==========================================================================
    UZAK SİLÜET: agy ile üretilmiş piksel şerit (img/binalar/uzak-*.png, 2x).
