@@ -614,3 +614,8 @@ html:root.phase-dusk body .scene .water-pond .fener-golet { opacity: .55; }
   html:root body .time-slider-track-wrap { width: 70px !important; }
   html:root body .btn-live-reset { white-space: nowrap !important; }
 }
+
+/* --- Kuşlar, yapraklar ve uçaklar üst çubuktaki tuşların (topbar z 10) üstünden geçer;
+   tıklamayı engellemezler (pointer-events: none) --- */
+html:root body .scene .life-layer { z-index: 11 !important; }
+html:root body .scene > .plane { z-index: 11 !important; pointer-events: none !important; }
