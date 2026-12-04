@@ -282,6 +282,15 @@ const celestialArc = () => {
       arcCache = { peak, base };
     }
   }
+  // Yatay telefon: başlık ile şehir arasında yer yok; güneş/ay ismin altından geçer,
+  // şehrin arkasına yarı gömülür (isim satırına çıkmaz)
+  if (window.innerHeight <= 520 && window.innerWidth > window.innerHeight) {
+    const hero = document.querySelector(".hero-copy");
+    if (hero) {
+      const peak = hero.getBoundingClientRect().bottom / z + 4;
+      arcCache = { peak, base: peak + 60 };
+    }
+  }
   return arcCache;
 };
 let arcResizeTimer = null;
